@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,22 +7,20 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream-bg: #FCF8EF;
-      --paper-card: #FFFFFF;
-      --sage-main: #4D7C66;
-      --sage-light: #E8F3EC;
-      --amber-main: #D97706;
-      --amber-soft: #FEF3C7;
+      --cream-bg: #FFFDF7;
+      --sage-main: #6B9080;
+      --sage-dark: #4A6B5C;
+      --sky-soft: #E0F2FE;
       --ink-main: #1F2937;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background:
         radial-gradient(circle at 8% 10%, rgba(254, 243, 199, 0.72) 0%, transparent 32%),
         radial-gradient(circle at 92% 8%, rgba(220, 252, 231, 0.65) 0%, transparent 30%),
@@ -35,22 +33,14 @@
       overflow-x: hidden;
     }
 
-    .font-display {
-      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
-    }
+    .font-display { font-family: 'Fredoka', sans-serif; }
 
-    /* Storybook tactile buttons */
     .tap-card {
       transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
-    .tap-card:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
-    .tap-card:active:not(:disabled) {
-      transform: translateY(2px) scale(0.985);
-    }
+    .tap-card:hover:not(:disabled) { transform: translateY(-1px); }
+    .tap-card:active:not(:disabled) { transform: translateY(2px) scale(0.985); }
 
-    /* Sentence highlight */
     .sentence-chip {
       display: inline;
       padding: 2px 5px;
@@ -59,21 +49,17 @@
       transition: background-color 0.18s ease, box-shadow 0.18s ease;
       line-height: 1.95;
     }
-    .sentence-chip:hover {
-      background-color: #FEF3C7;
-    }
+    .sentence-chip:hover { background-color: #FEF3C7; }
     .sentence-chip.is-active {
       background-color: #FDE68A;
       box-shadow: 0 0 0 2px #F59E0B inset;
       font-weight: 600;
     }
 
-    /* Storybook artwork mat */
     .storybook-mat {
-      box-shadow: 0 10px 26px rgba(77, 124, 102, 0.12), inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 26px rgba(107, 144, 128, 0.15), inset 0 0 0 2px rgba(255, 255, 255, 0.85);
     }
 
-    /* Animations */
     @keyframes popCheer {
       0% { opacity: 0; transform: scale(0.84) translateY(14px); }
       70% { opacity: 1; transform: scale(1.03) translateY(-3px); }
@@ -107,22 +93,13 @@
       animation: flyStar 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: rgba(245, 238, 220, 0.5); }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 999px; }
-
-    /* Layout switch states */
     .layout-ipad-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: 1.25rem;
       align-items: start;
     }
-    .layout-ipad-sticky {
-      position: sticky;
-      top: 76px;
-    }
+    .layout-ipad-sticky { position: sticky; top: 76px; }
     .layout-iphone-wrap {
       max-width: 480px;
       margin-left: auto;
@@ -135,13 +112,13 @@
   <!-- Full-screen Celebration Canvas -->
   <canvas id="celebrationCanvas" class="fixed inset-0 pointer-events-none z-50" aria-hidden="true"></canvas>
 
-  <!-- Collapsible Error Diagnostic Banner (Hidden unless runtime error occurs) -->
+  <!-- Collapsible Error Diagnostic Banner -->
   <div id="errorBanner" class="hidden fixed top-2 left-1/2 -translate-x-1/2 z-[100] w-[94%] max-w-2xl rounded-2xl bg-rose-950 text-rose-50 border border-rose-400 shadow-2xl overflow-hidden text-xs">
     <div class="px-3.5 py-2 flex items-center justify-between gap-2 bg-rose-900">
-      <span class="font-bold">⚠️ Runtime Error Detected (Diagnostics)</span>
+      <span class="font-bold">Runtime Error Detected</span>
       <div class="flex items-center gap-2">
         <button id="toggleErrorDetailsBtn" type="button" class="underline font-bold">Show Details</button>
-        <button id="dismissErrorBtn" type="button" class="px-2 py-0.5 rounded bg-rose-800 hover:bg-rose-700 font-bold">✕</button>
+        <button id="dismissErrorBtn" type="button" class="px-2 py-0.5 rounded bg-rose-800 hover:bg-rose-700 font-bold">Close</button>
       </div>
     </div>
     <pre id="errorDetails" class="hidden p-3 overflow-x-auto whitespace-pre-wrap text-[11px] leading-relaxed font-mono"></pre>
@@ -150,12 +127,11 @@
   <!-- Toast Banner -->
   <div id="toastBanner" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[80] max-w-md w-[90%] px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-center font-bold text-xs sm:text-sm shadow-xl border border-amber-400/70 anim-pop-cheer" role="status" aria-live="polite"></div>
 
-  <!-- Mascot Cheering Overlay -->
+  <!-- Cheering SVG Fox Mascot Overlay -->
   <div id="mascotCheerOverlay" class="hidden fixed inset-0 z-[70] pointer-events-none flex items-center justify-center p-4">
     <div class="bg-white/95 backdrop-blur-md border-4 border-amber-300 rounded-3xl px-6 py-5 shadow-2xl flex flex-col items-center text-center gap-2 max-w-xs anim-pop-cheer">
       <div class="w-24 h-24 anim-float">
         <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
-          <!-- Cute Ghibli-inspired Fox Mascot -->
           <polygon points="24,46 38,14 54,40" fill="#EA580C" stroke="#7C2D12" stroke-width="3.5" stroke-linejoin="round"/>
           <polygon points="30,42 38,23 48,38" fill="#FDBA74"/>
           <polygon points="96,46 82,14 66,40" fill="#EA580C" stroke="#7C2D12" stroke-width="3.5" stroke-linejoin="round"/>
@@ -175,35 +151,34 @@
         </svg>
       </div>
       <div id="cheerTitle" class="text-xl font-black text-amber-600 font-display">Awesome! You got it!</div>
-      <div id="cheerSubtitle" class="text-xs sm:text-sm font-bold text-slate-700">Pip the Fox is cheering for you 🎉</div>
-      <div id="cheerRewardBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs border border-amber-300">+1 ⭐ Star</div>
+      <div id="cheerSubtitle" class="text-xs sm:text-sm font-bold text-slate-700">Pip the Fox is cheering for you!</div>
+      <div id="cheerRewardBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs border border-amber-300">+1 Star</div>
     </div>
   </div>
 
-  <!-- Top Header Bar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FCF8EF]/92 border-b border-amber-200/80 shadow-xs">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FFFDF7]/92 border-b border-amber-200/80 shadow-xs">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-lg shadow-xs shrink-0" aria-hidden="true">🦊</div>
+        <div class="w-9 h-9 rounded-2xl bg-[#6B9080] text-white flex items-center justify-center text-lg shadow-xs shrink-0" aria-hidden="true">🦊</div>
         <div class="min-w-0">
           <h1 class="font-display font-bold text-sm sm:text-base text-slate-900 truncate leading-tight">
             English Reading Quest
           </h1>
-          <p class="text-[10px] sm:text-[11px] font-bold text-emerald-800 truncate">
-            20 Passages · 100 Questions · Offline Storybook Edition
+          <p class="text-[10px] sm:text-[11px] font-bold text-[#4A6B5C] truncate">
+            20 Passages · 100 Questions · Storybook Edition
           </p>
         </div>
       </div>
 
-      <!-- Segmented Layout Switcher (Auto / iPad Split / iPhone) -->
+      <!-- Layout Switcher -->
       <div class="inline-flex items-center p-1 rounded-2xl bg-amber-100/80 border border-amber-200 text-xs font-bold" role="tablist" aria-label="Layout Switcher">
         <button type="button" data-layout="auto" class="layout-btn px-2.5 py-1 rounded-xl transition">Auto</button>
         <button type="button" data-layout="ipad" class="layout-btn px-2.5 py-1 rounded-xl transition">iPad Split</button>
         <button type="button" data-layout="iphone" class="layout-btn px-2.5 py-1 rounded-xl transition">iPhone</button>
       </div>
 
-      <!-- Right Controls -->
+      <!-- Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <div id="starHudPill" class="px-2.5 py-1.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 font-black text-xs flex items-center gap-1">
           <span>⭐</span>
@@ -212,17 +187,12 @@
           <span class="hidden md:inline text-emerald-700" id="hudXp">0 XP</span>
         </div>
 
-        <button id="openArtManagerBtn" type="button" class="tap-card min-h-[34px] px-2.5 sm:px-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-1 shadow-xs">
-          <span>🖼️ Artwork Manager</span>
-          <span id="artCountBadge" class="px-1.5 py-0.5 rounded-full bg-white/25 text-[10px]">0/20</span>
-        </button>
-
         <button id="openSummaryBtn" type="button" class="tap-card min-h-[34px] px-2.5 sm:px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs">
-          🏅 Badges & Progress
+          Badges & Progress
         </button>
 
         <button id="soundToggleBtn" type="button" class="tap-card min-h-[34px] px-2.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 font-bold text-xs" aria-label="Toggle Sound">
-          🔊 Sound On
+          Sound On
         </button>
       </div>
     </div>
@@ -230,33 +200,33 @@
 
   <!-- Main Workspace -->
   <main id="mainContainer" class="max-w-7xl mx-auto px-3 sm:px-4 py-4">
-    <!-- Passage Selector Strip -->
-    <section class="mb-4 rounded-2xl bg-white/90 border border-amber-200/80 p-2.5 shadow-2xs">
-      <div class="flex items-center justify-between gap-2 mb-2 px-1">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-extrabold text-emerald-900">Choose a Passage (20 Total)</span>
+    <!-- Passage Selector Bar -->
+    <section class="mb-4 rounded-2xl bg-white/90 border border-amber-200/80 p-2.5 shadow-2xs space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="passageSelectDropdown" class="text-xs font-extrabold text-[#4A6B5C]">Passage:</label>
+          <select id="passageSelectDropdown" class="px-2.5 py-1 rounded-xl border border-amber-300 bg-amber-50/70 text-xs font-bold text-slate-800 outline-none focus:border-emerald-500"></select>
           <span id="overallProgressText" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
             0 / 100 Completed
           </span>
         </div>
-        <div class="flex items-center gap-1.5">
-          <span id="streakPill" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-            🔥 Streak 0
-          </span>
-        </div>
+        <span id="streakPill" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+          Streak 0
+        </span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-amber-100 overflow-hidden">
+        <div id="overallProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
       </div>
       <div id="passageStrip" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
     </section>
 
-    <!-- Dynamic Split / Single-Column Workspace -->
     <div id="workspaceGrid" class="space-y-4">
-      <!-- Left Column: Artwork + Passage Reader -->
+      <!-- Left Column: Artwork & Passage -->
       <section id="leftColumn" class="space-y-4">
         <article class="rounded-3xl bg-white border-2 border-amber-200/80 p-4 sm:p-5 shadow-md space-y-4">
-          <!-- Passage Header -->
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
             <div>
-              <span id="passageNumberLabel" class="text-[11px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+              <span id="passageNumberLabel" class="text-[11px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                 Passage 1 of 20
               </span>
               <h2 id="passageTitle" class="text-xl sm:text-2xl font-black text-slate-900 font-display mt-1">
@@ -268,43 +238,35 @@
             </span>
           </div>
 
-          <!-- Artwork Frame (IndexedDB Local Image or Non-Spoiler SVG Fallback) -->
-          <div id="artworkFrame" class="rounded-3xl border-2 border-amber-100 bg-gradient-to-br from-amber-50 via-emerald-50/40 to-sky-50 p-3 flex flex-col items-center relative overflow-hidden storybook-mat">
+          <!-- Per-Passage Artwork Frame (Direct Independent Upload) -->
+          <div class="rounded-3xl border-2 border-amber-100 bg-gradient-to-br from-amber-50 via-emerald-50/40 to-sky-50 p-3 flex flex-col items-center relative overflow-hidden storybook-mat">
             <div class="w-full flex flex-wrap items-center justify-between gap-1.5 mb-2">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 border border-slate-200 text-[10px] sm:text-[11px] font-extrabold text-slate-700">
-                  🛡️ No-Spoiler Art
+                  No-Spoiler Art
                 </span>
                 <span id="artStyleBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] sm:text-[11px] font-extrabold text-amber-900">
-                  🎨 Storybook SVG
+                  Storybook SVG
                 </span>
               </div>
-              <div class="flex items-center gap-1">
-                <button id="quickImportCurrentBtn" type="button" class="tap-card px-2 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-[10px] sm:text-[11px] font-bold text-amber-950">
-                  📥 Replace Illustration
-                </button>
-                <button id="zoomArtBtn" type="button" class="tap-card px-2 py-1 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-[10px] sm:text-[11px] font-bold text-slate-700">
-                  🔍 Zoom
-                </button>
-              </div>
+              <div id="perPassageArtControls" class="flex items-center gap-1"></div>
             </div>
 
-            <button id="artworkTapArea" type="button" class="w-full aspect-[4/3] max-h-[260px] rounded-2xl overflow-hidden bg-white border border-amber-200/70 flex items-center justify-center cursor-zoom-in p-0">
+            <button id="artworkTapArea" type="button" class="w-full aspect-[4/3] max-h-[260px] rounded-2xl overflow-hidden bg-white border border-amber-200/70 flex items-center justify-center cursor-zoom-in p-0" aria-label="Zoom illustration">
               <div id="passageSvgWrap" class="w-full h-full flex items-center justify-center"></div>
             </button>
 
-            <p id="artCaptionNote" class="mt-2 text-[11px] font-bold text-emerald-900/80 text-center"></p>
+            <p id="artCaptionNote" class="mt-2 text-[11px] font-bold text-[#4A6B5C] text-center"></p>
           </div>
 
           <!-- Reading & Speech Controls -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/70 rounded-2xl p-2.5 border border-emerald-200/70">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button id="readPassageBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center gap-1">
-                <span>🔊</span>
-                <span id="readPassageLabel">Read Aloud</span>
+              <button id="readPassageBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-[#6B9080] hover:bg-[#5A7B6D] text-white font-bold text-xs flex items-center gap-1">
+                <span>Read Aloud</span>
               </button>
               <button id="stopSpeechBtn" type="button" class="tap-card px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs">
-                ⏹ Stop
+                Stop
               </button>
             </div>
 
@@ -323,36 +285,34 @@
           <!-- Tap-to-Highlight Sentences -->
           <div class="space-y-1.5">
             <div class="text-[11px] font-bold text-slate-500 flex items-center justify-between">
-              <span>👆 Tap any sentence to highlight & hear it read aloud</span>
+              <span>Tap any sentence to highlight and hear it read aloud</span>
               <button id="clearHighlightBtn" type="button" class="text-amber-700 hover:underline font-bold">Clear Highlight</button>
             </div>
             <div id="passageSentencesWrap" class="text-base sm:text-lg text-slate-800 bg-[#FFFDF7] rounded-2xl p-4 border border-amber-200/70"></div>
           </div>
 
-          <!-- Desktop / iPad Prev & Next Navigation -->
           <div id="inlinePassageNav" class="flex items-center justify-between gap-2 pt-1">
             <button id="prevPassageBtn" type="button" class="tap-card px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm border border-slate-300">
-              ← Previous Passage
+              Previous Passage
             </button>
             <button id="nextPassageBtn" type="button" class="tap-card px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-xs">
-              Next Passage →
+              Next Passage
             </button>
           </div>
         </article>
       </section>
 
-      <!-- Right Column: 5-Question Interactive Deck -->
+      <!-- Right Column: 5-Question Deck -->
       <section id="rightColumn" class="space-y-3">
         <div class="rounded-3xl bg-white border-2 border-emerald-200/80 p-4 sm:p-5 shadow-md space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
             <div>
               <h3 class="text-lg font-black text-slate-900 font-display">Comprehension Questions</h3>
-              <p class="text-xs font-bold text-slate-500" id="questionRangeLabel">Q1 – Q5</p>
+              <p class="text-xs font-bold text-slate-500" id="questionRangeLabel">Q1 - Q5</p>
             </div>
 
-            <!-- Dual Answer Mode Switch -->
             <div class="inline-flex items-center p-1 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold">
-              <button type="button" data-ansmode="chips" class="ansmode-btn px-2.5 py-1 rounded-xl transition">Quick Tap</button>
+              <button type="button" data-ansmode="chips" class="ansmode-btn px-2.5 py-1 rounded-xl transition">Quick-Tap Chips</button>
               <button type="button" data-ansmode="input" class="ansmode-btn px-2.5 py-1 rounded-xl transition">Type Answer</button>
             </div>
           </div>
@@ -363,20 +323,17 @@
     </div>
   </main>
 
-  <!-- iPhone Sticky Bottom Navigation Bar -->
+  <!-- iPhone Sticky Bottom Navigation -->
   <nav id="iphoneBottomNav" class="hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-amber-200 px-2 py-2 shadow-lg">
-    <div class="max-w-md mx-auto grid grid-cols-4 gap-1.5 text-[11px] font-bold">
+    <div class="max-w-md mx-auto grid grid-cols-3 gap-1.5 text-[11px] font-bold">
       <button id="mobilePrevBtn" type="button" class="tap-card py-2 rounded-xl bg-slate-100 text-slate-800 flex flex-col items-center gap-0.5">
-        <span>←</span><span>Prev</span>
+        <span>Prev</span>
       </button>
       <button id="mobileNextBtn" type="button" class="tap-card py-2 rounded-xl bg-amber-500 text-white flex flex-col items-center gap-0.5">
-        <span>→</span><span>Next</span>
+        <span>Next</span>
       </button>
       <button id="mobileBadgesBtn" type="button" class="tap-card py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 flex flex-col items-center gap-0.5">
-        <span>🏅</span><span>Badges</span>
-      </button>
-      <button id="mobileArtBtn" type="button" class="tap-card py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 flex flex-col items-center gap-0.5">
-        <span>🖼️</span><span>Artwork</span>
+        <span>Badges</span>
       </button>
     </div>
   </nav>
@@ -386,22 +343,22 @@
     <div class="bg-white rounded-3xl max-w-3xl w-full p-4 shadow-2xl space-y-3 anim-pop-cheer">
       <div class="flex items-center justify-between gap-2">
         <h3 id="lightboxTitle" class="font-black text-slate-900 text-base sm:text-lg">Artwork Preview</h3>
-        <button id="closeLightboxBtn" type="button" class="tap-card w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
+        <button id="closeLightboxBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs">Close</button>
       </div>
       <div id="lightboxSvgWrap" class="w-full max-h-[70dvh] rounded-2xl overflow-hidden bg-amber-50 border border-amber-200 flex items-center justify-center"></div>
       <p id="lightboxNote" class="text-xs font-bold text-slate-600 text-center"></p>
     </div>
   </div>
 
-  <!-- Badges & Summary Modal -->
+  <!-- Badges & Progress Summary Modal -->
   <div id="summaryModal" class="hidden fixed inset-0 z-[75] bg-slate-950/65 flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88dvh] flex flex-col shadow-2xl overflow-hidden border-2 border-emerald-200 anim-pop-cheer">
       <div class="p-4 sm:p-5 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-lg sm:text-xl font-black text-emerald-950 font-display">🏅 Badges & Progress Summary</h3>
-          <p id="summarySubText" class="text-xs font-bold text-emerald-800">Answer questions correctly to unlock all storybook badges!</p>
+          <h3 class="text-lg sm:text-xl font-black text-emerald-950 font-display">Badges & Progress Summary</h3>
+          <p class="text-xs font-bold text-emerald-800">Answer questions correctly to unlock all storybook badges!</p>
         </div>
-        <button id="closeSummaryBtn" type="button" class="tap-card w-9 h-9 rounded-xl bg-white border border-emerald-200 font-bold">✕</button>
+        <button id="closeSummaryBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-white border border-emerald-200 font-bold text-xs">Close</button>
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
@@ -412,11 +369,11 @@
           </div>
           <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
             <div class="text-[11px] font-bold text-emerald-800">Total Stars</div>
-            <div id="sumStars" class="text-xl sm:text-2xl font-black text-amber-600">0 ⭐</div>
+            <div id="sumStars" class="text-xl sm:text-2xl font-black text-amber-600">0</div>
           </div>
           <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3">
             <div class="text-[11px] font-bold text-rose-800">Best Streak</div>
-            <div id="sumMaxStreak" class="text-xl sm:text-2xl font-black text-rose-600">0 🔥</div>
+            <div id="sumMaxStreak" class="text-xl sm:text-2xl font-black text-rose-600">0</div>
           </div>
         </div>
 
@@ -431,429 +388,388 @@
         </div>
 
         <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-2 flex-wrap">
-          <span class="text-[11px] font-bold text-slate-500">Progress is automatically saved in your browser (localStorage).</span>
+          <span class="text-[11px] font-bold text-slate-500">Progress is saved automatically in your browser.</span>
           <button id="resetAllProgressBtn" type="button" class="tap-card px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">
-            ↺ Reset All Progress
+            Reset All Progress
           </button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Option A: IndexedDB Local Artwork Manager Modal -->
-  <div id="artManagerModal" class="hidden fixed inset-0 z-[75] bg-slate-950/65 flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90dvh] flex flex-col shadow-2xl overflow-hidden border-2 border-amber-200 anim-pop-cheer">
-      <div class="p-4 sm:p-5 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2 bg-amber-50/70">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h3 class="text-lg sm:text-xl font-black text-slate-900 font-display">🖼️ Local Artwork Manager (IndexedDB)</h3>
-            <span id="artManagerStatusPill" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-xs font-black">
-              0/20 Imported
-            </span>
-          </div>
-          <p id="artStorageUsageText" class="text-xs font-bold text-slate-600 mt-0.5">
-            Images are automatically compressed (max 1200px, JPEG 0.82) and saved offline on this device.
-          </p>
-        </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button id="exportArtJsonBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs">
-            💾 Export Backup
-          </button>
-          <button id="clearAllArtBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">
-            🗑️ Clear All
-          </button>
-          <button id="closeArtManagerBtn" type="button" class="tap-card w-9 h-9 rounded-xl bg-white border border-slate-300 font-bold">✕</button>
-        </div>
-      </div>
-
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
-        <div id="artDropzone" class="rounded-3xl border-2 border-dashed border-amber-400 bg-amber-50/60 hover:bg-amber-100/60 transition p-5 text-center space-y-2 cursor-pointer">
-          <div class="text-3xl">📥</div>
-          <p class="font-black text-sm sm:text-base text-slate-900">
-            Drag & drop up to 20 images here, or tap to batch import from your device
-          </p>
-          <p class="text-xs text-slate-600 font-bold">
-            Batch Import matches filenames (e.g. <span class="font-mono">1.jpg</span>, <span class="font-mono">02.png</span>, <span class="font-mono">p3</span>, <span class="font-mono">passage 4</span>). Single-passage <span class="font-mono">Replace</span> always saves directly to that exact passage!
-          </p>
-          <div class="pt-1 flex items-center justify-center gap-2 flex-wrap">
-            <button id="pickBatchArtBtn" type="button" class="tap-card px-4 py-2 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">
-              ➕ Batch Import All
-            </button>
-            <button id="importBackupJsonBtn" type="button" class="tap-card px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs">
-              📂 Restore Backup JSON
-            </button>
-          </div>
-          <input id="batchArtInput" type="file" accept="image/*" multiple class="hidden" />
-          <input id="singleArtInput" type="file" accept="image/*" class="hidden" />
-          <input id="backupJsonInput" type="file" accept="application/json" class="hidden" />
-        </div>
-
-        <div id="artManagerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
     </div>
   </div>
 
   <script>
+    'use strict';
+
     // =========================================================================
-    // 0. RUNTIME ERROR DIAGNOSTIC BANNER
+    // 1. GLOBAL ERROR DIAGNOSTIC BANNER
     // =========================================================================
-    (function setupErrorBanner() {
+    function reportRuntimeError(title, detail) {
       const banner = document.getElementById('errorBanner');
-      const details = document.getElementById('errorDetails');
-      const toggleBtn = document.getElementById('toggleErrorDetailsBtn');
-      const dismissBtn = document.getElementById('dismissErrorBtn');
+      const pre = document.getElementById('errorDetails');
+      if (!banner || !pre) return;
+      pre.textContent = `${title}\n${detail || ''}`.trim();
+      banner.classList.remove('hidden');
+    }
 
-      function showRuntimeError(msg) {
-        if (!banner || !details) return;
-        details.textContent += (details.textContent ? '\n' : '') + msg;
-        banner.classList.remove('hidden');
-      }
+    window.onerror = function (message, source, lineno, colno, error) {
+      const detail = error && error.stack ? error.stack : `${source || 'inline'}:${lineno || 0}:${colno || 0}`;
+      reportRuntimeError(String(message || 'Unexpected error'), detail);
+      return false;
+    };
 
-      window.onerror = (message, source, lineno, colno) => {
-        showRuntimeError(`[Error] ${message} (${source}:${lineno}:${colno})`);
-        return false;
-      };
-      window.addEventListener('unhandledrejection', (e) => {
-        showRuntimeError(`[Promise Rejection] ${e.reason ? (e.reason.message || e.reason) : 'Unknown error'}`);
-      });
+    window.onunhandledrejection = function (event) {
+      const reason = event && event.reason;
+      const detail = reason && reason.stack ? reason.stack : String(reason || 'Unhandled promise rejection');
+      reportRuntimeError('Unhandled Promise Rejection', detail);
+    };
 
-      toggleBtn.addEventListener('click', () => {
-        const hidden = details.classList.toggle('hidden');
-        toggleBtn.textContent = hidden ? 'Show Details' : 'Hide Details';
-      });
-      dismissBtn.addEventListener('click', () => banner.classList.add('hidden'));
-    })();
+    document.getElementById('toggleErrorDetailsBtn').addEventListener('click', (e) => {
+      const pre = document.getElementById('errorDetails');
+      const isHidden = pre.classList.toggle('hidden');
+      e.currentTarget.textContent = isHidden ? 'Show Details' : 'Hide Details';
+    });
+    document.getElementById('dismissErrorBtn').addEventListener('click', () => {
+      document.getElementById('errorBanner').classList.add('hidden');
+    });
 
     // =========================================================================
-    // 1. COMPLETE CURRICULUM DATA (20 PASSAGES, 100 QUESTIONS)
+    // 2. CURRICULUM DATA (20 PASSAGES, 100 QUESTIONS, 100% ENGLISH)
     // =========================================================================
     const PASSAGES = [
       {
-        id: 1, title: 'A Doctor',
-        text: "I would like to be a doctor. I would wear a white coat over my shirt. I would have a bag with medicine in it. I would go to Happy Hospital every day. I would help sick people feel better. I would want all of my patients to be healthy.",
-        note: "No-spoiler artwork: Read the passage carefully to find the coat colour and hospital name!",
+        id: 1,
+        title: 'A Doctor',
+        note: 'Imagine a warm clinic scene without giving away the answers.',
+        text: 'I would like to be a doctor. I would wear a white coat over my shirt. I would have a bag with medicine in it. I would go to Happy Hospital every day. I would help sick people feel better. I would want all of my patients to be healthy.',
         questions: [
-          { qNum: 1, q: "What would I like to be?", ans: ["a doctor", "doctor"], chips: ["A doctor", "A teacher", "A pilot", "A chef"], hint: "Check sentence 1: I would like to be..." },
-          { qNum: 2, q: "What colour is my coat?", ans: ["white"], chips: ["White", "Blue", "Yellow", "Green"], hint: "Check sentence 2: wear a ____ coat." },
-          { qNum: 3, q: "What would I have in my bag?", ans: ["medicine"], chips: ["Medicine", "Books", "Apples", "Crayons"], hint: "Check sentence 3: a bag with ____ in it." },
-          { qNum: 4, q: "Which hospital would I go to?", ans: ["happy hospital"], chips: ["Happy Hospital", "Green Hospital", "Sunny Clinic", "City Hospital"], hint: "Check sentence 4: go to ____ every day." },
-          { qNum: 5, q: "What would I want for all of my patients?", ans: ["to be healthy", "healthy"], chips: ["To be healthy", "To be sleepy", "To be tall", "To be fast"], hint: "Check the last sentence: want all of my patients to be..." }
+          { qNum: 1, q: 'What would I like to be?', ans: ['doctor', 'a doctor'], chips: ['A doctor', 'A chef', 'A pilot', 'A farmer'], hint: 'Look at the first sentence.' },
+          { qNum: 2, q: 'What colour is my coat?', ans: ['white'], chips: ['White', 'Blue', 'Red', 'Green'], hint: 'Read the second sentence.' },
+          { qNum: 3, q: 'What would I have in my bag?', ans: ['medicine'], chips: ['Medicine', 'Books', 'Toys', 'Sandwiches'], hint: 'Look at what is inside the bag.' },
+          { qNum: 4, q: 'Which hospital would I go to?', ans: ['happy hospital'], chips: ['Happy Hospital', 'Green Hospital', 'Star Hospital', 'Sunny Hospital'], hint: 'Find the hospital name with a capital H.' },
+          { qNum: 5, q: 'What would I want for all of my patients?', ans: ['healthy', 'to be healthy'], chips: ['To be healthy', 'To be sleepy', 'To be tall', 'To be hungry'], hint: 'Check the very last sentence.' }
         ]
       },
       {
-        id: 2, title: 'A Chef',
-        text: "I would like to be a chef. I would wear a tall white hat on my head. I would wear a clean blue apron. I would work in a big restaurant. Every day I would cook yummy food in the kitchen. I would want everyone to enjoy my meals.",
-        note: "No-spoiler artwork: Look in the passage for the hat and apron details!",
+        id: 2,
+        title: 'A Chef',
+        note: 'Picture a cozy kitchen filled with warm cooking aromas.',
+        text: 'I would like to be a chef. I would wear a tall white hat on my head. I would wear a clean blue apron. I would work in a big restaurant. Every day I would cook yummy food in the kitchen. I would want everyone to enjoy my meals.',
         questions: [
-          { qNum: 6, q: "What would I like to be?", ans: ["a chef", "chef"], chips: ["A chef", "A farmer", "A doctor", "An artist"], hint: "Check sentence 1 for the job." },
-          { qNum: 7, q: "What would I wear on my head?", ans: ["a tall white hat", "tall white hat", "white hat", "a hat", "hat"], chips: ["A tall white hat", "A red helmet", "A straw hat", "A blue cap"], hint: "Check sentence 2: wear a tall ____ ____ on my head." },
-          { qNum: 8, q: "What colour is my apron?", ans: ["blue"], chips: ["Blue", "Pink", "Red", "Brown"], hint: "Check sentence 3: a clean ____ apron." },
-          { qNum: 9, q: "Where would I cook yummy food every day?", ans: ["in the kitchen", "the kitchen", "kitchen"], chips: ["In the kitchen", "In the park", "On the bus", "At the beach"], hint: "Check sentence 5: cook yummy food in the..." },
-          { qNum: 10, q: "What would I want everyone to enjoy?", ans: ["my meals", "meals"], chips: ["My meals", "My songs", "My games", "My toys"], hint: "Check the last sentence: enjoy my..." }
+          { qNum: 6, q: 'What would I like to be?', ans: ['chef', 'a chef'], chips: ['A chef', 'A doctor', 'A teacher', 'An artist'], hint: 'Check the first sentence.' },
+          { qNum: 7, q: 'What would I wear on my head?', ans: ['tall white hat', 'a tall white hat', 'white hat', 'hat'], chips: ['A tall white hat', 'A blue cap', 'A straw hat', 'A red helmet'], hint: 'Read the second sentence.' },
+          { qNum: 8, q: 'What colour is my apron?', ans: ['blue'], chips: ['Blue', 'Yellow', 'Pink', 'White'], hint: 'Look for the word apron.' },
+          { qNum: 9, q: 'Where would I cook yummy food every day?', ans: ['kitchen', 'in the kitchen'], chips: ['In the kitchen', 'In the park', 'At the beach', 'In the library'], hint: 'Look near the end of the passage.' },
+          { qNum: 10, q: 'What would I want everyone to enjoy?', ans: ['my meals', 'meals'], chips: ['My meals', 'My songs', 'My games', 'My pictures'], hint: 'Read the last sentence.' }
         ]
       },
       {
-        id: 3, title: 'A Firefighter',
-        text: "I would like to be a firefighter. I would wear a heavy yellow coat and black boots. I would wear a red helmet on my head. I would drive a big red fire engine. Every day I would help put out fires. I would keep my city safe.",
-        note: "No-spoiler artwork: Read the passage to discover the coat and helmet colours!",
+        id: 3,
+        title: 'A Firefighter',
+        note: 'Read carefully to find the colours and safety duties.',
+        text: 'I would like to be a firefighter. I would wear a heavy yellow coat and black boots. I would wear a red helmet on my head. I would drive a big red fire engine. Every day I would help put out fires. I would keep my city safe.',
         questions: [
-          { qNum: 11, q: "What would I like to be?", ans: ["a firefighter", "firefighter"], chips: ["A firefighter", "A pilot", "A chef", "A doctor"], hint: "Check sentence 1 for the job name." },
-          { qNum: 12, q: "What colour is my coat?", ans: ["yellow"], chips: ["Yellow", "Blue", "White", "Purple"], hint: "Check sentence 2: a heavy ____ coat." },
-          { qNum: 13, q: "What would I wear on my head?", ans: ["a red helmet", "red helmet", "helmet"], chips: ["A red helmet", "A white hat", "A straw hat", "A cap"], hint: "Check sentence 3: wear a ____ ____ on my head." },
-          { qNum: 14, q: "What would I drive?", ans: ["a big red fire engine", "fire engine", "red fire engine"], chips: ["A big red fire engine", "A school bus", "A blue car", "A toy train"], hint: "Check sentence 4: drive a big red..." },
-          { qNum: 15, q: "What would I help do every day?", ans: ["put out fires", "help put out fires"], chips: ["Put out fires", "Cook meals", "Grow flowers", "Fly planes"], hint: "Check sentence 5: Every day I would help..." }
+          { qNum: 11, q: 'What would I like to be?', ans: ['firefighter', 'a firefighter'], chips: ['A firefighter', 'A pilot', 'A police officer', 'A farmer'], hint: 'Look at sentence one.' },
+          { qNum: 12, q: 'What colour is my coat?', ans: ['yellow'], chips: ['Yellow', 'Blue', 'Green', 'Brown'], hint: 'Read about the heavy coat.' },
+          { qNum: 13, q: 'What would I wear on my head?', ans: ['red helmet', 'a red helmet', 'helmet'], chips: ['A red helmet', 'A white hat', 'A straw hat', 'A blue cap'], hint: 'Look at sentence three.' },
+          { qNum: 14, q: 'What would I drive?', ans: ['big red fire engine', 'a big red fire engine', 'fire engine'], chips: ['A big red fire engine', 'A silver plane', 'A bicycle', 'A trolley'], hint: 'Read sentence four.' },
+          { qNum: 15, q: 'What would I help do every day?', ans: ['put out fires', 'help put out fires'], chips: ['Put out fires', 'Cook meals', 'Plant flowers', 'Fly planes'], hint: 'Check sentence five.' }
         ]
       },
       {
-        id: 4, title: 'A Police Officer',
-        text: "I would like to be a police officer. I would wear a neat blue uniform. I would have a shiny silver badge on my shirt. I would walk around the busy streets. Every day I would catch bad people. I would help lost children find their parents.",
-        note: "No-spoiler artwork: Read closely for the uniform colour and badge description!",
+        id: 4,
+        title: 'A Police Officer',
+        note: 'A calm town street scene keeps every detail hidden.',
+        text: 'I would like to be a police officer. I would wear a neat blue uniform. I would have a shiny silver badge on my shirt. I would walk around the busy streets. Every day I would catch bad people. I would help lost children find their parents.',
         questions: [
-          { qNum: 16, q: "What would I like to be?", ans: ["a police officer", "police officer"], chips: ["A police officer", "A doctor", "A farmer", "A teacher"], hint: "Check sentence 1 for the job." },
-          { qNum: 17, q: "What colour is my uniform?", ans: ["blue"], chips: ["Blue", "Yellow", "Green", "Pink"], hint: "Check sentence 2: wear a neat ____ uniform." },
-          { qNum: 18, q: "What would I have on my shirt?", ans: ["a shiny silver badge", "silver badge", "a badge", "badge"], chips: ["A shiny silver badge", "A red flower", "A gold ring", "A white star"], hint: "Check sentence 3: on my shirt." },
-          { qNum: 19, q: "Where would I walk around?", ans: ["the busy streets", "busy streets", "streets"], chips: ["The busy streets", "The library", "The farm", "The beach"], hint: "Check sentence 4: walk around the..." },
-          { qNum: 20, q: "Who would I help find their parents?", ans: ["lost children", "children"], chips: ["Lost children", "Happy dogs", "Big lions", "Funny monkeys"], hint: "Check the last sentence: help ____ ____ find their parents." }
+          { qNum: 16, q: 'What would I like to be?', ans: ['police officer', 'a police officer'], chips: ['A police officer', 'A doctor', 'A chef', 'A pilot'], hint: 'Check the first sentence.' },
+          { qNum: 17, q: 'What colour is my uniform?', ans: ['blue'], chips: ['Blue', 'Red', 'Yellow', 'Green'], hint: 'Look at the word uniform.' },
+          { qNum: 18, q: 'What would I have on my shirt?', ans: ['shiny silver badge', 'a shiny silver badge', 'silver badge', 'badge'], chips: ['A shiny silver badge', 'A gold star', 'A pocket', 'A flower'], hint: 'Read sentence three.' },
+          { qNum: 19, q: 'Where would I walk around?', ans: ['busy streets', 'the busy streets', 'streets'], chips: ['The busy streets', 'The quiet library', 'The green farm', 'The warm beach'], hint: 'Look at sentence four.' },
+          { qNum: 20, q: 'Who would I help find their parents?', ans: ['lost children'], chips: ['Lost children', 'Tall giraffes', 'Baby pandas', 'Best friends'], hint: 'Read the very last sentence.' }
         ]
       },
       {
-        id: 5, title: 'A Pilot',
-        text: "I would like to be a pilot. I would wear a smart dark blue jacket. I would wear a cap with gold wings on it. I would go to the airport every morning. I would fly a big silver plane in the sky. I would take people to many countries.",
-        note: "No-spoiler artwork: Look in the text for what is on the cap and where the plane flies!",
+        id: 5,
+        title: 'A Pilot',
+        note: 'Floating pastel clouds invite you to read the story.',
+        text: 'I would like to be a pilot. I would wear a smart dark blue jacket. I would wear a cap with gold wings on it. I would go to the airport every morning. I would fly a big silver plane in the sky. I would take people to many countries.',
         questions: [
-          { qNum: 21, q: "What would I like to be?", ans: ["a pilot", "pilot"], chips: ["A pilot", "A chef", "A firefighter", "A farmer"], hint: "Check sentence 1: I would like to be..." },
-          { qNum: 22, q: "What colour is my jacket?", ans: ["dark blue", "blue"], chips: ["Dark blue", "Light green", "Red", "Yellow"], hint: "Check sentence 2: wear a smart ____ jacket." },
-          { qNum: 23, q: "What is on my cap?", ans: ["gold wings", "wings"], chips: ["Gold wings", "Silver stars", "Red dots", "Blue stripes"], hint: "Check sentence 3: a cap with ____ on it." },
-          { qNum: 24, q: "Where would I go every morning?", ans: ["the airport", "airport", "to the airport"], chips: ["The airport", "The zoo", "The park", "The school"], hint: "Check sentence 4: go to the ____ every morning." },
-          { qNum: 25, q: "Where would I fly a big silver plane?", ans: ["in the sky", "the sky", "sky"], chips: ["In the sky", "In the sea", "In the room", "Under the tree"], hint: "Check sentence 5: fly a big silver plane..." }
+          { qNum: 21, q: 'What would I like to be?', ans: ['pilot', 'a pilot'], chips: ['A pilot', 'A firefighter', 'A farmer', 'An artist'], hint: 'Check sentence one.' },
+          { qNum: 22, q: 'What colour is my jacket?', ans: ['dark blue'], chips: ['Dark blue', 'Light green', 'Red', 'Yellow'], hint: 'Read sentence two.' },
+          { qNum: 23, q: 'What is on my cap?', ans: ['gold wings'], chips: ['Gold wings', 'Silver stars', 'Red flowers', 'Green leaves'], hint: 'Look at sentence three.' },
+          { qNum: 24, q: 'Where would I go every morning?', ans: ['airport', 'the airport'], chips: ['The airport', 'The supermarket', 'The zoo', 'The park'], hint: 'Read sentence four.' },
+          { qNum: 25, q: 'Where would I fly a big silver plane?', ans: ['in the sky', 'sky'], chips: ['In the sky', 'In the sea', 'Under a tree', 'In a room'], hint: 'Look at sentence five.' }
         ]
       },
       {
-        id: 6, title: 'My Pet Dog',
-        text: "I have a cute pet dog named Lucky. Lucky has soft brown fur and a short tail. He likes to sleep on my warm bed. Every afternoon we go to the park together. He loves to run fast and catch a red ball. Lucky is my very best friend.",
-        note: "No-spoiler artwork: Lucky's name, fur colour, and favourite toy are hidden in the text!",
+        id: 6,
+        title: 'My Pet Dog',
+        note: 'Read the text to discover Lucky and his favourite game.',
+        text: 'I have a cute pet dog named Lucky. Lucky has soft brown fur and a short tail. He likes to sleep on my warm bed. Every afternoon we go to the park together. He loves to run fast and catch a red ball. Lucky is my very best friend.',
         questions: [
-          { qNum: 26, q: "What is the name of my pet dog?", ans: ["lucky"], chips: ["Lucky", "Buddy", "Coco", "Max"], hint: "Check sentence 1: named..." },
-          { qNum: 27, q: "What colour is Lucky's fur?", ans: ["brown"], chips: ["Brown", "Black", "White", "Grey"], hint: "Check sentence 2: soft ____ fur." },
-          { qNum: 28, q: "Where does Lucky like to sleep?", ans: ["on my warm bed", "my warm bed", "warm bed", "bed"], chips: ["On my warm bed", "On the sofa", "Under the desk", "In the car"], hint: "Check sentence 3: likes to sleep..." },
-          { qNum: 29, q: "Where do we go every afternoon?", ans: ["to the park", "the park", "park"], chips: ["To the park", "To the shop", "To the zoo", "To the library"], hint: "Check sentence 4: Every afternoon we go..." },
-          { qNum: 30, q: "What does Lucky love to catch?", ans: ["a red ball", "red ball", "ball"], chips: ["A red ball", "A yellow kite", "A green leaf", "A blue hat"], hint: "Check sentence 5: catch a..." }
+          { qNum: 26, q: 'What is the name of my pet dog?', ans: ['lucky'], chips: ['Lucky', 'Max', 'Buddy', 'Sunny'], hint: 'Check the first sentence.' },
+          { qNum: 27, q: "What colour is Lucky's fur?", ans: ['brown'], chips: ['Brown', 'White', 'Black', 'Grey'], hint: 'Read sentence two.' },
+          { qNum: 28, q: 'Where does Lucky like to sleep?', ans: ['on my warm bed', 'my warm bed', 'warm bed', 'bed'], chips: ['On my warm bed', 'Under the desk', 'In the kitchen', 'On the sofa'], hint: 'Look at sentence three.' },
+          { qNum: 29, q: 'Where do we go every afternoon?', ans: ['to the park', 'the park', 'park'], chips: ['To the park', 'To the beach', 'To the zoo', 'To school'], hint: 'Read sentence four.' },
+          { qNum: 30, q: 'What does Lucky love to catch?', ans: ['red ball', 'a red ball', 'ball'], chips: ['A red ball', 'A yellow kite', 'A toy train', 'A blue cap'], hint: 'Look at sentence five.' }
         ]
       },
       {
-        id: 7, title: 'A Sunny Picnic',
-        text: "Today is a sunny Sunday morning. My family goes to Green Park for a picnic. Mum brings a big basket with sandwiches and juice. Dad puts a blue mat under a tall tree. My sister and I play with a yellow kite. We all have a wonderful time together.",
-        note: "No-spoiler artwork: Find out what is inside the basket and the colour of the kite!",
+        id: 7,
+        title: 'A Sunny Picnic',
+        note: 'A gentle breeze sets the mood for this weekend outing.',
+        text: 'Today is a sunny Sunday morning. My family goes to Green Park for a picnic. Mum brings a big basket with sandwiches and juice. Dad puts a blue mat under a tall tree. My sister and I play with a yellow kite. We all have a wonderful time together.',
         questions: [
-          { qNum: 31, q: "What day is today?", ans: ["sunday", "a sunny sunday", "sunday morning"], chips: ["Sunday", "Monday", "Friday", "Saturday"], hint: "Check sentence 1: Today is a sunny..." },
-          { qNum: 32, q: "Where does my family go for a picnic?", ans: ["green park", "to green park"], chips: ["Green Park", "Happy Park", "Sunny Beach", "City Zoo"], hint: "Check sentence 2: goes to ____ for a picnic." },
-          { qNum: 33, q: "What does Mum bring in the basket?", ans: ["sandwiches and juice", "sandwiches", "juice"], chips: ["Sandwiches and juice", "Cakes and milk", "Apples and tea", "Bread and soup"], hint: "Check sentence 3: a big basket with..." },
-          { qNum: 34, q: "Where does Dad put the blue mat?", ans: ["under a tall tree", "under the tree"], chips: ["Under a tall tree", "Near the door", "By the sea", "On the bench"], hint: "Check sentence 4: puts a blue mat..." },
-          { qNum: 35, q: "What colour is the kite?", ans: ["yellow"], chips: ["Yellow", "Blue", "Pink", "Red"], hint: "Check sentence 5: play with a ____ kite." }
+          { qNum: 31, q: 'What day is today?', ans: ['sunday'], chips: ['Sunday', 'Saturday', 'Friday', 'Wednesday'], hint: 'Read the first sentence.' },
+          { qNum: 32, q: 'Where does my family go for a picnic?', ans: ['green park'], chips: ['Green Park', 'Sunny Beach', 'Happy Zoo', 'City Library'], hint: 'Check sentence two.' },
+          { qNum: 33, q: 'What does Mum bring in the basket?', ans: ['sandwiches and juice'], chips: ['Sandwiches and juice', 'Apples and milk', 'Cake and soup', 'Bread and eggs'], hint: 'Look at sentence three.' },
+          { qNum: 34, q: 'Where does Dad put the blue mat?', ans: ['under a tall tree', 'under the tree', 'tall tree'], chips: ['Under a tall tree', 'Near the water', 'On the bench', 'By the window'], hint: 'Read sentence four.' },
+          { qNum: 35, q: 'What colour is the kite?', ans: ['yellow'], chips: ['Yellow', 'Blue', 'Red', 'Pink'], hint: 'Look at sentence five.' }
         ]
       },
       {
-        id: 8, title: 'At the Beach',
-        text: "In summer, I love going to the beach. I wear my pink swimsuit and sunglasses. I bring a small bucket and a green spade. I like to build a big sandcastle near the water. My brother swims happily in the cool sea. After that, we eat sweet ice cream.",
-        note: "No-spoiler artwork: Check the story for the swimsuit and spade colours!",
+        id: 8,
+        title: 'At the Beach',
+        note: 'Soft sea waves remind you of summer fun.',
+        text: 'In summer, I love going to the beach. I wear my pink swimsuit and sunglasses. I bring a small bucket and a green spade. I like to build a big sandcastle near the water. My brother swims happily in the cool sea. After that, we eat sweet ice cream.',
         questions: [
-          { qNum: 36, q: "When do I love going to the beach?", ans: ["in summer", "summer"], chips: ["In summer", "In winter", "In spring", "In autumn"], hint: "Check sentence 1: In ____, I love..." },
-          { qNum: 37, q: "What colour is my swimsuit?", ans: ["pink"], chips: ["Pink", "Blue", "Yellow", "Green"], hint: "Check sentence 2: wear my ____ swimsuit." },
-          { qNum: 38, q: "What colour is my spade?", ans: ["green"], chips: ["Green", "Red", "Orange", "Purple"], hint: "Check sentence 3: and a ____ spade." },
-          { qNum: 39, q: "What do I like to build near the water?", ans: ["a big sandcastle", "sandcastle", "big sandcastle"], chips: ["A big sandcastle", "A wooden desk", "A tall tree", "A paper boat"], hint: "Check sentence 4: build a big..." },
-          { qNum: 40, q: "What do we eat after swimming?", ans: ["sweet ice cream", "ice cream"], chips: ["Sweet ice cream", "Hot soup", "Toast and eggs", "Strawberry cake"], hint: "Check the last sentence: After that, we eat..." }
+          { qNum: 36, q: 'When do I love going to the beach?', ans: ['in summer', 'summer'], chips: ['In summer', 'In winter', 'On Friday', 'At night'], hint: 'Check the first two words.' },
+          { qNum: 37, q: 'What colour is my swimsuit?', ans: ['pink'], chips: ['Pink', 'Blue', 'Yellow', 'Green'], hint: 'Read sentence two.' },
+          { qNum: 38, q: 'What colour is my spade?', ans: ['green'], chips: ['Green', 'Red', 'White', 'Brown'], hint: 'Look at sentence three.' },
+          { qNum: 39, q: 'What do I like to build near the water?', ans: ['big sandcastle', 'a big sandcastle', 'sandcastle'], chips: ['A big sandcastle', 'A wooden desk', 'A toy train', 'A small house'], hint: 'Read sentence four.' },
+          { qNum: 40, q: 'What do we eat after swimming?', ans: ['sweet ice cream', 'ice cream'], chips: ['Sweet ice cream', 'Hot soup', 'Strawberry cake', 'Toast'], hint: 'Check the last sentence.' }
         ]
       },
       {
-        id: 9, title: 'My Classroom',
-        text: "My classroom is on the second floor. It is very bright, clean and big. There are twenty wooden desks and twenty chairs. A big green blackboard is on the front wall. My teacher puts nice pictures on the noticeboard. I love reading stories in my classroom.",
-        note: "No-spoiler artwork: Read the text to find the floor number and desk count!",
+        id: 9,
+        title: 'My Classroom',
+        note: 'No numbers or colours are shown in the illustration.',
+        text: 'My classroom is on the second floor. It is very bright, clean and big. There are twenty wooden desks and twenty chairs. A big green blackboard is on the front wall. My teacher puts nice pictures on the noticeboard. I love reading stories in my classroom.',
         questions: [
-          { qNum: 41, q: "Which floor is my classroom on?", ans: ["the second floor", "second floor", "2nd floor"], chips: ["The second floor", "The first floor", "The third floor", "The ground floor"], hint: "Check sentence 1: on the ____ floor." },
-          { qNum: 42, q: "How many wooden desks are there?", ans: ["twenty", "20"], chips: ["Twenty", "Ten", "Fifteen", "Thirty"], hint: "Check sentence 3: There are ____ wooden desks." },
-          { qNum: 43, q: "What colour is the blackboard?", ans: ["green"], chips: ["Green", "Black", "Blue", "White"], hint: "Check sentence 4: A big ____ blackboard." },
-          { qNum: 44, q: "Where does my teacher put nice pictures?", ans: ["on the noticeboard", "noticeboard"], chips: ["On the noticeboard", "On the floor", "On the desk", "On the door"], hint: "Check sentence 5: puts nice pictures on the..." },
-          { qNum: 45, q: "What do I love doing in my classroom?", ans: ["reading stories", "reading"], chips: ["Reading stories", "Flying kites", "Swimming", "Cooking meals"], hint: "Check the last sentence: I love ____ in my classroom." }
+          { qNum: 41, q: 'Which floor is my classroom on?', ans: ['second floor', 'the second floor', '2nd floor'], chips: ['The second floor', 'The first floor', 'The third floor', 'The ground floor'], hint: 'Read sentence one.' },
+          { qNum: 42, q: 'How many wooden desks are there?', ans: ['twenty', '20'], chips: ['Twenty', 'Ten', 'Fifteen', 'Thirty'], hint: 'Look at sentence three.' },
+          { qNum: 43, q: 'What colour is the blackboard?', ans: ['green'], chips: ['Green', 'Black', 'Blue', 'White'], hint: 'Read sentence four.' },
+          { qNum: 44, q: 'Where does my teacher put nice pictures?', ans: ['on the noticeboard', 'noticeboard'], chips: ['On the noticeboard', 'On the desk', 'On the floor', 'On the shelf'], hint: 'Look at sentence five.' },
+          { qNum: 45, q: 'What do I love doing in my classroom?', ans: ['reading stories'], chips: ['Reading stories', 'Playing games', 'Eating lunch', 'Drawing kites'], hint: 'Read the last sentence.' }
         ]
       },
       {
-        id: 10, title: 'A Visit to the Zoo',
-        text: "Last Saturday, I went to the zoo with Dad. First, we saw three tall giraffes eating green leaves. Next, we watched two funny monkeys climbing a tree. Then, we looked at a big sleeping lion. My favourite animal was the baby panda. I took many photos with my camera.",
-        note: "No-spoiler artwork: Peaceful zoo trail with zero animal counts or spoilers!",
+        id: 10,
+        title: 'A Visit to the Zoo',
+        note: 'Only a calm woodland entrance appears to prevent spoilers.',
+        text: 'Last Saturday, I went to the zoo with Dad. First, we saw three tall giraffes eating green leaves. Next, we watched two funny monkeys climbing a tree. Then, we looked at a big sleeping lion. My favourite animal was the baby panda. I took many photos with my camera.',
         questions: [
-          { qNum: 46, q: "When did I go to the zoo?", ans: ["last saturday", "saturday"], chips: ["Last Saturday", "Last Sunday", "Every Friday", "Today"], hint: "Check sentence 1: Last ____, I went to the zoo." },
-          { qNum: 47, q: "How many tall giraffes did we see?", ans: ["three", "3"], chips: ["Three", "Two", "Four", "Five"], hint: "Check sentence 2: saw ____ tall giraffes." },
-          { qNum: 48, q: "What were the funny monkeys doing?", ans: ["climbing a tree", "climbing"], chips: ["Climbing a tree", "Sleeping", "Eating leaves", "Swimming"], hint: "Check sentence 3: two funny monkeys..." },
-          { qNum: 49, q: "What was my favourite animal?", ans: ["the baby panda", "baby panda", "panda"], chips: ["The baby panda", "The big lion", "The giraffe", "The monkey"], hint: "Check sentence 5: My favourite animal was..." },
-          { qNum: 50, q: "What did I use to take many photos?", ans: ["my camera", "camera", "a camera"], chips: ["My camera", "My phone", "My crayons", "My book"], hint: "Check the last sentence: with my..." }
+          { qNum: 46, q: 'When did I go to the zoo?', ans: ['last saturday', 'saturday'], chips: ['Last Saturday', 'Last Sunday', 'Every Friday', 'Every Wednesday'], hint: 'Read the beginning of sentence one.' },
+          { qNum: 47, q: 'How many tall giraffes did we see?', ans: ['three', '3'], chips: ['Three', 'Two', 'Four', 'Five'], hint: 'Look at sentence two.' },
+          { qNum: 48, q: 'What were the funny monkeys doing?', ans: ['climbing a tree', 'climbing'], chips: ['Climbing a tree', 'Sleeping', 'Swimming', 'Eating carrots'], hint: 'Read sentence three.' },
+          { qNum: 49, q: 'What was my favourite animal?', ans: ['baby panda', 'the baby panda', 'panda'], chips: ['The baby panda', 'The tall giraffe', 'The big lion', 'The white sheep'], hint: 'Look at sentence five.' },
+          { qNum: 50, q: 'What did I use to take many photos?', ans: ['my camera', 'camera'], chips: ['My camera', 'My crayon', 'My paintbrush', 'My phone'], hint: 'Check the last sentence.' }
         ]
       },
       {
-        id: 11, title: 'A Rainy Day',
-        text: "It is raining heavily outside today. I cannot go to the playground to play. I wear my yellow raincoat when I look outside. Mum makes two cups of hot chocolate for us. My brother and I sit on the soft sofa. We draw colourful pictures with our crayons.",
-        note: "No-spoiler artwork: Cozy rainy window — read to find the raincoat colour and warm drink!",
+        id: 11,
+        title: 'A Rainy Day',
+        note: 'Gentle raindrops fall outside a quiet window.',
+        text: 'It is raining heavily outside today. I cannot go to the playground to play. I wear my yellow raincoat when I look outside. Mum makes two cups of hot chocolate for us. My brother and I sit on the soft sofa. We draw colourful pictures with our crayons.',
         questions: [
-          { qNum: 51, q: "What is the weather like today?", ans: ["raining heavily", "raining", "rainy"], chips: ["Raining heavily", "Very sunny", "Snowing", "Windy"], hint: "Check sentence 1: It is ____ outside today." },
-          { qNum: 52, q: "Where can I not go to play?", ans: ["the playground", "playground", "to the playground"], chips: ["The playground", "The library", "The kitchen", "The sofa"], hint: "Check sentence 2: I cannot go to the..." },
-          { qNum: 53, q: "What colour is my raincoat?", ans: ["yellow"], chips: ["Yellow", "Blue", "Pink", "Red"], hint: "Check sentence 3: wear my ____ raincoat." },
-          { qNum: 54, q: "What does Mum make for us?", ans: ["two cups of hot chocolate", "hot chocolate"], chips: ["Two cups of hot chocolate", "Cold juice", "Warm milk", "Hot soup"], hint: "Check sentence 4: Mum makes..." },
-          { qNum: 55, q: "What do my brother and I draw pictures with?", ans: ["our crayons", "crayons"], chips: ["Our crayons", "A paintbrush", "Pencils", "Pens"], hint: "Check the last sentence: with our..." }
+          { qNum: 51, q: 'What is the weather like today?', ans: ['raining heavily', 'rainy', 'raining'], chips: ['Raining heavily', 'Sunny and warm', 'Cold and snowy', 'Windy'], hint: 'Read sentence one.' },
+          { qNum: 52, q: 'Where can I not go to play?', ans: ['the playground', 'playground'], chips: ['The playground', 'The library', 'The kitchen', 'The garden'], hint: 'Look at sentence two.' },
+          { qNum: 53, q: 'What colour is my raincoat?', ans: ['yellow'], chips: ['Yellow', 'Red', 'Blue', 'Green'], hint: 'Read sentence three.' },
+          { qNum: 54, q: 'What does Mum make for us?', ans: ['two cups of hot chocolate', 'hot chocolate'], chips: ['Two cups of hot chocolate', 'Cold juice', 'Hot soup', 'Warm milk'], hint: 'Look at sentence four.' },
+          { qNum: 55, q: 'What do my brother and I draw pictures with?', ans: ['our crayons', 'crayons'], chips: ['Our crayons', 'A paintbrush', 'Pencils', 'Chalk'], hint: 'Check the last sentence.' }
         ]
       },
       {
-        id: 12, title: 'My Birthday Party',
-        text: "Today is my seventh birthday. Mum buys a big strawberry cake with candles. My five best friends come to my house. We play fun games and sing a birthday song. Dad gives me a shiny new red bicycle. I feel very happy on my special day.",
-        note: "No-spoiler artwork: Festive lights — check the text for age, friends, and gift!",
+        id: 12,
+        title: 'My Birthday Party',
+        note: 'A festive ribbon hints at a celebration.',
+        text: 'Today is my seventh birthday. Mum buys a big strawberry cake with candles. My five best friends come to my house. We play fun games and sing a birthday song. Dad gives me a shiny new red bicycle. I feel very happy on my special day.',
         questions: [
-          { qNum: 56, q: "How old am I today?", ans: ["seven", "7", "seven years old"], chips: ["Seven", "Six", "Eight", "Five"], hint: "Check sentence 1: my ____ birthday." },
-          { qNum: 57, q: "What kind of cake does Mum buy?", ans: ["a big strawberry cake", "strawberry cake", "strawberry"], chips: ["Strawberry cake", "Chocolate cake", "Lemon cake", "Mango cake"], hint: "Check sentence 2: a big ____ cake." },
-          { qNum: 58, q: "How many best friends come to my house?", ans: ["five", "5"], chips: ["Five", "Three", "Four", "Six"], hint: "Check sentence 3: My ____ best friends." },
-          { qNum: 59, q: "What does Dad give me?", ans: ["a shiny new red bicycle", "a red bicycle", "red bicycle", "bicycle"], chips: ["A shiny new red bicycle", "A toy train", "A camera", "A yellow kite"], hint: "Check sentence 5: Dad gives me..." },
-          { qNum: 60, q: "How do I feel on my special day?", ans: ["very happy", "happy"], chips: ["Very happy", "Tired", "Sleepy", "Hungry"], hint: "Check the last sentence: I feel..." }
+          { qNum: 56, q: 'How old am I today?', ans: ['seven', '7', 'seven years old'], chips: ['Seven years old', 'Six years old', 'Eight years old', 'Five years old'], hint: 'Look at sentence one.' },
+          { qNum: 57, q: 'What kind of cake does Mum buy?', ans: ['big strawberry cake', 'a big strawberry cake', 'strawberry cake', 'strawberry'], chips: ['A big strawberry cake', 'A chocolate cake', 'A mango cake', 'A cheese cake'], hint: 'Read sentence two.' },
+          { qNum: 58, q: 'How many best friends come to my house?', ans: ['five', '5'], chips: ['Five', 'Three', 'Six', 'Seven'], hint: 'Look at sentence three.' },
+          { qNum: 59, q: 'What does Dad give me?', ans: ['shiny new red bicycle', 'a shiny new red bicycle', 'red bicycle', 'bicycle'], chips: ['A shiny new red bicycle', 'A toy train', 'A camera', 'A yellow kite'], hint: 'Read sentence five.' },
+          { qNum: 60, q: 'How do I feel on my special day?', ans: ['very happy', 'happy'], chips: ['Very happy', 'Very sleepy', 'Hungry', 'Tired'], hint: 'Check the last sentence.' }
         ]
       },
       {
-        id: 13, title: 'The Fruit Shop',
-        text: "Every Friday, Grandma goes to the fruit shop. She buys six sweet oranges and four red apples. She also picks a bunch of yellow bananas. The shopkeeper puts everything in a brown paper bag. When Grandma gets home, she washes the fruit. We eat them after dinner every night.",
-        note: "No-spoiler artwork: Corner wooden shop — read carefully for fruit counts and bag colour!",
+        id: 13,
+        title: 'The Fruit Shop',
+        note: 'A simple market awning keeps counts and colours hidden.',
+        text: 'Every Friday, Grandma goes to the fruit shop. She buys six sweet oranges and four red apples. She also picks a bunch of yellow bananas. The shopkeeper puts everything in a brown paper bag. When Grandma gets home, she washes the fruit. We eat them after dinner every night.',
         questions: [
-          { qNum: 61, q: "When does Grandma go to the fruit shop?", ans: ["every friday", "friday"], chips: ["Every Friday", "Every Sunday", "Every Monday", "Every Tuesday"], hint: "Check sentence 1: Every ____, Grandma goes..." },
-          { qNum: 62, q: "How many sweet oranges does she buy?", ans: ["six", "6"], chips: ["Six", "Four", "Three", "Five"], hint: "Check sentence 2: She buys ____ sweet oranges." },
-          { qNum: 63, q: "What colour are the bananas?", ans: ["yellow"], chips: ["Yellow", "Green", "Red", "Orange"], hint: "Check sentence 3: a bunch of ____ bananas." },
-          { qNum: 64, q: "Where does the shopkeeper put everything?", ans: ["in a brown paper bag", "brown paper bag", "paper bag"], chips: ["In a brown paper bag", "In a blue box", "In a basket", "In a trolley"], hint: "Check sentence 4: puts everything in..." },
-          { qNum: 65, q: "When do we eat the fruit?", ans: ["after dinner every night", "after dinner"], chips: ["After dinner every night", "In the morning", "At school", "At lunch time"], hint: "Check the last sentence: We eat them..." }
+          { qNum: 61, q: 'When does Grandma go to the fruit shop?', ans: ['every friday', 'friday'], chips: ['Every Friday', 'Every Sunday', 'Every Saturday', 'Every Wednesday'], hint: 'Check the first two words.' },
+          { qNum: 62, q: 'How many sweet oranges does she buy?', ans: ['six', '6'], chips: ['Six', 'Four', 'Five', 'Seven'], hint: 'Read sentence two.' },
+          { qNum: 63, q: 'What colour are the bananas?', ans: ['yellow'], chips: ['Yellow', 'Green', 'Red', 'Purple'], hint: 'Look at sentence three.' },
+          { qNum: 64, q: 'Where does the shopkeeper put everything?', ans: ['in a brown paper bag', 'brown paper bag', 'paper bag'], chips: ['In a brown paper bag', 'In a blue mat', 'In a basket', 'In a box'], hint: 'Read sentence four.' },
+          { qNum: 65, q: 'When do we eat the fruit?', ans: ['after dinner every night', 'after dinner'], chips: ['After dinner every night', 'For breakfast', 'At school', 'In the morning'], hint: 'Check the last sentence.' }
         ]
       },
       {
-        id: 14, title: 'A Busy Morning',
+        id: 14,
+        title: 'A Busy Morning',
+        note: 'Soft morning light hints at the start of the school day.',
         text: "I wake up at seven o'clock every morning. I brush my teeth and wash my face. Then I put on my school uniform and white socks. For breakfast, I eat toast and drink warm milk. At eight o'clock, I take my school bag. I walk to the bus stop with Mum.",
-        note: "No-spoiler artwork: Warm morning sunlight — find the wake-up time and breakfast drink!",
         questions: [
-          { qNum: 66, q: "What time do I wake up every morning?", ans: ["seven o'clock", "at seven o'clock", "7 o'clock", "7:00"], chips: ["Seven o'clock", "Six o'clock", "Eight o'clock", "Nine o'clock"], hint: "Check sentence 1: I wake up at..." },
-          { qNum: 67, q: "What colour are my socks?", ans: ["white"], chips: ["White", "Blue", "Black", "Yellow"], hint: "Check sentence 3: and ____ socks." },
-          { qNum: 68, q: "What do I drink for breakfast?", ans: ["warm milk", "milk"], chips: ["Warm milk", "Orange juice", "Hot chocolate", "Cool water"], hint: "Check sentence 4: drink ____ ____." },
-          { qNum: 69, q: "What do I take at eight o'clock?", ans: ["my school bag", "school bag"], chips: ["My school bag", "My umbrella", "My raincoat", "My camera"], hint: "Check sentence 5: I take my..." },
-          { qNum: 70, q: "Who walks to the bus stop with me?", ans: ["mum", "mom"], chips: ["Mum", "Dad", "Grandma", "My sister"], hint: "Check the last sentence: with ____." }
+          { qNum: 66, q: 'What time do I wake up every morning?', ans: ["at seven o'clock", "seven o'clock", '7 oclock', '7:00'], chips: ["At seven o'clock", "At eight o'clock", "At six o'clock", "At nine o'clock"], hint: 'Read sentence one.' },
+          { qNum: 67, q: 'What colour are my socks?', ans: ['white'], chips: ['White', 'Blue', 'Black', 'Red'], hint: 'Look at sentence three.' },
+          { qNum: 68, q: 'What do I drink for breakfast?', ans: ['warm milk', 'milk'], chips: ['Warm milk', 'Orange juice', 'Hot chocolate', 'Hot soup'], hint: 'Read sentence four.' },
+          { qNum: 69, q: "What do I take at eight o'clock?", ans: ['my school bag', 'school bag'], chips: ['My school bag', 'My raincoat', 'My camera', 'My kite'], hint: 'Look at sentence five.' },
+          { qNum: 70, q: 'Who walks to the bus stop with me?', ans: ['mum', 'mom'], chips: ['Mum', 'Dad', 'Grandma', 'My brother'], hint: 'Check the last sentence.' }
         ]
       },
       {
-        id: 15, title: 'The Library',
-        text: "There is a quiet library near my home. I go there every Wednesday after school. There are hundreds of books on the tall shelves. I like to borrow picture books about dinosaurs. I sit at a small table to read carefully. Reading makes me learn many new things.",
-        note: "No-spoiler artwork: Quiet wooden bookshelves — check the text for the day and book topic!",
+        id: 15,
+        title: 'The Library',
+        note: 'A calm wooden archway suggests a quiet place to read.',
+        text: 'There is a quiet library near my home. I go there every Wednesday after school. There are hundreds of books on the tall shelves. I like to borrow picture books about dinosaurs. I sit at a small table to read carefully. Reading makes me learn many new things.',
         questions: [
-          { qNum: 71, q: "Where is the quiet library?", ans: ["near my home", "near home"], chips: ["Near my home", "In the park", "On the farm", "At the beach"], hint: "Check sentence 1: quiet library ____ my home." },
-          { qNum: 72, q: "When do I go to the library?", ans: ["every wednesday after school", "wednesday", "every wednesday"], chips: ["Every Wednesday after school", "Every Friday", "Every Sunday", "Every Monday"], hint: "Check sentence 2: I go there every..." },
-          { qNum: 73, q: "Where are the hundreds of books?", ans: ["on the tall shelves", "tall shelves", "on the shelves"], chips: ["On the tall shelves", "In the basket", "Under the chair", "On the floor"], hint: "Check sentence 3: on the..." },
-          { qNum: 74, q: "What kind of picture books do I like to borrow?", ans: ["dinosaurs", "picture books about dinosaurs", "about dinosaurs"], chips: ["Picture books about dinosaurs", "Books about cars", "Books about cooking", "Books about cats"], hint: "Check sentence 4: about ____." },
-          { qNum: 75, q: "Where do I sit to read carefully?", ans: ["at a small table", "a small table", "small table"], chips: ["At a small table", "On the soft sofa", "On the bench", "On the grass"], hint: "Check sentence 5: I sit at..." }
+          { qNum: 71, q: 'Where is the quiet library?', ans: ['near my home'], chips: ['Near my home', 'At the beach', 'In the park', 'At the airport'], hint: 'Read sentence one.' },
+          { qNum: 72, q: 'When do I go to the library?', ans: ['every wednesday after school', 'every wednesday', 'wednesday'], chips: ['Every Wednesday after school', 'Every Friday', 'Every Sunday', 'Last Saturday'], hint: 'Look at sentence two.' },
+          { qNum: 73, q: 'Where are the hundreds of books?', ans: ['on the tall shelves', 'tall shelves', 'shelves'], chips: ['On the tall shelves', 'On the sofa', 'In the basket', 'Under the tree'], hint: 'Read sentence three.' },
+          { qNum: 74, q: 'What kind of picture books do I like to borrow?', ans: ['picture books about dinosaurs', 'about dinosaurs', 'dinosaurs'], chips: ['Picture books about dinosaurs', 'Books about planes', 'Books about fruit', 'Books about rain'], hint: 'Look at sentence four.' },
+          { qNum: 75, q: 'Where do I sit to read carefully?', ans: ['at a small table', 'small table'], chips: ['At a small table', 'On the soft sofa', 'On the bench', 'On the bed'], hint: 'Read sentence five.' }
         ]
       },
       {
-        id: 16, title: "My Grandma's Garden",
-        text: "My grandma has a beautiful garden at her house. She grows purple flowers and fresh green tomatoes. Every morning she waters the plants with a blue can. Tiny bees and pretty butterflies fly around the flowers. I like to sit on the bench beside her. Her garden smells so sweet and fresh.",
-        note: "No-spoiler artwork: Sunny garden — read closely for flower and watering can colours!",
+        id: 16,
+        title: "My Grandma's Garden",
+        note: 'Read closely to find the colours and garden visitors.',
+        text: 'My grandma has a beautiful garden at her house. She grows purple flowers and fresh green tomatoes. Every morning she waters the plants with a blue can. Tiny bees and pretty butterflies fly around the flowers. I like to sit on the bench beside her. Her garden smells so sweet and fresh.',
         questions: [
-          { qNum: 76, q: "Who has a beautiful garden?", ans: ["my grandma", "grandma"], chips: ["My grandma", "My mum", "My teacher", "My sister"], hint: "Check sentence 1: ____ has a beautiful garden." },
-          { qNum: 77, q: "What colour are the flowers she grows?", ans: ["purple"], chips: ["Purple", "Red", "Yellow", "White"], hint: "Check sentence 2: grows ____ flowers." },
-          { qNum: 78, q: "What does she use to water the plants?", ans: ["a blue can", "blue can"], chips: ["A blue can", "A red bucket", "A green hose", "A small cup"], hint: "Check sentence 3: waters the plants with..." },
-          { qNum: 79, q: "What flies around the flowers?", ans: ["tiny bees and pretty butterflies", "bees and butterflies"], chips: ["Tiny bees and pretty butterflies", "Funny monkeys", "Two birds", "Big kites"], hint: "Check sentence 4: fly around the flowers." },
-          { qNum: 80, q: "Where do I like to sit?", ans: ["on the bench beside her", "on the bench", "the bench"], chips: ["On the bench beside her", "On the grass", "In the kitchen", "At a desk"], hint: "Check sentence 5: I like to sit..." }
+          { qNum: 76, q: 'Who has a beautiful garden?', ans: ['my grandma', 'grandma'], chips: ['My grandma', 'My teacher', 'My sister', 'My friend'], hint: 'Read sentence one.' },
+          { qNum: 77, q: 'What colour are the flowers she grows?', ans: ['purple'], chips: ['Purple', 'Yellow', 'White', 'Red'], hint: 'Look at sentence two.' },
+          { qNum: 78, q: 'What does she use to water the plants?', ans: ['a blue can', 'blue can', 'can'], chips: ['A blue can', 'A green spade', 'A bucket', 'A cup'], hint: 'Read sentence three.' },
+          { qNum: 79, q: 'What flies around the flowers?', ans: ['tiny bees and pretty butterflies', 'bees and butterflies'], chips: ['Tiny bees and pretty butterflies', 'Little birds', 'Kites', 'Airplanes'], hint: 'Look at sentence four.' },
+          { qNum: 80, q: 'Where do I like to sit?', ans: ['on the bench beside her', 'on the bench', 'bench'], chips: ['On the bench beside her', 'On the grass', 'At the table', 'In the room'], hint: 'Read sentence five.' }
         ]
       },
       {
-        id: 17, title: 'A Farmer',
-        text: "I would like to be a farmer. I would wear a straw hat and blue jeans. I would live on a big green farm. Every morning I would feed the white sheep. I would also pick fresh carrots and sweet corn. I would love working under the bright sun.",
-        note: "No-spoiler artwork: Wide green hills — read to discover the animals and vegetables!",
+        id: 17,
+        title: 'A Farmer',
+        note: 'Rolling green hills suggest peaceful countryside life.',
+        text: 'I would like to be a farmer. I would wear a straw hat and blue jeans. I would live on a big green farm. Every morning I would feed the white sheep. I would also pick fresh carrots and sweet corn. I would love working under the bright sun.',
         questions: [
-          { qNum: 81, q: "What would I like to be?", ans: ["a farmer", "farmer"], chips: ["A farmer", "A chef", "A pilot", "An artist"], hint: "Check sentence 1 for the job." },
-          { qNum: 82, q: "What would I wear on my head?", ans: ["a straw hat", "straw hat"], chips: ["A straw hat", "A white hat", "A red helmet", "A blue cap"], hint: "Check sentence 2: wear a ____ ____." },
-          { qNum: 83, q: "Where would I live?", ans: ["on a big green farm", "a big green farm", "farm"], chips: ["On a big green farm", "In a library", "In a hospital", "At the beach"], hint: "Check sentence 3: I would live on..." },
-          { qNum: 84, q: "Which animals would I feed every morning?", ans: ["the white sheep", "white sheep", "sheep"], chips: ["The white sheep", "The brown dogs", "The baby pandas", "The lions"], hint: "Check sentence 4: feed the..." },
-          { qNum: 85, q: "What fresh vegetables would I pick?", ans: ["fresh carrots and sweet corn", "carrots and corn", "carrots and sweet corn"], chips: ["Fresh carrots and sweet corn", "Tomatoes and peas", "Potatoes and beans", "Apples and oranges"], hint: "Check sentence 5: pick fresh..." }
+          { qNum: 81, q: 'What would I like to be?', ans: ['a farmer', 'farmer'], chips: ['A farmer', 'A chef', 'A pilot', 'A doctor'], hint: 'Check sentence one.' },
+          { qNum: 82, q: 'What would I wear on my head?', ans: ['a straw hat', 'straw hat'], chips: ['A straw hat', 'A red helmet', 'A tall white hat', 'A cap'], hint: 'Read sentence two.' },
+          { qNum: 83, q: 'Where would I live?', ans: ['on a big green farm', 'big green farm', 'farm'], chips: ['On a big green farm', 'In a restaurant', 'At the airport', 'In the city'], hint: 'Look at sentence three.' },
+          { qNum: 84, q: 'Which animals would I feed every morning?', ans: ['the white sheep', 'white sheep', 'sheep'], chips: ['The white sheep', 'Tall giraffes', 'Baby pandas', 'Pet dogs'], hint: 'Read sentence four.' },
+          { qNum: 85, q: 'What fresh vegetables would I pick?', ans: ['fresh carrots and sweet corn', 'carrots and corn'], chips: ['Fresh carrots and sweet corn', 'Green tomatoes', 'Red apples', 'Yellow bananas'], hint: 'Look at sentence five.' }
         ]
       },
       {
-        id: 18, title: 'Going to the Supermarket',
-        text: "Mum and I go to the supermarket together. I push a big metal trolley along the aisles. We buy a bottle of milk and some eggs. Mum also chooses a loaf of soft bread. We pay the money at the counter. Then we carry the heavy bags home happily.",
-        note: "No-spoiler artwork: Neighborhood shop — check the text for what they buy!",
+        id: 18,
+        title: 'Going to the Supermarket',
+        note: 'A simple storefront avoids revealing what they buy.',
+        text: 'Mum and I go to the supermarket together. I push a big metal trolley along the aisles. We buy a bottle of milk and some eggs. Mum also chooses a loaf of soft bread. We pay the money at the counter. Then we carry the heavy bags home happily.',
         questions: [
-          { qNum: 86, q: "Who do I go to the supermarket with?", ans: ["mum", "mom"], chips: ["Mum", "Dad", "Grandma", "My brother"], hint: "Check sentence 1: ____ and I go..." },
-          { qNum: 87, q: "What do I push along the aisles?", ans: ["a big metal trolley", "trolley", "metal trolley"], chips: ["A big metal trolley", "A red bicycle", "A small basket", "A blue box"], hint: "Check sentence 2: I push a..." },
-          { qNum: 88, q: "What do we buy in a bottle?", ans: ["milk", "a bottle of milk"], chips: ["Milk", "Juice", "Water", "Soup"], hint: "Check sentence 3: a bottle of..." },
-          { qNum: 89, q: "Where do we pay the money?", ans: ["at the counter", "the counter", "counter"], chips: ["At the counter", "Near the door", "By the window", "In the car"], hint: "Check sentence 5: pay the money..." },
-          { qNum: 90, q: "How do we carry the heavy bags home?", ans: ["happily"], chips: ["Happily", "Slowly", "Sadly", "Quietly"], hint: "Check the last sentence: carry the heavy bags home..." }
+          { qNum: 86, q: 'Who do I go to the supermarket with?', ans: ['mum', 'mom'], chips: ['Mum', 'Dad', 'Grandma', 'My brother'], hint: 'Read sentence one.' },
+          { qNum: 87, q: 'What do I push along the aisles?', ans: ['a big metal trolley', 'big metal trolley', 'trolley'], chips: ['A big metal trolley', 'A red bicycle', 'A picnic basket', 'A chair'], hint: 'Look at sentence two.' },
+          { qNum: 88, q: 'What do we buy in a bottle?', ans: ['milk'], chips: ['Milk', 'Juice', 'Soup', 'Hot chocolate'], hint: 'Read sentence three.' },
+          { qNum: 89, q: 'Where do we pay the money?', ans: ['at the counter', 'counter'], chips: ['At the counter', 'By the door', 'On the bench', 'In the kitchen'], hint: 'Read sentence five.' },
+          { qNum: 90, q: 'How do we carry the heavy bags home?', ans: ['happily'], chips: ['Happily', 'Slowly', 'Quietly', 'Sadly'], hint: 'Check the very last word.' }
         ]
       },
       {
-        id: 19, title: 'Winter Fun',
-        text: "December is a cold winter month. I wear my thick red scarf and warm gloves. My family drinks hot soup in the dining room. At night, we see pretty Christmas lights outside. I hang a big green stocking near my bed. I hope Santa Claus brings me a toy train.",
-        note: "No-spoiler artwork: Snowy winter evening — find the scarf colour and Christmas wish!",
+        id: 19,
+        title: 'Winter Fun',
+        note: 'Drifting snowflakes evoke a cozy winter evening.',
+        text: 'December is a cold winter month. I wear my thick red scarf and warm gloves. My family drinks hot soup in the dining room. At night, we see pretty Christmas lights outside. I hang a big green stocking near my bed. I hope Santa Claus brings me a toy train.',
         questions: [
-          { qNum: 91, q: "Which month is a cold winter month?", ans: ["december"], chips: ["December", "January", "August", "May"], hint: "Check the very first word of sentence 1!" },
-          { qNum: 92, q: "What colour is my thick scarf?", ans: ["red"], chips: ["Red", "Green", "Blue", "Yellow"], hint: "Check sentence 2: thick ____ scarf." },
-          { qNum: 93, q: "Where does my family drink hot soup?", ans: ["in the dining room", "dining room"], chips: ["In the dining room", "In the garden", "In the park", "In the kitchen"], hint: "Check sentence 3: drinks hot soup in..." },
-          { qNum: 94, q: "What do I hang near my bed?", ans: ["a big green stocking", "green stocking", "stocking"], chips: ["A big green stocking", "A red hat", "A yellow coat", "A blue bag"], hint: "Check sentence 5: I hang a..." },
-          { qNum: 95, q: "What toy do I hope Santa Claus brings me?", ans: ["a toy train", "toy train"], chips: ["A toy train", "A red ball", "A kite", "A bicycle"], hint: "Check the last sentence: brings me a..." }
+          { qNum: 91, q: 'Which month is a cold winter month?', ans: ['december'], chips: ['December', 'Summer', 'Saturday', 'Friday'], hint: 'Look at the first word.' },
+          { qNum: 92, q: 'What colour is my thick scarf?', ans: ['red'], chips: ['Red', 'Blue', 'Green', 'Yellow'], hint: 'Read sentence two.' },
+          { qNum: 93, q: 'Where does my family drink hot soup?', ans: ['in the dining room', 'dining room'], chips: ['In the dining room', 'In the park', 'At the beach', 'On the sofa'], hint: 'Read sentence three.' },
+          { qNum: 94, q: 'What do I hang near my bed?', ans: ['a big green stocking', 'big green stocking', 'green stocking', 'stocking'], chips: ['A big green stocking', 'A yellow raincoat', 'A red ball', 'A blue mat'], hint: 'Read sentence five.' },
+          { qNum: 95, q: 'What toy do I hope Santa Claus brings me?', ans: ['a toy train', 'toy train'], chips: ['A toy train', 'A red bicycle', 'A yellow kite', 'A camera'], hint: 'Check the last sentence.' }
         ]
       },
       {
-        id: 20, title: 'An Artist',
-        text: "I would like to be an artist. I would wear a colourful apron with pockets. I would hold a wooden paintbrush in my hand. I would paint in a sunny room by the window. Every day I would draw pretty trees and mountains. I would give my paintings to my family.",
-        note: "No-spoiler artwork: Sunny attic studio — read to see what the artist paints!",
+        id: 20,
+        title: 'An Artist',
+        note: 'Soft daylight and blank paper inspire imagination.',
+        text: 'I would like to be an artist. I would wear a colourful apron with pockets. I would hold a wooden paintbrush in my hand. I would paint in a sunny room by the window. Every day I would draw pretty trees and mountains. I would give my paintings to my family.',
         questions: [
-          { qNum: 96, q: "What would I like to be?", ans: ["an artist", "artist"], chips: ["An artist", "A doctor", "A chef", "A farmer"], hint: "Check sentence 1: I would like to be..." },
-          { qNum: 97, q: "What would my apron have on it?", ans: ["pockets"], chips: ["Pockets", "Stars", "Buttons", "Flowers"], hint: "Check sentence 2: a colourful apron with..." },
-          { qNum: 98, q: "What would I hold in my hand?", ans: ["a wooden paintbrush", "wooden paintbrush", "paintbrush"], chips: ["A wooden paintbrush", "A pencil", "A crayon", "A camera"], hint: "Check sentence 3: hold a..." },
-          { qNum: 99, q: "Where would I paint?", ans: ["in a sunny room by the window", "in a sunny room", "by the window"], chips: ["In a sunny room by the window", "In the library", "In the park", "In the kitchen"], hint: "Check sentence 4: I would paint..." },
-          { qNum: 100, q: "Who would I give my paintings to?", ans: ["my family", "family", "to my family"], chips: ["My family", "My teacher", "My friends", "My dog"], hint: "Check the last sentence: give my paintings to..." }
+          { qNum: 96, q: 'What would I like to be?', ans: ['an artist', 'artist'], chips: ['An artist', 'A farmer', 'A pilot', 'A doctor'], hint: 'Read sentence one.' },
+          { qNum: 97, q: 'What would my apron have on it?', ans: ['pockets'], chips: ['Pockets', 'Stars', 'Gold wings', 'A badge'], hint: 'Look at sentence two.' },
+          { qNum: 98, q: 'What would I hold in my hand?', ans: ['a wooden paintbrush', 'wooden paintbrush', 'paintbrush'], chips: ['A wooden paintbrush', 'A red ball', 'A camera', 'A blue can'], hint: 'Read sentence three.' },
+          { qNum: 99, q: 'Where would I paint?', ans: ['in a sunny room by the window', 'sunny room', 'by the window'], chips: ['In a sunny room by the window', 'In the kitchen', 'At the zoo', 'In the library'], hint: 'Read sentence four.' },
+          { qNum: 100, q: 'Who would I give my paintings to?', ans: ['my family', 'family'], chips: ['My family', 'My teacher', 'The shopkeeper', 'My pet dog'], hint: 'Check the very last sentence.' }
         ]
       }
     ];
 
     const BADGES = [
-      { id: 'b1', icon: '🌱', name: 'Sprout Reader', req: 5, desc: 'Answer 5 questions' },
-      { id: 'b2', icon: '🌻', name: 'Story Explorer', req: 20, desc: 'Answer 20 questions' },
-      { id: 'b3', icon: '🦊', name: 'Fox Friend', req: 40, desc: 'Answer 40 questions' },
-      { id: 'b4', icon: '🌈', name: 'Rainbow Star', req: 60, desc: 'Answer 60 questions' },
-      { id: 'b5', icon: '🏰', name: 'Storybook Keeper', req: 80, desc: 'Answer 80 questions' },
-      { id: 'b6', icon: '👑', name: 'Quest Champion', req: 100, desc: 'Complete all 100' }
+      { id: 'starter', icon: '🌱', name: 'First Steps', desc: 'Complete 5 questions', req: 5 },
+      { id: 'reader', icon: '📘', name: 'Happy Reader', desc: 'Complete 20 questions', req: 20 },
+      { id: 'explorer', icon: '🧭', name: 'Story Explorer', desc: 'Complete 40 questions', req: 40 },
+      { id: 'scholar', icon: '🌟', name: 'Star Scholar', desc: 'Complete 60 questions', req: 60 },
+      { id: 'hero', icon: '🦊', name: 'Fox Hero', desc: 'Complete 80 questions', req: 80 },
+      { id: 'master', icon: '🏆', name: 'Quest Master', desc: 'Complete all 100 questions', req: 100 }
     ];
 
     // =========================================================================
-    // 2. 20 DISTINCT NON-SPOILER GHIBLI-INSPIRED SVG STORYBOOK ILLUSTRATIONS
+    // 3. 20 UNIQUE NON-SPOILER PASTEL SVG STORYBOOK ILLUSTRATIONS
     // =========================================================================
-    function buildStorySvg(passageId) {
+    function buildStorySvg(id) {
       const palettes = [
-        ['#E8F3EC', '#FEF3C7', '#4D7C66'], // 1 Doctor
-        ['#FEF3C7', '#FFEDD5', '#B45309'], // 2 Chef
-        ['#E2E8F0', '#FEF3C7', '#475569'], // 3 Firefighter
-        ['#E0E7FF', '#FEF9C3', '#3730A3'], // 4 Police
-        ['#E0F2FE', '#FEF3C7', '#0369A1'], // 5 Pilot
-        ['#ECFCCB', '#FEF3C7', '#4D7C0F'], // 6 Pet Dog
-        ['#DCFCE7', '#FEF9C3', '#15803D'], // 7 Picnic
-        ['#CFFAFE', '#FEF3C7', '#0E7490'], // 8 Beach
-        ['#FEF3C7', '#E8F3EC', '#92400E'], // 9 Classroom
-        ['#D1FAE5', '#FEF3C7', '#047857'], // 10 Zoo
-        ['#E0F2FE', '#F1F5F9', '#334155'], // 11 Rainy Day
-        ['#FCE7F3', '#FEF3C7', '#BE185D'], // 12 Birthday
-        ['#FFEDD5', '#DCFCE7', '#C2410C'], // 13 Fruit Shop
-        ['#FEF9C3', '#E0F2FE', '#A16207'], // 14 Morning
-        ['#EDE9FE', '#FEF3C7', '#5B21B6'], // 15 Library
-        ['#DCFCE7', '#FCE7F3', '#166534'], // 16 Garden
-        ['#ECFCCB', '#E0F2FE', '#3F6212'], // 17 Farmer
-        ['#FEF3C7', '#D1FAE5', '#B45309'], // 18 Supermarket
-        ['#E0F2FE', '#F8FAFC', '#1D4ED8'], // 19 Winter
-        ['#FAE8FF', '#FEF3C7', '#86198F']  // 20 Artist
+        ['#E0F2FE', '#DCFCE7', '#6B9080'],
+        ['#FEF3C7', '#FFEDD5', '#D97706'],
+        ['#FFE4E6', '#FEF3C7', '#E11D48'],
+        ['#E0E7FF', '#E0F2FE', '#4F46E5'],
+        ['#DBEAFE', '#F0F9FF', '#0284C7'],
+        ['#DCFCE7', '#FEF9C3', '#16A34A']
       ];
-      const [c1, c2, acc] = palettes[(passageId - 1) % palettes.length];
-      const motifs = {
-        1: `<path d="M120 140 h160 v95 h-160 z" fill="#FFFDF7" stroke="${acc}" stroke-width="4" rx="14"/><circle cx="200" cy="112" r="24" fill="#FDE68A" stroke="${acc}" stroke-width="3.5"/><path d="M180 175 q20 26 40 0" fill="none" stroke="${acc}" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="175" r="7" fill="${acc}" opacity="0.5"/><circle cx="250" cy="175" r="7" fill="${acc}" opacity="0.5"/>`,
-        2: `<path d="M140 120 c0-34 120-34 120 0 v24 h-120 z" fill="#FFFFFF" stroke="${acc}" stroke-width="4"/><rect x="150" y="144" width="100" height="72" rx="12" fill="#FDE68A" stroke="${acc}" stroke-width="4"/><path d="M170 90 q10-18 20 0 q10-18 20 0" fill="none" stroke="${acc}" stroke-width="3" opacity="0.6"/>`,
-        3: `<path d="M90 220 v-55 l40-26 l40 26 v55 z" fill="#FFFDF7" stroke="${acc}" stroke-width="3.5"/><path d="M230 220 v-65 l40-26 l40 26 v65 z" fill="#FFFDF7" stroke="${acc}" stroke-width="3.5"/><circle cx="200" cy="100" r="18" fill="#FDE68A" stroke="${acc}" stroke-width="3"/><circle cx="200" cy="100" r="32" fill="#FDE68A" opacity="0.35"/>`,
-        4: `<rect x="60" y="145" width="70" height="80" rx="8" fill="#FFFDF7" stroke="${acc}" stroke-width="3.5"/><rect x="270" y="145" width="70" height="80" rx="8" fill="#FFFDF7" stroke="${acc}" stroke-width="3.5"/><circle cx="150" cy="95" r="12" fill="#FDE68A" stroke="${acc}" stroke-width="3"/><circle cx="200" cy="88" r="12" fill="#FDE68A" stroke="${acc}" stroke-width="3"/><circle cx="250" cy="95" r="12" fill="#FDE68A" stroke="${acc}" stroke-width="3"/>`,
-        5: `<ellipse cx="140" cy="108" rx="46" ry="24" fill="#FFFFFF" stroke="${acc}" stroke-width="3" opacity="0.9"/><ellipse cx="240" cy="96" rx="58" ry="28" fill="#FFFFFF" stroke="${acc}" stroke-width="3" opacity="0.9"/><path d="M70 220 q130-60 260 0 z" fill="#BBF7D0" stroke="${acc}" stroke-width="3"/>`,
-        6: `<path d="M60 220 q140-70 280 0 z" fill="#BEF264" opacity="0.85"/><circle cx="200" cy="150" r="22" fill="#FFFDF7" stroke="${acc}" stroke-width="3.5"/><circle cx="176" cy="122" r="9" fill="#FFFDF7" stroke="${acc}" stroke-width="3"/><circle cx="200" cy="116" r="9" fill="#FFFDF7" stroke="${acc}" stroke-width="3"/><circle cx="224" cy="122" r="9" fill="#FFFDF7" stroke="${acc}" stroke-width="3"/>`,
-        7: `<rect x="184" y="130" width="32" height="90" rx="8" fill="#92400E" stroke="#451A03" stroke-width="3.5"/><circle cx="200" cy="102" r="54" fill="#86EFAC" stroke="${acc}" stroke-width="3.5"/><circle cx="156" cy="124" r="36" fill="#4ADE80" stroke="${acc}" stroke-width="3.5"/><circle cx="244" cy="124" r="36" fill="#4ADE80" stroke="${acc}" stroke-width="3.5"/>`,
-        8: `<path d="M40 165 q60-28 120 0 t120 0 t80 0 v65 h-320 z" fill="#7DD3FC" stroke="${acc}" stroke-width="3.5"/><circle cx="280" cy="84" r="28" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>`,
-        9: `<rect x="108" y="92" width="184" height="110" rx="14" fill="#FFFDF7" stroke="${acc}" stroke-width="4"/><line x1="200" y1="92" x2="200" y2="202" stroke="${acc}" stroke-width="3.5"/><line x1="108" y1="147" x2="292" y2="147" stroke="${acc}" stroke-width="3.5"/>`,
-        10: `<path d="M50 220 q150-90 300 0 z" fill="#86EFAC" stroke="${acc}" stroke-width="3.5"/><path d="M120 120 q80-55 160 0" fill="none" stroke="#92400E" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="145" r="28" fill="#4ADE80" stroke="${acc}" stroke-width="3"/><circle cx="290" cy="145" r="28" fill="#4ADE80" stroke="${acc}" stroke-width="3"/>`,
-        11: `<rect x="115" y="88" width="170" height="118" rx="14" fill="#BAE6FD" stroke="${acc}" stroke-width="4"/><line x1="200" y1="88" x2="200" y2="206" stroke="${acc}" stroke-width="3.5"/><path d="M150 112 l-10 26 m50-24 l-10 26 m50-24 l-10 26" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>`,
-        12: `<path d="M80 96 q120 44 240 0" fill="none" stroke="${acc}" stroke-width="3"/><polygon points="120,108 144,114 130,136" fill="#FDE68A" stroke="${acc}" stroke-width="2.5"/><polygon points="188,118 212,118 200,144" fill="#BAE6FD" stroke="${acc}" stroke-width="2.5"/><polygon points="256,114 280,108 270,136" fill="#FBCFE8" stroke="${acc}" stroke-width="2.5"/>`,
-        13: `<path d="M90 120 h220 l-20 42 h-180 z" fill="#FDE68A" stroke="${acc}" stroke-width="4"/><rect x="115" y="162" width="170" height="58" fill="#FFFDF7" stroke="${acc}" stroke-width="4"/>`,
-        14: `<circle cx="200" cy="148" r="46" fill="#FDE68A" stroke="${acc}" stroke-width="3.5"/><path d="M70 198 h260" stroke="${acc}" stroke-width="4" stroke-linecap="round"/><path d="M200 72 v-22 m-60 40 l-16-16 m136 16 l16-16" stroke="${acc}" stroke-width="4" stroke-linecap="round"/>`,
-        15: `<rect x="96" y="88" width="208" height="130" rx="10" fill="#FFFDF7" stroke="${acc}" stroke-width="4"/><line x1="96" y1="132" x2="304" y2="132" stroke="${acc}" stroke-width="3.5"/><line x1="96" y1="176" x2="304" y2="176" stroke="${acc}" stroke-width="3.5"/>`,
-        16: `<path d="M120 205 q80-90 160 0" fill="none" stroke="${acc}" stroke-width="6"/><circle cx="145" cy="160" r="14" fill="#F9A8D4" stroke="${acc}" stroke-width="2.5"/><circle cx="200" cy="134" r="16" fill="#FDE68A" stroke="${acc}" stroke-width="2.5"/><circle cx="255" cy="160" r="14" fill="#DDD6FE" stroke="${acc}" stroke-width="2.5"/>`,
-        17: `<path d="M40 198 q160-85 320 0 v32 h-320 z" fill="#BEF264" stroke="${acc}" stroke-width="3.5"/><ellipse cx="140" cy="96" rx="44" ry="20" fill="#FFFFFF" opacity="0.9"/><ellipse cx="265" cy="108" rx="38" ry="18" fill="#FFFFFF" opacity="0.9"/>`,
-        18: `<path d="M120 120 h160 l-18 82 h-124 z" fill="#FFFDF7" stroke="${acc}" stroke-width="4" stroke-linejoin="round"/><path d="M156 120 q44-52 88 0" fill="none" stroke="${acc}" stroke-width="4.5" stroke-linecap="round"/>`,
-        19: `<path d="M40 206 q160-50 320 0 v24 h-320 z" fill="#FFFFFF" stroke="${acc}" stroke-width="3"/><circle cx="120" cy="96" r="6" fill="#FFFFFF"/><circle cx="195" cy="78" r="7" fill="#FFFFFF"/><circle cx="260" cy="112" r="6" fill="#FFFFFF"/><circle cx="290" cy="82" r="5" fill="#FFFFFF"/>`,
-        20: `<ellipse cx="200" cy="150" rx="88" ry="52" fill="#FFFDF7" stroke="${acc}" stroke-width="4"/><circle cx="164" cy="132" r="11" fill="#FDE68A"/><circle cx="202" cy="124" r="11" fill="#BAE6FD"/><circle cx="238" cy="138" r="11" fill="#FBCFE8"/><circle cx="182" cy="166" r="11" fill="#BBF7D0"/>`
+      const [c1, c2, acc] = palettes[(id - 1) % palettes.length];
+
+      const icons = {
+        1: '<rect x="132" y="88" width="56" height="62" rx="14" fill="#FFFFFF" stroke="#6B9080" stroke-width="3.5"/><path d="M160 104 V134 M145 119 H175" stroke="#6B9080" stroke-width="6" stroke-linecap="round"/><circle cx="88" cy="118" r="14" fill="#FDE68A" opacity="0.65"/><circle cx="232" cy="96" r="10" fill="#BAE6FD" opacity="0.8"/>',
+        2: '<path d="M116 146 Q160 174 204 146 Z" fill="#FFFFFF" stroke="#D97706" stroke-width="3.5"/><path d="M134 118 Q138 102 134 90" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" opacity="0.7"/><path d="M160 112 Q164 96 160 82" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" opacity="0.7"/><path d="M186 118 Q190 102 186 90" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" opacity="0.7"/>',
+        3: '<path d="M160 82 L198 118 V162 H122 V118 Z" fill="#FFFFFF" stroke="#E11D48" stroke-width="3.5" stroke-linejoin="round"/><rect x="148" y="130" width="24" height="32" rx="4" fill="#FECDD3" stroke="#E11D48" stroke-width="2.5"/><circle cx="102" cy="100" r="12" fill="#FDE68A" opacity="0.7"/>',
+        4: '<rect x="86" y="128" width="148" height="14" rx="7" fill="#94A3B8" opacity="0.45"/><circle cx="160" cy="100" r="24" fill="#FEF3C7" stroke="#4F46E5" stroke-width="3"/><path d="M150 100 L158 108 L172 92" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        5: '<circle cx="132" cy="116" r="26" fill="#FFFFFF"/><circle cx="162" cy="108" r="32" fill="#FFFFFF"/><circle cx="192" cy="120" r="24" fill="#FFFFFF"/><path d="M74 92 Q90 84 102 94" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>',
+        6: '<ellipse cx="160" cy="134" rx="22" ry="18" fill="#FFFFFF" stroke="#16A34A" stroke-width="3"/><circle cx="138" cy="106" r="9" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.5"/><circle cx="154" cy="96" r="9" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.5"/><circle cx="170" cy="96" r="9" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.5"/><circle cx="184" cy="108" r="9" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.5"/>',
+        7: '<path d="M98 158 Q160 120 222 158 Z" fill="#FFFFFF" stroke="#6B9080" stroke-width="3"/><circle cx="218" cy="86" r="18" fill="#FDE047" opacity="0.85"/><path d="M104 104 Q118 92 132 104" fill="none" stroke="#6B9080" stroke-width="2.5" stroke-linecap="round"/>',
+        8: '<path d="M56 146 Q106 128 160 146 T264 146 V200 H56 Z" fill="#7DD3FC" opacity="0.75"/><path d="M56 162 Q106 148 160 162 T264 162 V200 H56 Z" fill="#38BDF8" opacity="0.55"/><circle cx="160" cy="94" r="20" fill="#FDE047" opacity="0.85"/>',
+        9: '<path d="M102 102 Q132 94 160 106 Q188 94 218 102 V154 Q188 144 160 156 Q132 144 102 154 Z" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3.5" stroke-linejoin="round"/><line x1="160" y1="106" x2="160" y2="156" stroke="#4F46E5" stroke-width="2.5"/>',
+        10: '<path d="M94 156 V112 Q160 72 226 112 V156" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round"/><circle cx="118" cy="112" r="16" fill="#BBF7D0"/><circle cx="202" cy="112" r="16" fill="#BBF7D0"/><path d="M126 156 Q160 132 194 156" fill="#FEF3C7"/>',
+        11: '<circle cx="160" cy="100" r="26" fill="#FFFFFF"/><circle cx="136" cy="108" r="20" fill="#FFFFFF"/><circle cx="184" cy="108" r="20" fill="#FFFFFF"/><line x1="136" y1="138" x2="130" y2="158" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/><line x1="160" y1="138" x2="154" y2="162" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/><line x1="184" y1="138" x2="178" y2="158" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>',
+        12: '<polygon points="160,82 170,104 194,106 176,122 182,146 160,134 138,146 144,122 126,106 150,104" fill="#FDE047" stroke="#D97706" stroke-width="3"/><circle cx="106" cy="110" r="8" fill="#F9A8D4"/><circle cx="214" cy="110" r="8" fill="#93C5FD"/>',
+        13: '<path d="M96 108 H224 L212 132 Q196 142 180 132 Q160 142 140 132 Q124 142 108 132 Z" fill="#FFFFFF" stroke="#D97706" stroke-width="3.5" stroke-linejoin="round"/><rect x="112" y="132" width="96" height="34" rx="6" fill="#FEF3C7" opacity="0.8"/>',
+        14: '<circle cx="160" cy="128" r="30" fill="#FDE68A" stroke="#D97706" stroke-width="3"/><path d="M74 152 Q160 128 246 152 V200 H74 Z" fill="#FFFFFF" opacity="0.7"/>',
+        15: '<path d="M116 160 V116 Q160 72 204 116 V160 Z" fill="#FFFFFF" stroke="#6B9080" stroke-width="4"/><line x1="160" y1="90" x2="160" y2="160" stroke="#6B9080" stroke-width="2.5"/><line x1="116" y1="128" x2="204" y2="128" stroke="#6B9080" stroke-width="2.5"/>',
+        16: '<path d="M160 156 Q160 112 160 98" fill="none" stroke="#16A34A" stroke-width="4"/><ellipse cx="138" cy="126" rx="18" ry="10" transform="rotate(-24 138 126)" fill="#86EFAC" stroke="#16A34A" stroke-width="2.5"/><ellipse cx="182" cy="120" rx="18" ry="10" transform="rotate(24 182 120)" fill="#86EFAC" stroke="#16A34A" stroke-width="2.5"/>',
+        17: '<path d="M40 156 Q120 108 190 150 Q240 122 290 158 V200 H40 Z" fill="#86EFAC" stroke="#16A34A" stroke-width="3"/><circle cx="232" cy="84" r="18" fill="#FDE047" opacity="0.8"/>',
+        18: '<rect x="114" y="102" width="92" height="58" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.5"/><path d="M114 122 H206" stroke="#0284C7" stroke-width="3"/><rect x="142" y="132" width="36" height="28" rx="4" fill="#E0F2FE"/>',
+        19: '<path d="M160 88 V152 M128 120 H192 M138 98 L182 142 M182 98 L138 142" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="100" r="6" fill="#FFFFFF"/><circle cx="212" cy="144" r="7" fill="#FFFFFF"/>',
+        20: '<ellipse cx="160" cy="124" rx="48" ry="34" fill="#FFFFFF" stroke="#6B9080" stroke-width="3.5"/><circle cx="136" cy="116" r="6" fill="#CBD5E1"/><circle cx="158" cy="104" r="6" fill="#CBD5E1"/><circle cx="182" cy="118" r="6" fill="#CBD5E1"/><circle cx="168" cy="138" r="8" fill="#E2E8F0"/>'
       };
+
       return `
-        <svg viewBox="0 0 400 260" class="w-full h-full" role="img" aria-label="Storybook illustration for passage ${passageId}">
+        <svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Storybook illustration for Passage ${id}">
           <defs>
-            <linearGradient id="bg_${passageId}" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="bgGrad_${id}" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="${c1}" />
               <stop offset="100%" stop-color="${c2}" />
             </linearGradient>
           </defs>
-          <rect width="400" height="260" fill="url(#bg_${passageId})" />
-          ${motifs[passageId] || motifs[1]}
-          <g opacity="0.22">
-            <circle cx="48" cy="48" r="10" fill="#FFFFFF"/>
-            <circle cx="348" cy="52" r="14" fill="#FFFFFF"/>
-          </g>
+          <rect width="320" height="200" rx="18" fill="url(#bgGrad_${id})" />
+          <path d="M0 162 Q80 144 160 162 T320 158 V200 H0 Z" fill="#FFFFFF" opacity="0.5" />
+          ${icons[id] || icons[1]}
+          <circle cx="44" cy="40" r="4" fill="#FFFFFF" opacity="0.85" />
+          <circle cx="276" cy="44" r="5" fill="#FFFFFF" opacity="0.8" />
+          <rect x="14" y="14" width="292" height="172" rx="12" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="6 6" opacity="0.35" />
         </svg>
       `;
     }
 
     // =========================================================================
-    // 3. STATE & SAFE PERSISTENCE (localStorage)
+    // 4. STATE & SAFE LOCALSTORAGE PERSISTENCE
     // =========================================================================
-    const STORAGE_KEY = 'english_reading_quest_100_final_v1';
+    const STORAGE_KEY = 'english_reading_quest_state_v3';
 
     function loadProgress() {
       const defaults = {
-        answered: {}, // key: qNum -> { correct: true, mode, attempts }
+        answered: {},
         stars: 0,
         xp: 0,
         streak: 0,
@@ -869,14 +785,28 @@
         if (!raw) return defaults;
         const parsed = JSON.parse(raw);
         return {
-          ...defaults,
-          ...parsed,
-          answered: parsed.answered && typeof parsed.answered === 'object' ? parsed.answered : {}
+          answered: parsed && typeof parsed.answered === 'object' && parsed.answered ? parsed.answered : {},
+          stars: Number.isFinite(parsed.stars) ? Math.max(0, parsed.stars) : 0,
+          xp: Number.isFinite(parsed.xp) ? Math.max(0, parsed.xp) : 0,
+          streak: Number.isFinite(parsed.streak) ? Math.max(0, parsed.streak) : 0,
+          maxStreak: Number.isFinite(parsed.maxStreak) ? Math.max(0, parsed.maxStreak) : 0,
+          layoutMode: ['auto', 'ipad', 'iphone'].includes(parsed.layoutMode) ? parsed.layoutMode : 'auto',
+          answerMode: ['chips', 'input'].includes(parsed.answerMode) ? parsed.answerMode : 'chips',
+          accent: parsed.accent === 'en-US' ? 'en-US' : 'en-GB',
+          speed: [0.75, 0.9, 1.0].includes(Number(parsed.speed)) ? Number(parsed.speed) : 0.9,
+          muted: Boolean(parsed.muted)
         };
       } catch (_) {
         return defaults;
       }
     }
+
+    const saved = loadProgress();
+    const state = {
+      currentPassageIdx: 0,
+      activeSentenceIdx: null,
+      ...saved
+    };
 
     function saveProgress() {
       try {
@@ -895,21 +825,13 @@
       } catch (_) {}
     }
 
-    const state = {
-      ...loadProgress(),
-      currentPassageIdx: 0,
-      activeSentenceIdx: null
-    };
-
     // =========================================================================
-    // 4. OPTION A: INDEXEDDB LOCAL ARTWORK MANAGER
+    // 5. INDEXEDDB PER-PASSAGE IMAGE STORAGE (STRICT CLOSURE-LOCKED ID)
     // =========================================================================
     const ART_DB_NAME = 'EnglishReadingQuestArtDB';
-    const ART_DB_VERSION = 1;
-    const ART_STORE_NAME = 'passages_art';
+    const ART_DB_VERSION = 2;
+    const ART_STORE_NAME = 'artworks';
     const customArtUrlCache = new Map();
-    const customArtMeta = new Map();
-    let singleReplaceTargetId = null;
 
     function openArtDb() {
       return new Promise((resolve, reject) => {
@@ -933,41 +855,68 @@
     async function dbGetAllArt() {
       const db = await openArtDb();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(ART_STORE_NAME, 'readonly');
-        const req = tx.objectStore(ART_STORE_NAME).getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
+        try {
+          const tx = db.transaction(ART_STORE_NAME, 'readonly');
+          const req = tx.objectStore(ART_STORE_NAME).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
       });
     }
 
     async function dbPutArt(record) {
       const db = await openArtDb();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(ART_STORE_NAME, 'readwrite');
-        const req = tx.objectStore(ART_STORE_NAME).put(record);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+        try {
+          const tx = db.transaction(ART_STORE_NAME, 'readwrite');
+          const req = tx.objectStore(ART_STORE_NAME).put(record);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
       });
     }
 
     async function dbDeleteArt(passageId) {
       const db = await openArtDb();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(ART_STORE_NAME, 'readwrite');
-        const req = tx.objectStore(ART_STORE_NAME).delete(passageId);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+        try {
+          const tx = db.transaction(ART_STORE_NAME, 'readwrite');
+          const req = tx.objectStore(ART_STORE_NAME).delete(Number(passageId));
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
       });
     }
 
-    async function dbClearAllArt() {
-      const db = await openArtDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(ART_STORE_NAME, 'readwrite');
-        const req = tx.objectStore(ART_STORE_NAME).clear();
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
+    function setArtCacheEntry(passageId, blob) {
+      removeArtCacheEntry(passageId);
+      customArtUrlCache.set(Number(passageId), URL.createObjectURL(blob));
+    }
+
+    function removeArtCacheEntry(passageId) {
+      const key = Number(passageId);
+      const prev = customArtUrlCache.get(key);
+      if (prev) {
+        try { URL.revokeObjectURL(prev); } catch (_) {}
+      }
+      customArtUrlCache.delete(key);
+    }
+
+    async function hydrateCustomArtFromDb() {
+      try {
+        const records = await dbGetAllArt();
+        records.forEach((rec) => {
+          if (rec && rec.passageId && rec.blob) {
+            setArtCacheEntry(Number(rec.passageId), rec.blob);
+          }
+        });
+      } catch (_) {}
     }
 
     function compressImageFile(file, maxWidth = 1200, quality = 0.82) {
@@ -985,12 +934,12 @@
               const c = document.createElement('canvas');
               c.width = targetW;
               c.height = targetH;
-              const cctx = c.getContext('2d');
-              cctx.drawImage(img, 0, 0, targetW, targetH);
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, targetW, targetH);
               c.toBlob((blob) => {
                 if (blob) return resolve({ blob, mime: blob.type || 'image/jpeg' });
                 const dataUrl = c.toDataURL('image/jpeg', quality);
-                fetch(dataUrl).then(r => r.blob()).then(b => resolve({ blob: b, mime: 'image/jpeg' })).catch(reject);
+                fetch(dataUrl).then((r) => r.blob()).then((b) => resolve({ blob: b, mime: 'image/jpeg' })).catch(reject);
               }, 'image/jpeg', quality);
             } catch (err) {
               reject(err);
@@ -1002,184 +951,70 @@
       });
     }
 
-    // Used STRICTLY for 'Batch Import All' — never for single-passage uploads
-    function extractPassageNumberFromFilename(name) {
-      if (!name) return null;
-      const base = name.replace(/\.[^.]+$/, '').toLowerCase();
-      const m = base.match(/(?:passage|p|art|img|image|q)?[\s_-]*0?([1-9]|1[0-9]|20)\b/i)
-        || base.match(/^0?([1-9]|1[0-9]|20)$/);
-      if (!m) return null;
-      const n = Number(m[1]);
-      return n >= 1 && n <= 20 ? n : null;
-    }
-
-    function setArtCacheEntry(passageId, blob, mime, size, updatedAt) {
-      const prev = customArtUrlCache.get(passageId);
-      if (prev) {
-        try { URL.revokeObjectURL(prev); } catch (_) {}
-      }
-      customArtUrlCache.set(passageId, URL.createObjectURL(blob));
-      customArtMeta.set(passageId, { mime, size, updatedAt });
-    }
-
-    function removeArtCacheEntry(passageId) {
-      const prev = customArtUrlCache.get(passageId);
-      if (prev) {
-        try { URL.revokeObjectURL(prev); } catch (_) {}
-      }
-      customArtUrlCache.delete(passageId);
-      customArtMeta.delete(passageId);
-    }
-
-    async function hydrateCustomArtFromDb() {
-      try {
-        const records = await dbGetAllArt();
-        records.forEach(rec => {
-          if (rec && rec.passageId && rec.blob) {
-            setArtCacheEntry(rec.passageId, rec.blob, rec.mime || 'image/jpeg', rec.blob.size || 0, rec.updatedAt || Date.now());
-          }
-        });
-      } catch (_) {}
-      updateArtStatusBadges();
-    }
-
-    function formatBytes(bytes) {
-      if (!bytes) return '0 KB';
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
-
-    function updateArtStatusBadges() {
-      const count = customArtUrlCache.size;
-      document.getElementById('artCountBadge').textContent = `${count}/20`;
-      document.getElementById('artManagerStatusPill').textContent = `${count}/20 Imported`;
-      let totalBytes = 0;
-      customArtMeta.forEach(m => { totalBytes += (m.size || 0); });
-      document.getElementById('artStorageUsageText').textContent =
-        `Local storage used: ${formatBytes(totalBytes)} · Compressed automatically (max 1200px, JPEG 0.82) for offline use.`;
-    }
-
-    // Batch import with filename matching (STRICTLY for Batch Import All / Dropzone)
-    async function handleBatchImportFiles(fileList) {
-      const files = Array.from(fileList || []).filter(f => f && f.type && f.type.startsWith('image/')).slice(0, 20);
-      if (!files.length) return showToast('Please choose valid image files (JPG, PNG, or WebP).');
-      showToast(`⏳ Compressing and importing ${files.length} images...`);
-
-      const used = new Set();
-      const pending = files.map(file => {
-        const matched = extractPassageNumberFromFilename(file.name);
-        if (matched && !used.has(matched)) {
-          used.add(matched);
-          return { passageId: matched, file };
-        }
-        return { passageId: null, file };
-      });
-
-      let nextSlot = 1;
-      for (const entry of pending) {
-        if (entry.passageId !== null) continue;
-        while (nextSlot <= 20 && (used.has(nextSlot) || customArtUrlCache.has(nextSlot))) nextSlot++;
-        if (nextSlot <= 20) {
-          entry.passageId = nextSlot;
-          used.add(nextSlot);
-          nextSlot++;
-        } else {
-          entry.passageId = (files.indexOf(entry.file) % 20) + 1;
-        }
-      }
-
-      let saved = 0;
-      for (const entry of pending) {
-        try {
-          const { blob, mime } = await compressImageFile(entry.file, 1200, 0.82);
-          const updatedAt = Date.now();
-          await dbPutArt({ passageId: entry.passageId, blob, mime, updatedAt });
-          setArtCacheEntry(entry.passageId, blob, mime, blob.size, updatedAt);
-          saved++;
-        } catch (_) {}
-      }
-
-      updateArtStatusBadges();
-      renderArtManagerGrid();
-      renderWorkspace();
-      showToast(`✅ Successfully imported ${saved} local images!`);
-    }
-
-    // CRITICAL FIX: Direct single-passage upload — NEVER runs filename regex matching
-    async function handleSingleReplaceFile(exactPassageId, file) {
-      const targetId = Number(exactPassageId);
+    async function saveArtworkToExactSlot(lockedPassageId, file) {
+      const targetId = Number(lockedPassageId);
       if (!targetId || targetId < 1 || targetId > 20) return;
       if (!file || !file.type || !file.type.startsWith('image/')) {
-        return showToast('Please select a valid image file (JPG, PNG, or WebP).');
+        showToast('Please select a valid image file (JPG, PNG, or WebP).');
+        return;
       }
       try {
         const { blob, mime } = await compressImageFile(file, 1200, 0.82);
-        const updatedAt = Date.now();
-        await dbPutArt({ passageId: targetId, blob, mime, updatedAt });
-        setArtCacheEntry(targetId, blob, mime, blob.size, updatedAt);
-        updateArtStatusBadges();
-        renderArtManagerGrid();
+        await dbPutArt({ passageId: targetId, blob, mime, updatedAt: Date.now() });
+        setArtCacheEntry(targetId, blob);
         renderWorkspace();
-        const pObj = PASSAGES.find(p => p.id === targetId);
-        showToast(`✅ Saved illustration directly to Passage ${targetId}${pObj ? `: ${pObj.title}` : ''}!`);
+        const pObj = PASSAGES.find((x) => x.id === targetId);
+        showToast(`Saved custom art to Passage ${targetId}${pObj ? ': ' + pObj.title : ''}!`);
       } catch (_) {
         showToast('Could not save this image. Please try again.');
       }
     }
 
-    function renderArtManagerGrid() {
-      const grid = document.getElementById('artManagerGrid');
-      grid.innerHTML = PASSAGES.map(p => {
-        const url = customArtUrlCache.get(p.id);
-        const meta = customArtMeta.get(p.id);
-        const preview = url
-          ? `<img src="${url}" alt="${p.title}" class="w-full h-full object-cover" />`
-          : buildStorySvg(p.id);
-        return `
-          <div class="rounded-2xl border-2 ${url ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200 bg-white'} p-2.5 flex flex-col gap-2">
-            <div class="aspect-[4/3] rounded-xl overflow-hidden bg-amber-50 border border-slate-200 relative">
-              ${preview}
-              <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full text-[10px] font-black ${url ? 'bg-emerald-700 text-white' : 'bg-slate-800/75 text-white'}">
-                ${url ? 'Local Image' : 'SVG Fallback'}
-              </span>
-            </div>
-            <div class="min-w-0">
-              <div class="text-[11px] font-black text-slate-800 truncate">P${p.id}. ${p.title}</div>
-              <div class="text-[10px] text-slate-500 font-bold">${meta ? formatBytes(meta.size) : 'Not uploaded yet'}</div>
-            </div>
-            <div class="flex items-center gap-1.5 mt-auto">
-              <button type="button" data-replace-id="${p.id}" class="replace-art-btn flex-1 py-1.5 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-[11px]">
-                Replace
-              </button>
-              ${url ? `<button type="button" data-clear-id="${p.id}" class="clear-art-btn py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">Clear</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
+    function renderPerPassageArtControls(passageId, hasCustomArt) {
+      const lockedId = Number(passageId);
+      const container = document.getElementById('perPassageArtControls');
+      container.innerHTML = '';
 
-      grid.querySelectorAll('.replace-art-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          singleReplaceTargetId = Number(btn.dataset.replaceId);
-          document.getElementById('singleArtInput').click();
-        });
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.className = 'hidden';
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) saveArtworkToExactSlot(lockedId, file);
+        fileInput.value = '';
       });
-      grid.querySelectorAll('.clear-art-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const id = Number(btn.dataset.clearId);
+
+      const uploadBtn = document.createElement('button');
+      uploadBtn.type = 'button';
+      uploadBtn.className = 'tap-card px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-[10px] sm:text-[11px] font-bold text-amber-950';
+      uploadBtn.textContent = hasCustomArt ? 'Replace Art' : 'Upload Art';
+      uploadBtn.addEventListener('click', () => fileInput.click());
+
+      container.appendChild(fileInput);
+      container.appendChild(uploadBtn);
+
+      if (hasCustomArt) {
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'tap-card px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[10px] sm:text-[11px] font-bold text-rose-700';
+        removeBtn.textContent = 'Remove';
+        removeBtn.addEventListener('click', async () => {
           try {
-            await dbDeleteArt(id);
-            removeArtCacheEntry(id);
-            updateArtStatusBadges();
-            renderArtManagerGrid();
+            await dbDeleteArt(lockedId);
+            removeArtCacheEntry(lockedId);
             renderWorkspace();
-            showToast(`Cleared local image for Passage ${id}.`);
-          } catch (_) {}
+            showToast(`Removed custom art for Passage ${lockedId}. Showing Storybook SVG.`);
+          } catch (_) {
+            showToast('Could not remove image. Please try again.');
+          }
         });
-      });
+        container.appendChild(removeBtn);
+      }
     }
 
     // =========================================================================
-    // 5. AUDIO, SPEECH & CELEBRATION ENGINE
+    // 6. AUDIO, SPEECH & CELEBRATION ENGINE
     // =========================================================================
     let audioCtx = null;
     function getAudioCtx() {
@@ -1214,7 +1049,7 @@
     }
 
     function speakText(text) {
-      if (state.muted) return showToast('🔇 Sound is muted. Tap Sound On in the top bar to listen.');
+      if (state.muted) return showToast('Sound is muted. Tap Sound On in the top bar to listen.');
       if (!('speechSynthesis' in window)) return showToast('Speech synthesis is not supported in this browser.');
       try {
         window.speechSynthesis.cancel();
@@ -1222,13 +1057,12 @@
         utter.lang = state.accent;
         utter.rate = Number(state.speed) || 0.9;
         const voices = window.speechSynthesis.getVoices() || [];
-        const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(state.accent.toLowerCase()));
+        const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(state.accent.toLowerCase()));
         if (match) utter.voice = match;
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
 
-    // Canvas particle celebration
     const canvas = document.getElementById('celebrationCanvas');
     const cctx = canvas.getContext('2d');
     let particles = [];
@@ -1242,13 +1076,12 @@
 
     function spawnParticles(originX, originY, count = 42) {
       const colors = ['#F59E0B', '#10B981', '#38BDF8', '#F43F5E', '#A855F7', '#FACC15'];
-      const shapes = ['circle', 'star', 'ribbon', 'heart'];
+      const shapes = ['circle', 'ribbon'];
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
         const speed = 4 + Math.random() * 7;
         particles.push({
-          x: originX,
-          y: originY,
+          x: originX, y: originY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 3.2,
           size: 5 + Math.random() * 7,
@@ -1267,7 +1100,7 @@
 
     function tickParticles() {
       cctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter(p => p.life > 0.02);
+      particles = particles.filter((p) => p.life > 0.02);
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
@@ -1288,9 +1121,8 @@
         }
         cctx.restore();
       }
-      if (particles.length > 0) {
-        requestAnimationFrame(tickParticles);
-      } else {
+      if (particles.length > 0) requestAnimationFrame(tickParticles);
+      else {
         animRunning = false;
         cctx.clearRect(0, 0, canvas.width, canvas.height);
       }
@@ -1315,16 +1147,13 @@
     let cheerTimer = null;
     function showMascotCheer(bonusStar) {
       const overlay = document.getElementById('mascotCheerOverlay');
-      const title = document.getElementById('cheerTitle');
-      const sub = document.getElementById('cheerSubtitle');
-      const badge = document.getElementById('cheerRewardBadge');
       const phrases = ['Awesome! You got it!', 'Brilliant reading!', 'Super smart answer!', 'Hooray! Keep going!'];
-      title.textContent = state.streak >= 3 ? `🔥 ${state.streak} in a row!` : phrases[Math.floor(Math.random() * phrases.length)];
-      sub.textContent = state.streak >= 3 ? 'Pip the Fox gives you a bonus star!' : 'Pip the Fox is cheering for you 🎉';
-      badge.textContent = bonusStar > 1 ? `+${bonusStar} ⭐ Streak Bonus! +20 XP` : `+1 ⭐ Star · +10 XP`;
+      document.getElementById('cheerTitle').textContent = state.streak >= 3 ? `${state.streak} in a row!` : phrases[Math.floor(Math.random() * phrases.length)];
+      document.getElementById('cheerSubtitle').textContent = state.streak >= 3 ? 'Pip the Fox gives you a bonus star!' : 'Pip the Fox is cheering for you!';
+      document.getElementById('cheerRewardBadge').textContent = bonusStar > 1 ? `+${bonusStar} Stars (Streak Bonus!) · +20 XP` : '+1 Star · +10 XP';
       overlay.classList.remove('hidden');
       clearTimeout(cheerTimer);
-      cheerTimer = setTimeout(() => overlay.classList.add('hidden'), 1350);
+      cheerTimer = setTimeout(() => overlay.classList.add('hidden'), 1300);
     }
 
     let toastTimer = null;
@@ -1337,20 +1166,25 @@
     }
 
     // =========================================================================
-    // 6. SMART GRADING & RENDERING
+    // 7. GRADING & WORKSPACE RENDERING
     // =========================================================================
     function normalizeText(s) {
-      return String(s || '').toLowerCase().replace(/[.,!?;:'"’`\-()]/g, '').replace(/\s+/g, ' ').trim();
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[.,!?;:'"’`\-()]/g, '')
+        .replace(/\b(a|an|the)\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     function checkAnswer(userVal, acceptedList) {
       const u = normalizeText(userVal);
       if (!u) return false;
-      return acceptedList.some(a => normalizeText(a) === u);
+      return acceptedList.some((a) => normalizeText(a) === u);
     }
 
     function getTotalAnsweredCorrect() {
-      return Object.values(state.answered).filter(x => x && x.correct).length;
+      return Object.values(state.answered).filter((x) => x && x.correct).length;
     }
 
     function applyLayoutMode() {
@@ -1361,11 +1195,9 @@
       const main = document.getElementById('mainContainer');
 
       let effective = state.layoutMode;
-      if (effective === 'auto') {
-        effective = window.innerWidth >= 900 ? 'ipad' : 'iphone';
-      }
+      if (effective === 'auto') effective = window.innerWidth >= 900 ? 'ipad' : 'iphone';
 
-      document.querySelectorAll('.layout-btn').forEach(btn => {
+      document.querySelectorAll('.layout-btn').forEach((btn) => {
         const active = btn.dataset.layout === state.layoutMode;
         btn.className = `layout-btn px-2.5 py-1 rounded-xl transition ${active ? 'bg-amber-600 text-white shadow-2xs' : 'text-amber-900 hover:bg-amber-200/70'}`;
       });
@@ -1389,40 +1221,44 @@
       const p = PASSAGES[state.currentPassageIdx];
       if (!p) return;
 
-      // Update Header Stats
-      const totalCorrect = getTotalAnsweredCorrect();
+      const totalDone = getTotalAnsweredCorrect();
       document.getElementById('hudStars').textContent = state.stars;
       document.getElementById('hudXp').textContent = `${state.xp} XP`;
-      document.getElementById('overallProgressText').textContent = `${totalCorrect} / 100 Completed`;
-      document.getElementById('streakPill').textContent = `🔥 Streak ${state.streak}`;
-      document.getElementById('soundToggleBtn').textContent = state.muted ? '🔇 Muted' : '🔊 Sound On';
+      document.getElementById('overallProgressText').textContent = `${totalDone} / 100 Completed`;
+      document.getElementById('overallProgressBar').style.width = `${totalDone}%`;
+      document.getElementById('streakPill').textContent = `Streak ${state.streak}`;
+      document.getElementById('soundToggleBtn').textContent = state.muted ? 'Sound Off' : 'Sound On';
       document.getElementById('accentToggleBtn').textContent = `Accent: ${state.accent}`;
       document.getElementById('speedSelect').value = String(state.speed);
 
-      // Update Answer Mode Buttons
-      document.querySelectorAll('.ansmode-btn').forEach(btn => {
+      const dropdown = document.getElementById('passageSelectDropdown');
+      dropdown.innerHTML = PASSAGES.map((item, idx) => {
+        const doneCount = item.questions.filter((q) => state.answered[q.qNum]?.correct).length;
+        return `<option value="${idx}" ${idx === state.currentPassageIdx ? 'selected' : ''}>P${item.id}: ${item.title} (${doneCount}/5)</option>`;
+      }).join('');
+
+      document.querySelectorAll('.ansmode-btn').forEach((btn) => {
         const active = btn.dataset.ansmode === state.answerMode;
-        btn.className = `ansmode-btn px-2.5 py-1 rounded-xl transition ${active ? 'bg-emerald-700 text-white shadow-2xs' : 'text-emerald-900 hover:bg-emerald-100'}`;
+        btn.className = `ansmode-btn px-2.5 py-1 rounded-xl transition ${active ? 'bg-[#6B9080] text-white shadow-2xs' : 'text-emerald-900 hover:bg-emerald-100'}`;
       });
 
-      // Passage Strip
       document.getElementById('passageStrip').innerHTML = PASSAGES.map((item, idx) => {
-        const doneCount = item.questions.filter(q => state.answered[q.qNum]?.correct).length;
+        const doneCount = item.questions.filter((q) => state.answered[q.qNum]?.correct).length;
         const active = idx === state.currentPassageIdx;
         const allDone = doneCount === 5;
         return `
           <button type="button" data-pidx="${idx}" class="passage-tab-btn tap-card shrink-0 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
             active
-              ? 'bg-emerald-700 text-white border-emerald-800 shadow-xs'
+              ? 'bg-[#6B9080] text-white border-[#4A6B5C] shadow-xs'
               : allDone
                 ? 'bg-amber-50 text-amber-900 border-amber-300'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'
           }">
-            P${item.id} ${allDone ? '⭐' : doneCount > 0 ? `(${doneCount}/5)` : ''}
+            P${item.id} ${allDone ? 'Done' : doneCount > 0 ? `(${doneCount}/5)` : ''}
           </button>
         `;
       }).join('');
-      document.querySelectorAll('.passage-tab-btn').forEach(btn => {
+      document.querySelectorAll('.passage-tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.currentPassageIdx = Number(btn.dataset.pidx);
           state.activeSentenceIdx = null;
@@ -1430,32 +1266,50 @@
         });
       });
 
-      // Passage Header
-      const pDone = p.questions.filter(q => state.answered[q.qNum]?.correct).length;
+      const pDone = p.questions.filter((q) => state.answered[q.qNum]?.correct).length;
       document.getElementById('passageNumberLabel').textContent = `Passage ${p.id} of 20`;
       document.getElementById('passageTitle').textContent = p.title;
       document.getElementById('passageDoneBadge').textContent = `${pDone} / 5 Done`;
-      document.getElementById('questionRangeLabel').textContent = `Q${p.questions[0].qNum} – Q${p.questions[4].qNum}`;
+      document.getElementById('questionRangeLabel').textContent = `Q${p.questions[0].qNum} - Q${p.questions[4].qNum}`;
 
-      // Artwork
+      // Render independent artwork + per-passage upload/remove controls
       const customUrl = customArtUrlCache.get(p.id);
       const fallbackSvg = buildStorySvg(p.id);
-      const mediaMarkup = customUrl
-        ? `<img src="${customUrl}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.outerHTML = decodeURIComponent('${encodeURIComponent(fallbackSvg)}')" />`
-        : fallbackSvg;
-      document.getElementById('passageSvgWrap').innerHTML = mediaMarkup;
-      document.getElementById('lightboxSvgWrap').innerHTML = mediaMarkup;
-      document.getElementById('lightboxTitle').textContent = `Passage ${p.id}: ${p.title}`;
-      document.getElementById('lightboxNote').textContent = `🛡️ ${p.note}`;
-      document.getElementById('artCaptionNote').textContent = `🛡️ ${p.note}`;
-      document.getElementById('artStyleBadge').textContent = customUrl ? `🖼️ Local Image · P${p.id}` : '🎨 Storybook SVG';
+      const artWrap = document.getElementById('passageSvgWrap');
+      const lightWrap = document.getElementById('lightboxSvgWrap');
+      if (customUrl) {
+        const img = document.createElement('img');
+        img.src = customUrl;
+        img.alt = p.title;
+        img.className = 'w-full h-full object-cover';
+        img.onerror = () => { artWrap.innerHTML = fallbackSvg; };
+        artWrap.innerHTML = '';
+        artWrap.appendChild(img);
 
-      // Tap-to-highlight Sentences
+        const lImg = document.createElement('img');
+        lImg.src = customUrl;
+        lImg.alt = p.title;
+        lImg.className = 'max-w-full max-h-[70dvh] object-contain';
+        lImg.onerror = () => { lightWrap.innerHTML = fallbackSvg; };
+        lightWrap.innerHTML = '';
+        lightWrap.appendChild(lImg);
+      } else {
+        artWrap.innerHTML = fallbackSvg;
+        lightWrap.innerHTML = fallbackSvg;
+      }
+
+      document.getElementById('lightboxTitle').textContent = `Passage ${p.id}: ${p.title}`;
+      document.getElementById('lightboxNote').textContent = p.note;
+      document.getElementById('artCaptionNote').textContent = p.note;
+      document.getElementById('artStyleBadge').textContent = customUrl ? 'Custom Art' : 'Storybook SVG';
+      renderPerPassageArtControls(p.id, Boolean(customUrl));
+
+      // Sentences
       const sentences = p.text.match(/[^.!?]+[.!?]+/g) || [p.text];
       document.getElementById('passageSentencesWrap').innerHTML = sentences.map((s, sIdx) => `
         <span data-sidx="${sIdx}" class="sentence-chip ${state.activeSentenceIdx === sIdx ? 'is-active' : ''}">${s.trim()}</span>
       `).join(' ');
-      document.querySelectorAll('.sentence-chip').forEach(el => {
+      document.querySelectorAll('.sentence-chip').forEach((el) => {
         el.addEventListener('click', () => {
           state.activeSentenceIdx = Number(el.dataset.sidx);
           speakText(el.textContent.trim());
@@ -1463,11 +1317,11 @@
         });
       });
 
-      // Questions Deck
+      // Questions
       const deck = document.getElementById('questionsDeck');
-      deck.innerHTML = p.questions.map(item => {
+      deck.innerHTML = p.questions.map((item) => {
         const solved = state.answered[item.qNum]?.correct;
-        const chipsHtml = item.chips.map(ch => `
+        const chipsHtml = item.chips.map((ch) => `
           <button type="button" data-qnum="${item.qNum}" data-chip="${ch}" ${solved ? 'disabled' : ''} class="chip-ans-btn tap-card p-2.5 rounded-xl border-2 text-left text-xs sm:text-sm font-bold transition ${
             solved && checkAnswer(ch, item.ans)
               ? 'bg-emerald-600 text-white border-emerald-700'
@@ -1486,7 +1340,7 @@
                 <span class="inline-block px-2 py-0.5 mr-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-black">Q${item.qNum}</span>
                 ${item.q}
               </p>
-              ${solved ? '<span class="shrink-0 text-emerald-700 font-black text-xs bg-emerald-100 px-2 py-0.5 rounded-full">✓ Solved</span>' : ''}
+              ${solved ? '<span class="shrink-0 text-emerald-700 font-black text-xs bg-emerald-100 px-2 py-0.5 rounded-full">Solved</span>' : ''}
             </div>
 
             ${state.answerMode === 'chips'
@@ -1494,7 +1348,7 @@
               : `
                 <div class="flex items-center gap-2">
                   <input type="text" data-input-q="${item.qNum}" ${solved ? `disabled value="${item.chips[0]}"` : 'placeholder="Type your answer in English..."'} class="q-text-input flex-1 px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold bg-white" />
-                  <button type="button" data-submit-q="${item.qNum}" ${solved ? 'disabled' : ''} class="q-submit-btn tap-card px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 text-white font-bold text-xs">
+                  <button type="button" data-submit-q="${item.qNum}" ${solved ? 'disabled' : ''} class="q-submit-btn tap-card px-3.5 py-2 rounded-xl bg-[#6B9080] hover:bg-[#5A7B6D] disabled:opacity-40 text-white font-bold text-xs">
                     Check
                   </button>
                 </div>
@@ -1503,46 +1357,47 @@
 
             <div class="flex items-center justify-between gap-2 text-[11px]">
               <button type="button" data-hint-q="${item.qNum}" class="q-hint-btn text-amber-700 hover:underline font-bold">
-                💡 Hint / Show Answer
+                Hint / Show Answer
               </button>
-              <span id="qFeedback_${item.qNum}" class="font-bold text-emerald-700"></span>
+              <div class="flex items-center gap-2">
+                ${solved ? `<button type="button" data-retry-q="${item.qNum}" class="q-retry-btn text-slate-500 hover:text-slate-800 font-bold underline">Retry</button>` : ''}
+                <span id="qFeedback_${item.qNum}" class="font-bold text-emerald-700"></span>
+              </div>
             </div>
           </div>
         `;
       }).join('');
 
-      // Bind Chip clicks
-      deck.querySelectorAll('.chip-ans-btn').forEach(btn => {
+      deck.querySelectorAll('.chip-ans-btn').forEach((btn) => {
         btn.addEventListener('click', () => handleAnswerAttempt(Number(btn.dataset.qnum), btn.dataset.chip, btn));
       });
-
-      // Bind Text Submit clicks
-      deck.querySelectorAll('.q-submit-btn').forEach(btn => {
+      deck.querySelectorAll('.q-submit-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const qNum = Number(btn.dataset.submitQ);
           const input = deck.querySelector(`[data-input-q="${qNum}"]`);
           handleAnswerAttempt(qNum, input ? input.value : '', btn);
         });
       });
-
-      // Bind Enter key on inputs
-      deck.querySelectorAll('.q-text-input').forEach(inp => {
+      deck.querySelectorAll('.q-text-input').forEach((inp) => {
         inp.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            handleAnswerAttempt(Number(inp.dataset.inputQ), inp.value, inp);
-          }
+          if (e.key === 'Enter') handleAnswerAttempt(Number(inp.dataset.inputQ), inp.value, inp);
         });
       });
-
-      // Bind Hints
-      deck.querySelectorAll('.q-hint-btn').forEach(btn => {
+      deck.querySelectorAll('.q-hint-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const qNum = Number(btn.dataset.hintQ);
-          const qObj = p.questions.find(x => x.qNum === qNum);
+          const qObj = p.questions.find((x) => x.qNum === qNum);
           if (!qObj) return;
           const fb = document.getElementById(`qFeedback_${qNum}`);
           fb.className = 'font-bold text-amber-800';
           fb.textContent = `Hint: ${qObj.hint} (Answer: ${qObj.chips[0]})`;
+        });
+      });
+      deck.querySelectorAll('.q-retry-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          delete state.answered[Number(btn.dataset.retryQ)];
+          saveProgress();
+          renderWorkspace();
         });
       });
 
@@ -1552,7 +1407,7 @@
     function handleAnswerAttempt(qNum, userVal, sourceEl) {
       if (state.answered[qNum]?.correct) return;
       const p = PASSAGES[state.currentPassageIdx];
-      const qObj = p.questions.find(x => x.qNum === qNum);
+      const qObj = p.questions.find((x) => x.qNum === qNum);
       if (!qObj) return;
 
       const isCorrect = checkAnswer(userVal, qObj.ans);
@@ -1578,7 +1433,7 @@
         state.streak = 0;
         saveProgress();
         playChime(false);
-        document.getElementById('streakPill').textContent = '🔥 Streak 0';
+        document.getElementById('streakPill').textContent = 'Streak 0';
         card.classList.remove('anim-shake');
         void card.offsetWidth;
         card.classList.add('anim-shake');
@@ -1590,10 +1445,10 @@
     function renderSummaryModal() {
       const correctCount = getTotalAnsweredCorrect();
       document.getElementById('sumAnswered').textContent = `${correctCount}/100`;
-      document.getElementById('sumStars').textContent = `${state.stars} ⭐`;
-      document.getElementById('sumMaxStreak').textContent = `${state.maxStreak} 🔥`;
+      document.getElementById('sumStars').textContent = String(state.stars);
+      document.getElementById('sumMaxStreak').textContent = String(state.maxStreak);
 
-      document.getElementById('badgesGrid').innerHTML = BADGES.map(b => {
+      document.getElementById('badgesGrid').innerHTML = BADGES.map((b) => {
         const unlocked = correctCount >= b.req;
         return `
           <div class="rounded-2xl p-3 border-2 text-center ${unlocked ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200 opacity-55 grayscale'}">
@@ -1605,7 +1460,7 @@
       }).join('');
 
       document.getElementById('passageSummaryList').innerHTML = PASSAGES.map((p, idx) => {
-        const done = p.questions.filter(q => state.answered[q.qNum]?.correct).length;
+        const done = p.questions.filter((q) => state.answered[q.qNum]?.correct).length;
         return `
           <button type="button" data-jump-pidx="${idx}" class="jump-pidx-btn rounded-xl border ${done === 5 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-white border-slate-200 text-slate-700'} px-2.5 py-2 text-left text-[11px] font-bold">
             <div class="truncate">P${p.id}. ${p.title}</div>
@@ -1614,7 +1469,7 @@
         `;
       }).join('');
 
-      document.querySelectorAll('.jump-pidx-btn').forEach(btn => {
+      document.querySelectorAll('.jump-pidx-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.currentPassageIdx = Number(btn.dataset.jumpPidx);
           state.activeSentenceIdx = null;
@@ -1625,7 +1480,7 @@
     }
 
     // =========================================================================
-    // 7. EVENT BINDING & BOOTSTRAP
+    // 8. EVENT BINDING & BOOTSTRAP
     // =========================================================================
     function goPrevPassage() {
       state.currentPassageIdx = (state.currentPassageIdx - 1 + PASSAGES.length) % PASSAGES.length;
@@ -1645,7 +1500,14 @@
     document.getElementById('mobilePrevBtn').addEventListener('click', goPrevPassage);
     document.getElementById('mobileNextBtn').addEventListener('click', goNextPassage);
 
-    document.querySelectorAll('.layout-btn').forEach(btn => {
+    document.getElementById('passageSelectDropdown').addEventListener('change', (e) => {
+      state.currentPassageIdx = Number(e.target.value) || 0;
+      state.activeSentenceIdx = null;
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('.layout-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.layoutMode = btn.dataset.layout;
         saveProgress();
@@ -1653,7 +1515,7 @@
       });
     });
 
-    document.querySelectorAll('.ansmode-btn').forEach(btn => {
+    document.querySelectorAll('.ansmode-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.answerMode = btn.dataset.ansmode;
         saveProgress();
@@ -1668,12 +1530,8 @@
       renderWorkspace();
     });
 
-    document.getElementById('readPassageBtn').addEventListener('click', () => {
-      speakText(PASSAGES[state.currentPassageIdx].text);
-    });
-    document.getElementById('stopSpeechBtn').addEventListener('click', () => {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    });
+    document.getElementById('readPassageBtn').addEventListener('click', () => speakText(PASSAGES[state.currentPassageIdx].text));
+    document.getElementById('stopSpeechBtn').addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); });
     document.getElementById('accentToggleBtn').addEventListener('click', () => {
       state.accent = state.accent === 'en-GB' ? 'en-US' : 'en-GB';
       saveProgress();
@@ -1688,12 +1546,9 @@
       renderWorkspace();
     });
 
-    // Lightbox
-    document.getElementById('zoomArtBtn').addEventListener('click', () => document.getElementById('lightboxModal').classList.remove('hidden'));
     document.getElementById('artworkTapArea').addEventListener('click', () => document.getElementById('lightboxModal').classList.remove('hidden'));
     document.getElementById('closeLightboxBtn').addEventListener('click', () => document.getElementById('lightboxModal').classList.add('hidden'));
 
-    // Summary Modal
     function openSummary() {
       renderSummaryModal();
       document.getElementById('summaryModal').classList.remove('hidden');
@@ -1710,116 +1565,7 @@
       saveProgress();
       renderSummaryModal();
       renderWorkspace();
-      showToast('↺ All progress has been reset.');
-    });
-
-    // Art Manager Modal
-    function openArtManager() {
-      renderArtManagerGrid();
-      updateArtStatusBadges();
-      document.getElementById('artManagerModal').classList.remove('hidden');
-    }
-    document.getElementById('openArtManagerBtn').addEventListener('click', openArtManager);
-    document.getElementById('mobileArtBtn').addEventListener('click', openArtManager);
-    document.getElementById('closeArtManagerBtn').addEventListener('click', () => document.getElementById('artManagerModal').classList.add('hidden'));
-    document.getElementById('quickImportCurrentBtn').addEventListener('click', () => {
-      singleReplaceTargetId = PASSAGES[state.currentPassageIdx].id;
-      document.getElementById('singleArtInput').click();
-    });
-    document.getElementById('pickBatchArtBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.getElementById('batchArtInput').click();
-    });
-    document.getElementById('artDropzone').addEventListener('click', () => document.getElementById('batchArtInput').click());
-    ['dragenter', 'dragover'].forEach(ev => {
-      document.getElementById('artDropzone').addEventListener(ev, (e) => {
-        e.preventDefault();
-        document.getElementById('artDropzone').classList.add('ring-4', 'ring-amber-300');
-      });
-    });
-    ['dragleave', 'drop'].forEach(ev => {
-      document.getElementById('artDropzone').addEventListener(ev, (e) => {
-        e.preventDefault();
-        document.getElementById('artDropzone').classList.remove('ring-4', 'ring-amber-300');
-      });
-    });
-    document.getElementById('artDropzone').addEventListener('drop', (e) => {
-      const files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files.length) handleBatchImportFiles(files);
-    });
-    document.getElementById('batchArtInput').addEventListener('change', (e) => {
-      if (e.target.files && e.target.files.length) handleBatchImportFiles(e.target.files);
-      e.target.value = '';
-    });
-    document.getElementById('singleArtInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      const exactId = singleReplaceTargetId;
-      singleReplaceTargetId = null;
-      if (file && exactId) handleSingleReplaceFile(exactId, file);
-      e.target.value = '';
-    });
-    document.getElementById('clearAllArtBtn').addEventListener('click', async () => {
-      try {
-        await dbClearAllArt();
-        Array.from(customArtUrlCache.keys()).forEach(removeArtCacheEntry);
-        updateArtStatusBadges();
-        renderArtManagerGrid();
-        renderWorkspace();
-        showToast('🗑️ Cleared all local artwork.');
-      } catch (_) {}
-    });
-    document.getElementById('exportArtJsonBtn').addEventListener('click', async () => {
-      try {
-        const records = await dbGetAllArt();
-        if (!records.length) return showToast('No local images imported yet.');
-        const items = [];
-        for (const rec of records) {
-          const dataUrl = await new Promise((res, rej) => {
-            const r = new FileReader();
-            r.onload = () => res(r.result);
-            r.onerror = rej;
-            r.readAsDataURL(rec.blob);
-          });
-          items.push({ passageId: rec.passageId, mime: rec.mime || 'image/jpeg', dataUrl });
-        }
-        const blob = new Blob([JSON.stringify({ version: 1, items })], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'english_reading_quest_artwork_backup.json';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast(`💾 Exported backup of ${items.length} images.`);
-      } catch (_) {
-        showToast('Export failed. Please try again.');
-      }
-    });
-    document.getElementById('importBackupJsonBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.getElementById('backupJsonInput').click();
-    });
-    document.getElementById('backupJsonInput').addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      e.target.value = '';
-      if (!file) return;
-      try {
-        const data = JSON.parse(await file.text());
-        const items = Array.isArray(data.items) ? data.items : [];
-        let restored = 0;
-        for (const it of items) {
-          if (!it || !it.passageId || !it.dataUrl) continue;
-          const blob = await (await fetch(it.dataUrl)).blob();
-          await dbPutArt({ passageId: Number(it.passageId), blob, mime: it.mime || 'image/jpeg', updatedAt: Date.now() });
-          setArtCacheEntry(Number(it.passageId), blob, it.mime || 'image/jpeg', blob.size, Date.now());
-          restored++;
-        }
-        updateArtStatusBadges();
-        renderArtManagerGrid();
-        renderWorkspace();
-        showToast(`📂 Restored ${restored} images from backup!`);
-      } catch (_) {
-        showToast('Invalid backup JSON file.');
-      }
+      showToast('All progress has been reset.');
     });
 
     window.addEventListener('resize', applyLayoutMode);
