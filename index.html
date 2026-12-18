@@ -138,9 +138,9 @@
   <!-- Collapsible Error Diagnostic Banner (Hidden unless runtime error occurs) -->
   <div id="errorBanner" class="hidden fixed top-2 left-1/2 -translate-x-1/2 z-[100] w-[94%] max-w-2xl rounded-2xl bg-rose-950 text-rose-50 border border-rose-400 shadow-2xl overflow-hidden text-xs">
     <div class="px-3.5 py-2 flex items-center justify-between gap-2 bg-rose-900">
-      <span class="font-bold">⚠️ 偵測到執行錯誤（診斷訊息）</span>
+      <span class="font-bold">⚠️ Runtime Error Detected (Diagnostics)</span>
       <div class="flex items-center gap-2">
-        <button id="toggleErrorDetailsBtn" type="button" class="underline font-bold">展開詳情</button>
+        <button id="toggleErrorDetailsBtn" type="button" class="underline font-bold">Show Details</button>
         <button id="dismissErrorBtn" type="button" class="px-2 py-0.5 rounded bg-rose-800 hover:bg-rose-700 font-bold">✕</button>
       </div>
     </div>
@@ -174,9 +174,9 @@
           <circle cx="96" cy="84" r="8" fill="#FFF7ED" stroke="#7C2D12" stroke-width="2.5"/>
         </svg>
       </div>
-      <div id="cheerTitle" class="text-xl font-black text-amber-600 font-display">答啱啦！好叻！</div>
-      <div id="cheerSubtitle" class="text-xs sm:text-sm font-bold text-slate-700">小狐狸同你一齊拍拍手 🎉</div>
-      <div id="cheerRewardBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs border border-amber-300">+1 ⭐ 星星</div>
+      <div id="cheerTitle" class="text-xl font-black text-amber-600 font-display">Awesome! You got it!</div>
+      <div id="cheerSubtitle" class="text-xs sm:text-sm font-bold text-slate-700">Pip the Fox is cheering for you 🎉</div>
+      <div id="cheerRewardBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs border border-amber-300">+1 ⭐ Star</div>
     </div>
   </div>
 
@@ -191,15 +191,15 @@
             English Reading Quest
           </h1>
           <p class="text-[10px] sm:text-[11px] font-bold text-emerald-800 truncate">
-            20 篇短文 · 100 條問題 · 離線繪本版
+            20 Passages · 100 Questions · Offline Storybook Edition
           </p>
         </div>
       </div>
 
-      <!-- Segmented Layout Switcher (Auto / iPad / iPhone) -->
-      <div class="inline-flex items-center p-1 rounded-2xl bg-amber-100/80 border border-amber-200 text-xs font-bold" role="tablist" aria-label="版面切換">
-        <button type="button" data-layout="auto" class="layout-btn px-2.5 py-1 rounded-xl transition">自動</button>
-        <button type="button" data-layout="ipad" class="layout-btn px-2.5 py-1 rounded-xl transition">iPad 分屏</button>
+      <!-- Segmented Layout Switcher (Auto / iPad Split / iPhone) -->
+      <div class="inline-flex items-center p-1 rounded-2xl bg-amber-100/80 border border-amber-200 text-xs font-bold" role="tablist" aria-label="Layout Switcher">
+        <button type="button" data-layout="auto" class="layout-btn px-2.5 py-1 rounded-xl transition">Auto</button>
+        <button type="button" data-layout="ipad" class="layout-btn px-2.5 py-1 rounded-xl transition">iPad Split</button>
         <button type="button" data-layout="iphone" class="layout-btn px-2.5 py-1 rounded-xl transition">iPhone</button>
       </div>
 
@@ -213,16 +213,16 @@
         </div>
 
         <button id="openArtManagerBtn" type="button" class="tap-card min-h-[34px] px-2.5 sm:px-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-1 shadow-xs">
-          <span>🖼️ 匯入插圖</span>
+          <span>🖼️ Artwork Manager</span>
           <span id="artCountBadge" class="px-1.5 py-0.5 rounded-full bg-white/25 text-[10px]">0/20</span>
         </button>
 
         <button id="openSummaryBtn" type="button" class="tap-card min-h-[34px] px-2.5 sm:px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs">
-          🏅 徽章與總覽
+          🏅 Badges & Progress
         </button>
 
-        <button id="soundToggleBtn" type="button" class="tap-card min-h-[34px] px-2.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 font-bold text-xs" aria-label="音效開關">
-          🔊 音效開
+        <button id="soundToggleBtn" type="button" class="tap-card min-h-[34px] px-2.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 font-bold text-xs" aria-label="Toggle Sound">
+          🔊 Sound On
         </button>
       </div>
     </div>
@@ -234,14 +234,14 @@
     <section class="mb-4 rounded-2xl bg-white/90 border border-amber-200/80 p-2.5 shadow-2xs">
       <div class="flex items-center justify-between gap-2 mb-2 px-1">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-extrabold text-emerald-900">選擇短文（共 20 篇）</span>
+          <span class="text-xs font-extrabold text-emerald-900">Choose a Passage (20 Total)</span>
           <span id="overallProgressText" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-            已完成 0 / 100 題
+            0 / 100 Completed
           </span>
         </div>
         <div class="flex items-center gap-1.5">
           <span id="streakPill" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-            🔥 連對 0
+            🔥 Streak 0
           </span>
         </div>
       </div>
@@ -264,7 +264,7 @@
               </h2>
             </div>
             <span id="passageDoneBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
-              0 / 5 題完成
+              0 / 5 Done
             </span>
           </div>
 
@@ -276,15 +276,15 @@
                   🛡️ No-Spoiler Art
                 </span>
                 <span id="artStyleBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] sm:text-[11px] font-extrabold text-amber-900">
-                  🎨 吉卜力繪本風 SVG
+                  🎨 Storybook SVG
                 </span>
               </div>
               <div class="flex items-center gap-1">
                 <button id="quickImportCurrentBtn" type="button" class="tap-card px-2 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-[10px] sm:text-[11px] font-bold text-amber-950">
-                  📥 替換此篇插圖
+                  📥 Replace Illustration
                 </button>
                 <button id="zoomArtBtn" type="button" class="tap-card px-2 py-1 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-[10px] sm:text-[11px] font-bold text-slate-700">
-                  🔍 放大
+                  🔍 Zoom
                 </button>
               </div>
             </div>
@@ -301,21 +301,21 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <button id="readPassageBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center gap-1">
                 <span>🔊</span>
-                <span id="readPassageLabel">朗讀短文</span>
+                <span id="readPassageLabel">Read Aloud</span>
               </button>
               <button id="stopSpeechBtn" type="button" class="tap-card px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs">
-                ⏹ 停止
+                ⏹ Stop
               </button>
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-bold">
               <button id="accentToggleBtn" type="button" class="tap-card px-2.5 py-1 rounded-xl bg-white border border-emerald-300 text-emerald-900">
-                口音：en-GB
+                Accent: en-GB
               </button>
-              <select id="speedSelect" class="px-2 py-1 rounded-xl bg-white border border-emerald-300 text-emerald-900 font-bold text-[11px]" aria-label="朗讀速度">
-                <option value="0.75">0.75x 慢</option>
-                <option value="0.9" selected>0.9x 適中</option>
-                <option value="1.0">1.0x 正常</option>
+              <select id="speedSelect" class="px-2 py-1 rounded-xl bg-white border border-emerald-300 text-emerald-900 font-bold text-[11px]" aria-label="Reading Speed">
+                <option value="0.75">0.75x Slow</option>
+                <option value="0.9" selected>0.9x Steady</option>
+                <option value="1.0">1.0x Normal</option>
               </select>
             </div>
           </div>
@@ -323,8 +323,8 @@
           <!-- Tap-to-Highlight Sentences -->
           <div class="space-y-1.5">
             <div class="text-[11px] font-bold text-slate-500 flex items-center justify-between">
-              <span>👆 點擊句子可螢光標記及單句朗讀</span>
-              <button id="clearHighlightBtn" type="button" class="text-amber-700 hover:underline font-bold">清除標記</button>
+              <span>👆 Tap any sentence to highlight & hear it read aloud</span>
+              <button id="clearHighlightBtn" type="button" class="text-amber-700 hover:underline font-bold">Clear Highlight</button>
             </div>
             <div id="passageSentencesWrap" class="text-base sm:text-lg text-slate-800 bg-[#FFFDF7] rounded-2xl p-4 border border-amber-200/70"></div>
           </div>
@@ -332,10 +332,10 @@
           <!-- Desktop / iPad Prev & Next Navigation -->
           <div id="inlinePassageNav" class="flex items-center justify-between gap-2 pt-1">
             <button id="prevPassageBtn" type="button" class="tap-card px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm border border-slate-300">
-              ← 上一篇
+              ← Previous Passage
             </button>
             <button id="nextPassageBtn" type="button" class="tap-card px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-xs">
-              下一篇 →
+              Next Passage →
             </button>
           </div>
         </article>
@@ -346,14 +346,14 @@
         <div class="rounded-3xl bg-white border-2 border-emerald-200/80 p-4 sm:p-5 shadow-md space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
             <div>
-              <h3 class="text-lg font-black text-slate-900 font-display">互動閱讀理解題目</h3>
+              <h3 class="text-lg font-black text-slate-900 font-display">Comprehension Questions</h3>
               <p class="text-xs font-bold text-slate-500" id="questionRangeLabel">Q1 – Q5</p>
             </div>
 
             <!-- Dual Answer Mode Switch -->
             <div class="inline-flex items-center p-1 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold">
-              <button type="button" data-ansmode="chips" class="ansmode-btn px-2.5 py-1 rounded-xl transition">快速點選</button>
-              <button type="button" data-ansmode="input" class="ansmode-btn px-2.5 py-1 rounded-xl transition">手寫/拼寫輸入</button>
+              <button type="button" data-ansmode="chips" class="ansmode-btn px-2.5 py-1 rounded-xl transition">Quick Tap</button>
+              <button type="button" data-ansmode="input" class="ansmode-btn px-2.5 py-1 rounded-xl transition">Type Answer</button>
             </div>
           </div>
 
@@ -367,16 +367,16 @@
   <nav id="iphoneBottomNav" class="hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-amber-200 px-2 py-2 shadow-lg">
     <div class="max-w-md mx-auto grid grid-cols-4 gap-1.5 text-[11px] font-bold">
       <button id="mobilePrevBtn" type="button" class="tap-card py-2 rounded-xl bg-slate-100 text-slate-800 flex flex-col items-center gap-0.5">
-        <span>←</span><span>上一篇</span>
+        <span>←</span><span>Prev</span>
       </button>
       <button id="mobileNextBtn" type="button" class="tap-card py-2 rounded-xl bg-amber-500 text-white flex flex-col items-center gap-0.5">
-        <span>→</span><span>下一篇</span>
+        <span>→</span><span>Next</span>
       </button>
       <button id="mobileBadgesBtn" type="button" class="tap-card py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 flex flex-col items-center gap-0.5">
-        <span>🏅</span><span>徽章進度</span>
+        <span>🏅</span><span>Badges</span>
       </button>
       <button id="mobileArtBtn" type="button" class="tap-card py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 flex flex-col items-center gap-0.5">
-        <span>🖼️</span><span>匯入插圖</span>
+        <span>🖼️</span><span>Artwork</span>
       </button>
     </div>
   </nav>
@@ -385,7 +385,7 @@
   <div id="lightboxModal" class="hidden fixed inset-0 z-[75] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-3xl w-full p-4 shadow-2xl space-y-3 anim-pop-cheer">
       <div class="flex items-center justify-between gap-2">
-        <h3 id="lightboxTitle" class="font-black text-slate-900 text-base sm:text-lg">插畫放大預覽</h3>
+        <h3 id="lightboxTitle" class="font-black text-slate-900 text-base sm:text-lg">Artwork Preview</h3>
         <button id="closeLightboxBtn" type="button" class="tap-card w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
       </div>
       <div id="lightboxSvgWrap" class="w-full max-h-[70dvh] rounded-2xl overflow-hidden bg-amber-50 border border-amber-200 flex items-center justify-center"></div>
@@ -398,8 +398,8 @@
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88dvh] flex flex-col shadow-2xl overflow-hidden border-2 border-emerald-200 anim-pop-cheer">
       <div class="p-4 sm:p-5 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-lg sm:text-xl font-black text-emerald-950 font-display">🏅 學習徽章與總覽</h3>
-          <p id="summarySubText" class="text-xs font-bold text-emerald-800">累積答對題數以解鎖所有繪本徽章！</p>
+          <h3 class="text-lg sm:text-xl font-black text-emerald-950 font-display">🏅 Badges & Progress Summary</h3>
+          <p id="summarySubText" class="text-xs font-bold text-emerald-800">Answer questions correctly to unlock all storybook badges!</p>
         </div>
         <button id="closeSummaryBtn" type="button" class="tap-card w-9 h-9 rounded-xl bg-white border border-emerald-200 font-bold">✕</button>
       </div>
@@ -407,33 +407,33 @@
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
         <div class="grid grid-cols-3 gap-2.5 text-center">
           <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
-            <div class="text-[11px] font-bold text-amber-800">已完成題數</div>
+            <div class="text-[11px] font-bold text-amber-800">Completed</div>
             <div id="sumAnswered" class="text-xl sm:text-2xl font-black text-slate-900">0/100</div>
           </div>
           <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
-            <div class="text-[11px] font-bold text-emerald-800">累積星星</div>
+            <div class="text-[11px] font-bold text-emerald-800">Total Stars</div>
             <div id="sumStars" class="text-xl sm:text-2xl font-black text-amber-600">0 ⭐</div>
           </div>
           <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3">
-            <div class="text-[11px] font-bold text-rose-800">最高連對</div>
+            <div class="text-[11px] font-bold text-rose-800">Best Streak</div>
             <div id="sumMaxStreak" class="text-xl sm:text-2xl font-black text-rose-600">0 🔥</div>
           </div>
         </div>
 
         <div>
-          <h4 class="text-sm font-black text-slate-800 mb-2">榮譽徽章</h4>
+          <h4 class="text-sm font-black text-slate-800 mb-2">Reading Badges</h4>
           <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
 
         <div>
-          <h4 class="text-sm font-black text-slate-800 mb-2">各篇進度一覽</h4>
+          <h4 class="text-sm font-black text-slate-800 mb-2">Passage Progress Overview</h4>
           <div id="passageSummaryList" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
 
         <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-2 flex-wrap">
-          <span class="text-[11px] font-bold text-slate-500">進度自動儲存於本機瀏覽器（localStorage）</span>
+          <span class="text-[11px] font-bold text-slate-500">Progress is automatically saved in your browser (localStorage).</span>
           <button id="resetAllProgressBtn" type="button" class="tap-card px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">
-            ↺ 重設全部答題進度
+            ↺ Reset All Progress
           </button>
         </div>
       </div>
@@ -446,21 +446,21 @@
       <div class="p-4 sm:p-5 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2 bg-amber-50/70">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h3 class="text-lg sm:text-xl font-black text-slate-900 font-display">🖼️ 本地插圖管理中心（IndexedDB）</h3>
+            <h3 class="text-lg sm:text-xl font-black text-slate-900 font-display">🖼️ Local Artwork Manager (IndexedDB)</h3>
             <span id="artManagerStatusPill" class="px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-xs font-black">
-              已匯入 0/20 張
+              0/20 Imported
             </span>
           </div>
           <p id="artStorageUsageText" class="text-xs font-bold text-slate-600 mt-0.5">
-            自動壓縮（最寬 1200px，JPEG 品質 0.82）並永久保存在此裝置瀏覽器，離線亦可使用。
+            Images are automatically compressed (max 1200px, JPEG 0.82) and saved offline on this device.
           </p>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap">
           <button id="exportArtJsonBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs">
-            💾 匯出備份
+            💾 Export Backup
           </button>
           <button id="clearAllArtBtn" type="button" class="tap-card px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">
-            🗑️ 清除全部
+            🗑️ Clear All
           </button>
           <button id="closeArtManagerBtn" type="button" class="tap-card w-9 h-9 rounded-xl bg-white border border-slate-300 font-bold">✕</button>
         </div>
@@ -470,17 +470,17 @@
         <div id="artDropzone" class="rounded-3xl border-2 border-dashed border-amber-400 bg-amber-50/60 hover:bg-amber-100/60 transition p-5 text-center space-y-2 cursor-pointer">
           <div class="text-3xl">📥</div>
           <p class="font-black text-sm sm:text-base text-slate-900">
-            拖放最多 20 張插圖到此處，或點擊從 iPad / iPhone 相簿、電腦批次選取
+            Drag & drop up to 20 images here, or tap to batch import from your device
           </p>
           <p class="text-xs text-slate-600 font-bold">
-            支援智慧檔名配對（如 <span class="font-mono">1.jpg</span>、<span class="font-mono">02.png</span>、<span class="font-mono">p3</span>、<span class="font-mono">passage 4</span>），其餘自動依序填入空白篇章。
+            Batch Import matches filenames (e.g. <span class="font-mono">1.jpg</span>, <span class="font-mono">02.png</span>, <span class="font-mono">p3</span>, <span class="font-mono">passage 4</span>). Single-passage <span class="font-mono">Replace</span> always saves directly to that exact passage!
           </p>
           <div class="pt-1 flex items-center justify-center gap-2 flex-wrap">
             <button id="pickBatchArtBtn" type="button" class="tap-card px-4 py-2 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">
-              ➕ 批次選擇插圖
+              ➕ Batch Import All
             </button>
             <button id="importBackupJsonBtn" type="button" class="tap-card px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs">
-              📂 還原備份 JSON
+              📂 Restore Backup JSON
             </button>
           </div>
           <input id="batchArtInput" type="file" accept="image/*" multiple class="hidden" />
@@ -519,7 +519,7 @@
 
       toggleBtn.addEventListener('click', () => {
         const hidden = details.classList.toggle('hidden');
-        toggleBtn.textContent = hidden ? '展開詳情' : '收合詳情';
+        toggleBtn.textContent = hidden ? 'Show Details' : 'Hide Details';
       });
       dismissBtn.addEventListener('click', () => banner.classList.add('hidden'));
     })();
@@ -531,252 +531,252 @@
       {
         id: 1, title: 'A Doctor',
         text: "I would like to be a doctor. I would wear a white coat over my shirt. I would have a bag with medicine in it. I would go to Happy Hospital every day. I would help sick people feel better. I would want all of my patients to be healthy.",
-        note: "不劇透插圖：呈現溫暖診間氛圍，請從文章尋找顏色與醫院名稱！",
+        note: "No-spoiler artwork: Read the passage carefully to find the coat colour and hospital name!",
         questions: [
-          { qNum: 1, q: "What would I like to be?", ans: ["a doctor", "doctor"], chips: ["A doctor", "A teacher", "A pilot", "A chef"], hint: "第一句：I would like to be..." },
-          { qNum: 2, q: "What colour is my coat?", ans: ["white"], chips: ["White", "Blue", "Yellow", "Green"], hint: "第二句：wear a ____ coat." },
-          { qNum: 3, q: "What would I have in my bag?", ans: ["medicine"], chips: ["Medicine", "Books", "Apples", "Crayons"], hint: "第三句：a bag with ____ in it." },
-          { qNum: 4, q: "Which hospital would I go to?", ans: ["happy hospital"], chips: ["Happy Hospital", "Green Hospital", "Sunny Clinic", "City Hospital"], hint: "第四句：go to ____ every day." },
-          { qNum: 5, q: "What would I want for all of my patients?", ans: ["to be healthy", "healthy"], chips: ["To be healthy", "To be sleepy", "To be tall", "To be fast"], hint: "最後一句：want all of my patients to be..." }
+          { qNum: 1, q: "What would I like to be?", ans: ["a doctor", "doctor"], chips: ["A doctor", "A teacher", "A pilot", "A chef"], hint: "Check sentence 1: I would like to be..." },
+          { qNum: 2, q: "What colour is my coat?", ans: ["white"], chips: ["White", "Blue", "Yellow", "Green"], hint: "Check sentence 2: wear a ____ coat." },
+          { qNum: 3, q: "What would I have in my bag?", ans: ["medicine"], chips: ["Medicine", "Books", "Apples", "Crayons"], hint: "Check sentence 3: a bag with ____ in it." },
+          { qNum: 4, q: "Which hospital would I go to?", ans: ["happy hospital"], chips: ["Happy Hospital", "Green Hospital", "Sunny Clinic", "City Hospital"], hint: "Check sentence 4: go to ____ every day." },
+          { qNum: 5, q: "What would I want for all of my patients?", ans: ["to be healthy", "healthy"], chips: ["To be healthy", "To be sleepy", "To be tall", "To be fast"], hint: "Check the last sentence: want all of my patients to be..." }
         ]
       },
       {
         id: 2, title: 'A Chef',
         text: "I would like to be a chef. I would wear a tall white hat on my head. I would wear a clean blue apron. I would work in a big restaurant. Every day I would cook yummy food in the kitchen. I would want everyone to enjoy my meals.",
-        note: "不劇透插圖：溫暖鄉村廚房氛圍，留意帽子與圍裙的細節！",
+        note: "No-spoiler artwork: Look in the passage for the hat and apron details!",
         questions: [
-          { qNum: 6, q: "What would I like to be?", ans: ["a chef", "chef"], chips: ["A chef", "A farmer", "A doctor", "An artist"], hint: "第一句提到想成為什麼職業？" },
-          { qNum: 7, q: "What would I wear on my head?", ans: ["a tall white hat", "tall white hat", "white hat", "a hat", "hat"], chips: ["A tall white hat", "A red helmet", "A straw hat", "A blue cap"], hint: "第二句：wear a tall ____ ____ on my head." },
-          { qNum: 8, q: "What colour is my apron?", ans: ["blue"], chips: ["Blue", "Pink", "Red", "Brown"], hint: "第三句：a clean ____ apron." },
-          { qNum: 9, q: "Where would I cook yummy food every day?", ans: ["in the kitchen", "the kitchen", "kitchen"], chips: ["In the kitchen", "In the park", "On the bus", "At the beach"], hint: "第五句：cook yummy food in the..." },
-          { qNum: 10, q: "What would I want everyone to enjoy?", ans: ["my meals", "meals"], chips: ["My meals", "My songs", "My games", "My toys"], hint: "最後一句：enjoy my..." }
+          { qNum: 6, q: "What would I like to be?", ans: ["a chef", "chef"], chips: ["A chef", "A farmer", "A doctor", "An artist"], hint: "Check sentence 1 for the job." },
+          { qNum: 7, q: "What would I wear on my head?", ans: ["a tall white hat", "tall white hat", "white hat", "a hat", "hat"], chips: ["A tall white hat", "A red helmet", "A straw hat", "A blue cap"], hint: "Check sentence 2: wear a tall ____ ____ on my head." },
+          { qNum: 8, q: "What colour is my apron?", ans: ["blue"], chips: ["Blue", "Pink", "Red", "Brown"], hint: "Check sentence 3: a clean ____ apron." },
+          { qNum: 9, q: "Where would I cook yummy food every day?", ans: ["in the kitchen", "the kitchen", "kitchen"], chips: ["In the kitchen", "In the park", "On the bus", "At the beach"], hint: "Check sentence 5: cook yummy food in the..." },
+          { qNum: 10, q: "What would I want everyone to enjoy?", ans: ["my meals", "meals"], chips: ["My meals", "My songs", "My games", "My toys"], hint: "Check the last sentence: enjoy my..." }
         ]
       },
       {
         id: 3, title: 'A Firefighter',
         text: "I would like to be a firefighter. I would wear a heavy yellow coat and black boots. I would wear a red helmet on my head. I would drive a big red fire engine. Every day I would help put out fires. I would keep my city safe.",
-        note: "不劇透插圖：柔和黃昏小鎮，頭盔與外套顏色請看短文！",
+        note: "No-spoiler artwork: Read the passage to discover the coat and helmet colours!",
         questions: [
-          { qNum: 11, q: "What would I like to be?", ans: ["a firefighter", "firefighter"], chips: ["A firefighter", "A pilot", "A chef", "A doctor"], hint: "第一句找出職業名稱。" },
-          { qNum: 12, q: "What colour is my coat?", ans: ["yellow"], chips: ["Yellow", "Blue", "White", "Purple"], hint: "第二句：a heavy ____ coat." },
-          { qNum: 13, q: "What would I wear on my head?", ans: ["a red helmet", "red helmet", "helmet"], chips: ["A red helmet", "A white hat", "A straw hat", "A cap"], hint: "第三句：wear a ____ ____ on my head." },
-          { qNum: 14, q: "What would I drive?", ans: ["a big red fire engine", "fire engine", "red fire engine"], chips: ["A big red fire engine", "A school bus", "A blue car", "A toy train"], hint: "第四句：drive a big red..." },
-          { qNum: 15, q: "What would I help do every day?", ans: ["put out fires", "help put out fires"], chips: ["Put out fires", "Cook meals", "Grow flowers", "Fly planes"], hint: "第五句：Every day I would help..." }
+          { qNum: 11, q: "What would I like to be?", ans: ["a firefighter", "firefighter"], chips: ["A firefighter", "A pilot", "A chef", "A doctor"], hint: "Check sentence 1 for the job name." },
+          { qNum: 12, q: "What colour is my coat?", ans: ["yellow"], chips: ["Yellow", "Blue", "White", "Purple"], hint: "Check sentence 2: a heavy ____ coat." },
+          { qNum: 13, q: "What would I wear on my head?", ans: ["a red helmet", "red helmet", "helmet"], chips: ["A red helmet", "A white hat", "A straw hat", "A cap"], hint: "Check sentence 3: wear a ____ ____ on my head." },
+          { qNum: 14, q: "What would I drive?", ans: ["a big red fire engine", "fire engine", "red fire engine"], chips: ["A big red fire engine", "A school bus", "A blue car", "A toy train"], hint: "Check sentence 4: drive a big red..." },
+          { qNum: 15, q: "What would I help do every day?", ans: ["put out fires", "help put out fires"], chips: ["Put out fires", "Cook meals", "Grow flowers", "Fly planes"], hint: "Check sentence 5: Every day I would help..." }
         ]
       },
       {
         id: 4, title: 'A Police Officer',
         text: "I would like to be a police officer. I would wear a neat blue uniform. I would have a shiny silver badge on my shirt. I would walk around the busy streets. Every day I would catch bad people. I would help lost children find their parents.",
-        note: "不劇透插圖：溫暖燈籠街道，請閱讀短文找出制服與徽章描述！",
+        note: "No-spoiler artwork: Read closely for the uniform colour and badge description!",
         questions: [
-          { qNum: 16, q: "What would I like to be?", ans: ["a police officer", "police officer"], chips: ["A police officer", "A doctor", "A farmer", "A teacher"], hint: "第一句的職業是什麼？" },
-          { qNum: 17, q: "What colour is my uniform?", ans: ["blue"], chips: ["Blue", "Yellow", "Green", "Pink"], hint: "第二句：wear a neat ____ uniform." },
-          { qNum: 18, q: "What would I have on my shirt?", ans: ["a shiny silver badge", "silver badge", "a badge", "badge"], chips: ["A shiny silver badge", "A red flower", "A gold ring", "A white star"], hint: "第三句：on my shirt." },
-          { qNum: 19, q: "Where would I walk around?", ans: ["the busy streets", "busy streets", "streets"], chips: ["The busy streets", "The library", "The farm", "The beach"], hint: "第四句：walk around the..." },
-          { qNum: 20, q: "Who would I help find their parents?", ans: ["lost children", "children"], chips: ["Lost children", "Happy dogs", "Big lions", "Funny monkeys"], hint: "最後一句：help ____ ____ find their parents." }
+          { qNum: 16, q: "What would I like to be?", ans: ["a police officer", "police officer"], chips: ["A police officer", "A doctor", "A farmer", "A teacher"], hint: "Check sentence 1 for the job." },
+          { qNum: 17, q: "What colour is my uniform?", ans: ["blue"], chips: ["Blue", "Yellow", "Green", "Pink"], hint: "Check sentence 2: wear a neat ____ uniform." },
+          { qNum: 18, q: "What would I have on my shirt?", ans: ["a shiny silver badge", "silver badge", "a badge", "badge"], chips: ["A shiny silver badge", "A red flower", "A gold ring", "A white star"], hint: "Check sentence 3: on my shirt." },
+          { qNum: 19, q: "Where would I walk around?", ans: ["the busy streets", "busy streets", "streets"], chips: ["The busy streets", "The library", "The farm", "The beach"], hint: "Check sentence 4: walk around the..." },
+          { qNum: 20, q: "Who would I help find their parents?", ans: ["lost children", "children"], chips: ["Lost children", "Happy dogs", "Big lions", "Funny monkeys"], hint: "Check the last sentence: help ____ ____ find their parents." }
         ]
       },
       {
         id: 5, title: 'A Pilot',
         text: "I would like to be a pilot. I would wear a smart dark blue jacket. I would wear a cap with gold wings on it. I would go to the airport every morning. I would fly a big silver plane in the sky. I would take people to many countries.",
-        note: "不劇透插圖：晴空與雲海，留意機長帽上的標誌與飛機顏色！",
+        note: "No-spoiler artwork: Look in the text for what is on the cap and where the plane flies!",
         questions: [
-          { qNum: 21, q: "What would I like to be?", ans: ["a pilot", "pilot"], chips: ["A pilot", "A chef", "A firefighter", "A farmer"], hint: "第一句：I would like to be..." },
-          { qNum: 22, q: "What colour is my jacket?", ans: ["dark blue", "blue"], chips: ["Dark blue", "Light green", "Red", "Yellow"], hint: "第二句：wear a smart ____ jacket." },
-          { qNum: 23, q: "What is on my cap?", ans: ["gold wings", "wings"], chips: ["Gold wings", "Silver stars", "Red dots", "Blue stripes"], hint: "第三句：a cap with ____ on it." },
-          { qNum: 24, q: "Where would I go every morning?", ans: ["the airport", "airport", "to the airport"], chips: ["The airport", "The zoo", "The park", "The school"], hint: "第四句：go to the ____ every morning." },
-          { qNum: 25, q: "Where would I fly a big silver plane?", ans: ["in the sky", "the sky", "sky"], chips: ["In the sky", "In the sea", "In the room", "Under the tree"], hint: "第五句：fly a big silver plane..." }
+          { qNum: 21, q: "What would I like to be?", ans: ["a pilot", "pilot"], chips: ["A pilot", "A chef", "A firefighter", "A farmer"], hint: "Check sentence 1: I would like to be..." },
+          { qNum: 22, q: "What colour is my jacket?", ans: ["dark blue", "blue"], chips: ["Dark blue", "Light green", "Red", "Yellow"], hint: "Check sentence 2: wear a smart ____ jacket." },
+          { qNum: 23, q: "What is on my cap?", ans: ["gold wings", "wings"], chips: ["Gold wings", "Silver stars", "Red dots", "Blue stripes"], hint: "Check sentence 3: a cap with ____ on it." },
+          { qNum: 24, q: "Where would I go every morning?", ans: ["the airport", "airport", "to the airport"], chips: ["The airport", "The zoo", "The park", "The school"], hint: "Check sentence 4: go to the ____ every morning." },
+          { qNum: 25, q: "Where would I fly a big silver plane?", ans: ["in the sky", "the sky", "sky"], chips: ["In the sky", "In the sea", "In the room", "Under the tree"], hint: "Check sentence 5: fly a big silver plane..." }
         ]
       },
       {
         id: 6, title: 'My Pet Dog',
         text: "I have a cute pet dog named Lucky. Lucky has soft brown fur and a short tail. He likes to sleep on my warm bed. Every afternoon we go to the park together. He loves to run fast and catch a red ball. Lucky is my very best friend.",
-        note: "不劇透插圖：微風草地與腳印，Lucky 的名字與毛色藏在文章裡！",
+        note: "No-spoiler artwork: Lucky's name, fur colour, and favourite toy are hidden in the text!",
         questions: [
-          { qNum: 26, q: "What is the name of my pet dog?", ans: ["lucky"], chips: ["Lucky", "Buddy", "Coco", "Max"], hint: "第一句：named..." },
-          { qNum: 27, q: "What colour is Lucky's fur?", ans: ["brown"], chips: ["Brown", "Black", "White", "Grey"], hint: "第二句：soft ____ fur." },
-          { qNum: 28, q: "Where does Lucky like to sleep?", ans: ["on my warm bed", "my warm bed", "warm bed", "bed"], chips: ["On my warm bed", "On the sofa", "Under the desk", "In the car"], hint: "第三句：likes to sleep..." },
-          { qNum: 29, q: "Where do we go every afternoon?", ans: ["to the park", "the park", "park"], chips: ["To the park", "To the shop", "To the zoo", "To the library"], hint: "第四句：Every afternoon we go..." },
-          { qNum: 30, q: "What does Lucky love to catch?", ans: ["a red ball", "red ball", "ball"], chips: ["A red ball", "A yellow kite", "A green leaf", "A blue hat"], hint: "第五句：catch a..." }
+          { qNum: 26, q: "What is the name of my pet dog?", ans: ["lucky"], chips: ["Lucky", "Buddy", "Coco", "Max"], hint: "Check sentence 1: named..." },
+          { qNum: 27, q: "What colour is Lucky's fur?", ans: ["brown"], chips: ["Brown", "Black", "White", "Grey"], hint: "Check sentence 2: soft ____ fur." },
+          { qNum: 28, q: "Where does Lucky like to sleep?", ans: ["on my warm bed", "my warm bed", "warm bed", "bed"], chips: ["On my warm bed", "On the sofa", "Under the desk", "In the car"], hint: "Check sentence 3: likes to sleep..." },
+          { qNum: 29, q: "Where do we go every afternoon?", ans: ["to the park", "the park", "park"], chips: ["To the park", "To the shop", "To the zoo", "To the library"], hint: "Check sentence 4: Every afternoon we go..." },
+          { qNum: 30, q: "What does Lucky love to catch?", ans: ["a red ball", "red ball", "ball"], chips: ["A red ball", "A yellow kite", "A green leaf", "A blue hat"], hint: "Check sentence 5: catch a..." }
         ]
       },
       {
         id: 7, title: 'A Sunny Picnic',
         text: "Today is a sunny Sunday morning. My family goes to Green Park for a picnic. Mum brings a big basket with sandwiches and juice. Dad puts a blue mat under a tall tree. My sister and I play with a yellow kite. We all have a wonderful time together.",
-        note: "不劇透插圖：大樹與野餐籃氛圍，請在短文找出食物與風箏顏色！",
+        note: "No-spoiler artwork: Find out what is inside the basket and the colour of the kite!",
         questions: [
-          { qNum: 31, q: "What day is today?", ans: ["sunday", "a sunny sunday", "sunday morning"], chips: ["Sunday", "Monday", "Friday", "Saturday"], hint: "第一句：Today is a sunny..." },
-          { qNum: 32, q: "Where does my family go for a picnic?", ans: ["green park", "to green park"], chips: ["Green Park", "Happy Park", "Sunny Beach", "City Zoo"], hint: "第二句：goes to ____ for a picnic." },
-          { qNum: 33, q: "What does Mum bring in the basket?", ans: ["sandwiches and juice", "sandwiches", "juice"], chips: ["Sandwiches and juice", "Cakes and milk", "Apples and tea", "Bread and soup"], hint: "第三句：a big basket with..." },
-          { qNum: 34, q: "Where does Dad put the blue mat?", ans: ["under a tall tree", "under the tree"], chips: ["Under a tall tree", "Near the door", "By the sea", "On the bench"], hint: "第四句：puts a blue mat..." },
-          { qNum: 35, q: "What colour is the kite?", ans: ["yellow"], chips: ["Yellow", "Blue", "Pink", "Red"], hint: "第五句：play with a ____ kite." }
+          { qNum: 31, q: "What day is today?", ans: ["sunday", "a sunny sunday", "sunday morning"], chips: ["Sunday", "Monday", "Friday", "Saturday"], hint: "Check sentence 1: Today is a sunny..." },
+          { qNum: 32, q: "Where does my family go for a picnic?", ans: ["green park", "to green park"], chips: ["Green Park", "Happy Park", "Sunny Beach", "City Zoo"], hint: "Check sentence 2: goes to ____ for a picnic." },
+          { qNum: 33, q: "What does Mum bring in the basket?", ans: ["sandwiches and juice", "sandwiches", "juice"], chips: ["Sandwiches and juice", "Cakes and milk", "Apples and tea", "Bread and soup"], hint: "Check sentence 3: a big basket with..." },
+          { qNum: 34, q: "Where does Dad put the blue mat?", ans: ["under a tall tree", "under the tree"], chips: ["Under a tall tree", "Near the door", "By the sea", "On the bench"], hint: "Check sentence 4: puts a blue mat..." },
+          { qNum: 35, q: "What colour is the kite?", ans: ["yellow"], chips: ["Yellow", "Blue", "Pink", "Red"], hint: "Check sentence 5: play with a ____ kite." }
         ]
       },
       {
         id: 8, title: 'At the Beach',
         text: "In summer, I love going to the beach. I wear my pink swimsuit and sunglasses. I bring a small bucket and a green spade. I like to build a big sandcastle near the water. My brother swims happily in the cool sea. After that, we eat sweet ice cream.",
-        note: "不劇透插圖：海風與蔚藍海浪，泳衣與鏟子的顏色請閱讀短文！",
+        note: "No-spoiler artwork: Check the story for the swimsuit and spade colours!",
         questions: [
-          { qNum: 36, q: "When do I love going to the beach?", ans: ["in summer", "summer"], chips: ["In summer", "In winter", "In spring", "In autumn"], hint: "第一句：In ____, I love..." },
-          { qNum: 37, q: "What colour is my swimsuit?", ans: ["pink"], chips: ["Pink", "Blue", "Yellow", "Green"], hint: "第二句：wear my ____ swimsuit." },
-          { qNum: 38, q: "What colour is my spade?", ans: ["green"], chips: ["Green", "Red", "Orange", "Purple"], hint: "第三句：and a ____ spade." },
-          { qNum: 39, q: "What do I like to build near the water?", ans: ["a big sandcastle", "sandcastle", "big sandcastle"], chips: ["A big sandcastle", "A wooden desk", "A tall tree", "A paper boat"], hint: "第四句：build a big..." },
-          { qNum: 40, q: "What do we eat after swimming?", ans: ["sweet ice cream", "ice cream"], chips: ["Sweet ice cream", "Hot soup", "Toast and eggs", "Strawberry cake"], hint: "最後一句：After that, we eat..." }
+          { qNum: 36, q: "When do I love going to the beach?", ans: ["in summer", "summer"], chips: ["In summer", "In winter", "In spring", "In autumn"], hint: "Check sentence 1: In ____, I love..." },
+          { qNum: 37, q: "What colour is my swimsuit?", ans: ["pink"], chips: ["Pink", "Blue", "Yellow", "Green"], hint: "Check sentence 2: wear my ____ swimsuit." },
+          { qNum: 38, q: "What colour is my spade?", ans: ["green"], chips: ["Green", "Red", "Orange", "Purple"], hint: "Check sentence 3: and a ____ spade." },
+          { qNum: 39, q: "What do I like to build near the water?", ans: ["a big sandcastle", "sandcastle", "big sandcastle"], chips: ["A big sandcastle", "A wooden desk", "A tall tree", "A paper boat"], hint: "Check sentence 4: build a big..." },
+          { qNum: 40, q: "What do we eat after swimming?", ans: ["sweet ice cream", "ice cream"], chips: ["Sweet ice cream", "Hot soup", "Toast and eggs", "Strawberry cake"], hint: "Check the last sentence: After that, we eat..." }
         ]
       },
       {
         id: 9, title: 'My Classroom',
         text: "My classroom is on the second floor. It is very bright, clean and big. There are twenty wooden desks and twenty chairs. A big green blackboard is on the front wall. My teacher puts nice pictures on the noticeboard. I love reading stories in my classroom.",
-        note: "不劇透插圖：陽光木窗課室，樓層與書枱數量請看文章！",
+        note: "No-spoiler artwork: Read the text to find the floor number and desk count!",
         questions: [
-          { qNum: 41, q: "Which floor is my classroom on?", ans: ["the second floor", "second floor", "2nd floor"], chips: ["The second floor", "The first floor", "The third floor", "The ground floor"], hint: "第一句：on the ____ floor." },
-          { qNum: 42, q: "How many wooden desks are there?", ans: ["twenty", "20"], chips: ["Twenty", "Ten", "Fifteen", "Thirty"], hint: "第三句：There are ____ wooden desks." },
-          { qNum: 43, q: "What colour is the blackboard?", ans: ["green"], chips: ["Green", "Black", "Blue", "White"], hint: "第四句：A big ____ blackboard." },
-          { qNum: 44, q: "Where does my teacher put nice pictures?", ans: ["on the noticeboard", "noticeboard"], chips: ["On the noticeboard", "On the floor", "On the desk", "On the door"], hint: "第五句：puts nice pictures on the..." },
-          { qNum: 45, q: "What do I love doing in my classroom?", ans: ["reading stories", "reading"], chips: ["Reading stories", "Flying kites", "Swimming", "Cooking meals"], hint: "最後一句：I love ____ in my classroom." }
+          { qNum: 41, q: "Which floor is my classroom on?", ans: ["the second floor", "second floor", "2nd floor"], chips: ["The second floor", "The first floor", "The third floor", "The ground floor"], hint: "Check sentence 1: on the ____ floor." },
+          { qNum: 42, q: "How many wooden desks are there?", ans: ["twenty", "20"], chips: ["Twenty", "Ten", "Fifteen", "Thirty"], hint: "Check sentence 3: There are ____ wooden desks." },
+          { qNum: 43, q: "What colour is the blackboard?", ans: ["green"], chips: ["Green", "Black", "Blue", "White"], hint: "Check sentence 4: A big ____ blackboard." },
+          { qNum: 44, q: "Where does my teacher put nice pictures?", ans: ["on the noticeboard", "noticeboard"], chips: ["On the noticeboard", "On the floor", "On the desk", "On the door"], hint: "Check sentence 5: puts nice pictures on the..." },
+          { qNum: 45, q: "What do I love doing in my classroom?", ans: ["reading stories", "reading"], chips: ["Reading stories", "Flying kites", "Swimming", "Cooking meals"], hint: "Check the last sentence: I love ____ in my classroom." }
         ]
       },
       {
         id: 10, title: 'A Visit to the Zoo',
         text: "Last Saturday, I went to the zoo with Dad. First, we saw three tall giraffes eating green leaves. Next, we watched two funny monkeys climbing a tree. Then, we looked at a big sleeping lion. My favourite animal was the baby panda. I took many photos with my camera.",
-        note: "不劇透插圖：綠意動物園步道，完全不顯示動物數量與種類！",
+        note: "No-spoiler artwork: Peaceful zoo trail with zero animal counts or spoilers!",
         questions: [
-          { qNum: 46, q: "When did I go to the zoo?", ans: ["last saturday", "saturday"], chips: ["Last Saturday", "Last Sunday", "Every Friday", "Today"], hint: "第一句：Last ____, I went to the zoo." },
-          { qNum: 47, q: "How many tall giraffes did we see?", ans: ["three", "3"], chips: ["Three", "Two", "Four", "Five"], hint: "第二句：saw ____ tall giraffes." },
-          { qNum: 48, q: "What were the funny monkeys doing?", ans: ["climbing a tree", "climbing"], chips: ["Climbing a tree", "Sleeping", "Eating leaves", "Swimming"], hint: "第三句：two funny monkeys..." },
-          { qNum: 49, q: "What was my favourite animal?", ans: ["the baby panda", "baby panda", "panda"], chips: ["The baby panda", "The big lion", "The giraffe", "The monkey"], hint: "第五句：My favourite animal was..." },
-          { qNum: 50, q: "What did I use to take many photos?", ans: ["my camera", "camera", "a camera"], chips: ["My camera", "My phone", "My crayons", "My book"], hint: "最後一句：with my..." }
+          { qNum: 46, q: "When did I go to the zoo?", ans: ["last saturday", "saturday"], chips: ["Last Saturday", "Last Sunday", "Every Friday", "Today"], hint: "Check sentence 1: Last ____, I went to the zoo." },
+          { qNum: 47, q: "How many tall giraffes did we see?", ans: ["three", "3"], chips: ["Three", "Two", "Four", "Five"], hint: "Check sentence 2: saw ____ tall giraffes." },
+          { qNum: 48, q: "What were the funny monkeys doing?", ans: ["climbing a tree", "climbing"], chips: ["Climbing a tree", "Sleeping", "Eating leaves", "Swimming"], hint: "Check sentence 3: two funny monkeys..." },
+          { qNum: 49, q: "What was my favourite animal?", ans: ["the baby panda", "baby panda", "panda"], chips: ["The baby panda", "The big lion", "The giraffe", "The monkey"], hint: "Check sentence 5: My favourite animal was..." },
+          { qNum: 50, q: "What did I use to take many photos?", ans: ["my camera", "camera", "a camera"], chips: ["My camera", "My phone", "My crayons", "My book"], hint: "Check the last sentence: with my..." }
         ]
       },
       {
         id: 11, title: 'A Rainy Day',
         text: "It is raining heavily outside today. I cannot go to the playground to play. I wear my yellow raincoat when I look outside. Mum makes two cups of hot chocolate for us. My brother and I sit on the soft sofa. We draw colourful pictures with our crayons.",
-        note: "不劇透插圖：窗邊微雨氛圍，雨衣顏色與熱飲名稱請看短文！",
+        note: "No-spoiler artwork: Cozy rainy window — read to find the raincoat colour and warm drink!",
         questions: [
-          { qNum: 51, q: "What is the weather like today?", ans: ["raining heavily", "raining", "rainy"], chips: ["Raining heavily", "Very sunny", "Snowing", "Windy"], hint: "第一句：It is ____ outside today." },
-          { qNum: 52, q: "Where can I not go to play?", ans: ["the playground", "playground", "to the playground"], chips: ["The playground", "The library", "The kitchen", "The sofa"], hint: "第二句：I cannot go to the..." },
-          { qNum: 53, q: "What colour is my raincoat?", ans: ["yellow"], chips: ["Yellow", "Blue", "Pink", "Red"], hint: "第三句：wear my ____ raincoat." },
-          { qNum: 54, q: "What does Mum make for us?", ans: ["two cups of hot chocolate", "hot chocolate"], chips: ["Two cups of hot chocolate", "Cold juice", "Warm milk", "Hot soup"], hint: "第四句：Mum makes..." },
-          { qNum: 55, q: "What do my brother and I draw pictures with?", ans: ["our crayons", "crayons"], chips: ["Our crayons", "A paintbrush", "Pencils", "Pens"], hint: "最後一句：with our..." }
+          { qNum: 51, q: "What is the weather like today?", ans: ["raining heavily", "raining", "rainy"], chips: ["Raining heavily", "Very sunny", "Snowing", "Windy"], hint: "Check sentence 1: It is ____ outside today." },
+          { qNum: 52, q: "Where can I not go to play?", ans: ["the playground", "playground", "to the playground"], chips: ["The playground", "The library", "The kitchen", "The sofa"], hint: "Check sentence 2: I cannot go to the..." },
+          { qNum: 53, q: "What colour is my raincoat?", ans: ["yellow"], chips: ["Yellow", "Blue", "Pink", "Red"], hint: "Check sentence 3: wear my ____ raincoat." },
+          { qNum: 54, q: "What does Mum make for us?", ans: ["two cups of hot chocolate", "hot chocolate"], chips: ["Two cups of hot chocolate", "Cold juice", "Warm milk", "Hot soup"], hint: "Check sentence 4: Mum makes..." },
+          { qNum: 55, q: "What do my brother and I draw pictures with?", ans: ["our crayons", "crayons"], chips: ["Our crayons", "A paintbrush", "Pencils", "Pens"], hint: "Check the last sentence: with our..." }
         ]
       },
       {
         id: 12, title: 'My Birthday Party',
         text: "Today is my seventh birthday. Mum buys a big strawberry cake with candles. My five best friends come to my house. We play fun games and sing a birthday song. Dad gives me a shiny new red bicycle. I feel very happy on my special day.",
-        note: "不劇透插圖：溫馨派對燈飾，年齡、朋友人數與禮物請看文章！",
+        note: "No-spoiler artwork: Festive lights — check the text for age, friends, and gift!",
         questions: [
-          { qNum: 56, q: "How old am I today?", ans: ["seven", "7", "seven years old"], chips: ["Seven", "Six", "Eight", "Five"], hint: "第一句：my ____ birthday." },
-          { qNum: 57, q: "What kind of cake does Mum buy?", ans: ["a big strawberry cake", "strawberry cake", "strawberry"], chips: ["Strawberry cake", "Chocolate cake", "Lemon cake", "Mango cake"], hint: "第二句：a big ____ cake." },
-          { qNum: 58, q: "How many best friends come to my house?", ans: ["five", "5"], chips: ["Five", "Three", "Four", "Six"], hint: "第三句：My ____ best friends." },
-          { qNum: 59, q: "What does Dad give me?", ans: ["a shiny new red bicycle", "a red bicycle", "red bicycle", "bicycle"], chips: ["A shiny new red bicycle", "A toy train", "A camera", "A yellow kite"], hint: "第五句：Dad gives me..." },
-          { qNum: 60, q: "How do I feel on my special day?", ans: ["very happy", "happy"], chips: ["Very happy", "Tired", "Sleepy", "Hungry"], hint: "最後一句：I feel..." }
+          { qNum: 56, q: "How old am I today?", ans: ["seven", "7", "seven years old"], chips: ["Seven", "Six", "Eight", "Five"], hint: "Check sentence 1: my ____ birthday." },
+          { qNum: 57, q: "What kind of cake does Mum buy?", ans: ["a big strawberry cake", "strawberry cake", "strawberry"], chips: ["Strawberry cake", "Chocolate cake", "Lemon cake", "Mango cake"], hint: "Check sentence 2: a big ____ cake." },
+          { qNum: 58, q: "How many best friends come to my house?", ans: ["five", "5"], chips: ["Five", "Three", "Four", "Six"], hint: "Check sentence 3: My ____ best friends." },
+          { qNum: 59, q: "What does Dad give me?", ans: ["a shiny new red bicycle", "a red bicycle", "red bicycle", "bicycle"], chips: ["A shiny new red bicycle", "A toy train", "A camera", "A yellow kite"], hint: "Check sentence 5: Dad gives me..." },
+          { qNum: 60, q: "How do I feel on my special day?", ans: ["very happy", "happy"], chips: ["Very happy", "Tired", "Sleepy", "Hungry"], hint: "Check the last sentence: I feel..." }
         ]
       },
       {
         id: 13, title: 'The Fruit Shop',
         text: "Every Friday, Grandma goes to the fruit shop. She buys six sweet oranges and four red apples. She also picks a bunch of yellow bananas. The shopkeeper puts everything in a brown paper bag. When Grandma gets home, she washes the fruit. We eat them after dinner every night.",
-        note: "不劇透插圖：木造街角小店，生果數量與購物袋顏色請細閱短文！",
+        note: "No-spoiler artwork: Corner wooden shop — read carefully for fruit counts and bag colour!",
         questions: [
-          { qNum: 61, q: "When does Grandma go to the fruit shop?", ans: ["every friday", "friday"], chips: ["Every Friday", "Every Sunday", "Every Monday", "Every Tuesday"], hint: "第一句：Every ____, Grandma goes..." },
-          { qNum: 62, q: "How many sweet oranges does she buy?", ans: ["six", "6"], chips: ["Six", "Four", "Three", "Five"], hint: "第二句：She buys ____ sweet oranges." },
-          { qNum: 63, q: "What colour are the bananas?", ans: ["yellow"], chips: ["Yellow", "Green", "Red", "Orange"], hint: "第三句：a bunch of ____ bananas." },
-          { qNum: 64, q: "Where does the shopkeeper put everything?", ans: ["in a brown paper bag", "brown paper bag", "paper bag"], chips: ["In a brown paper bag", "In a blue box", "In a basket", "In a trolley"], hint: "第四句：puts everything in..." },
-          { qNum: 65, q: "When do we eat the fruit?", ans: ["after dinner every night", "after dinner"], chips: ["After dinner every night", "In the morning", "At school", "At lunch time"], hint: "最後一句：We eat them..." }
+          { qNum: 61, q: "When does Grandma go to the fruit shop?", ans: ["every friday", "friday"], chips: ["Every Friday", "Every Sunday", "Every Monday", "Every Tuesday"], hint: "Check sentence 1: Every ____, Grandma goes..." },
+          { qNum: 62, q: "How many sweet oranges does she buy?", ans: ["six", "6"], chips: ["Six", "Four", "Three", "Five"], hint: "Check sentence 2: She buys ____ sweet oranges." },
+          { qNum: 63, q: "What colour are the bananas?", ans: ["yellow"], chips: ["Yellow", "Green", "Red", "Orange"], hint: "Check sentence 3: a bunch of ____ bananas." },
+          { qNum: 64, q: "Where does the shopkeeper put everything?", ans: ["in a brown paper bag", "brown paper bag", "paper bag"], chips: ["In a brown paper bag", "In a blue box", "In a basket", "In a trolley"], hint: "Check sentence 4: puts everything in..." },
+          { qNum: 65, q: "When do we eat the fruit?", ans: ["after dinner every night", "after dinner"], chips: ["After dinner every night", "In the morning", "At school", "At lunch time"], hint: "Check the last sentence: We eat them..." }
         ]
       },
       {
         id: 14, title: 'A Busy Morning',
         text: "I wake up at seven o'clock every morning. I brush my teeth and wash my face. Then I put on my school uniform and white socks. For breakfast, I eat toast and drink warm milk. At eight o'clock, I take my school bag. I walk to the bus stop with Mum.",
-        note: "不劇透插圖：晨光灑落的家，起床時間與早餐飲品請從文章找！",
+        note: "No-spoiler artwork: Warm morning sunlight — find the wake-up time and breakfast drink!",
         questions: [
-          { qNum: 66, q: "What time do I wake up every morning?", ans: ["seven o'clock", "at seven o'clock", "7 o'clock", "7:00"], chips: ["Seven o'clock", "Six o'clock", "Eight o'clock", "Nine o'clock"], hint: "第一句：I wake up at..." },
-          { qNum: 67, q: "What colour are my socks?", ans: ["white"], chips: ["White", "Blue", "Black", "Yellow"], hint: "第三句：and ____ socks." },
-          { qNum: 68, q: "What do I drink for breakfast?", ans: ["warm milk", "milk"], chips: ["Warm milk", "Orange juice", "Hot chocolate", "Cool water"], hint: "第四句：drink ____ ____." },
-          { qNum: 69, q: "What do I take at eight o'clock?", ans: ["my school bag", "school bag"], chips: ["My school bag", "My umbrella", "My raincoat", "My camera"], hint: "第五句：I take my..." },
-          { qNum: 70, q: "Who walks to the bus stop with me?", ans: ["mum", "mom"], chips: ["Mum", "Dad", "Grandma", "My sister"], hint: "最後一句：with ____." }
+          { qNum: 66, q: "What time do I wake up every morning?", ans: ["seven o'clock", "at seven o'clock", "7 o'clock", "7:00"], chips: ["Seven o'clock", "Six o'clock", "Eight o'clock", "Nine o'clock"], hint: "Check sentence 1: I wake up at..." },
+          { qNum: 67, q: "What colour are my socks?", ans: ["white"], chips: ["White", "Blue", "Black", "Yellow"], hint: "Check sentence 3: and ____ socks." },
+          { qNum: 68, q: "What do I drink for breakfast?", ans: ["warm milk", "milk"], chips: ["Warm milk", "Orange juice", "Hot chocolate", "Cool water"], hint: "Check sentence 4: drink ____ ____." },
+          { qNum: 69, q: "What do I take at eight o'clock?", ans: ["my school bag", "school bag"], chips: ["My school bag", "My umbrella", "My raincoat", "My camera"], hint: "Check sentence 5: I take my..." },
+          { qNum: 70, q: "Who walks to the bus stop with me?", ans: ["mum", "mom"], chips: ["Mum", "Dad", "Grandma", "My sister"], hint: "Check the last sentence: with ____." }
         ]
       },
       {
         id: 15, title: 'The Library',
         text: "There is a quiet library near my home. I go there every Wednesday after school. There are hundreds of books on the tall shelves. I like to borrow picture books about dinosaurs. I sit at a small table to read carefully. Reading makes me learn many new things.",
-        note: "不劇透插圖：挑高木質書香角落，借書日期與主題請看文章！",
+        note: "No-spoiler artwork: Quiet wooden bookshelves — check the text for the day and book topic!",
         questions: [
-          { qNum: 71, q: "Where is the quiet library?", ans: ["near my home", "near home"], chips: ["Near my home", "In the park", "On the farm", "At the beach"], hint: "第一句：quiet library ____ my home." },
-          { qNum: 72, q: "When do I go to the library?", ans: ["every wednesday after school", "wednesday", "every wednesday"], chips: ["Every Wednesday after school", "Every Friday", "Every Sunday", "Every Monday"], hint: "第二句：I go there every..." },
-          { qNum: 73, q: "Where are the hundreds of books?", ans: ["on the tall shelves", "tall shelves", "on the shelves"], chips: ["On the tall shelves", "In the basket", "Under the chair", "On the floor"], hint: "第三句：on the..." },
-          { qNum: 74, q: "What kind of picture books do I like to borrow?", ans: ["dinosaurs", "picture books about dinosaurs", "about dinosaurs"], chips: ["Picture books about dinosaurs", "Books about cars", "Books about cooking", "Books about cats"], hint: "第四句：about ____." },
-          { qNum: 75, q: "Where do I sit to read carefully?", ans: ["at a small table", "a small table", "small table"], chips: ["At a small table", "On the soft sofa", "On the bench", "On the grass"], hint: "第五句：I sit at..." }
+          { qNum: 71, q: "Where is the quiet library?", ans: ["near my home", "near home"], chips: ["Near my home", "In the park", "On the farm", "At the beach"], hint: "Check sentence 1: quiet library ____ my home." },
+          { qNum: 72, q: "When do I go to the library?", ans: ["every wednesday after school", "wednesday", "every wednesday"], chips: ["Every Wednesday after school", "Every Friday", "Every Sunday", "Every Monday"], hint: "Check sentence 2: I go there every..." },
+          { qNum: 73, q: "Where are the hundreds of books?", ans: ["on the tall shelves", "tall shelves", "on the shelves"], chips: ["On the tall shelves", "In the basket", "Under the chair", "On the floor"], hint: "Check sentence 3: on the..." },
+          { qNum: 74, q: "What kind of picture books do I like to borrow?", ans: ["dinosaurs", "picture books about dinosaurs", "about dinosaurs"], chips: ["Picture books about dinosaurs", "Books about cars", "Books about cooking", "Books about cats"], hint: "Check sentence 4: about ____." },
+          { qNum: 75, q: "Where do I sit to read carefully?", ans: ["at a small table", "a small table", "small table"], chips: ["At a small table", "On the soft sofa", "On the bench", "On the grass"], hint: "Check sentence 5: I sit at..." }
         ]
       },
       {
         id: 16, title: "My Grandma's Garden",
         text: "My grandma has a beautiful garden at her house. She grows purple flowers and fresh green tomatoes. Every morning she waters the plants with a blue can. Tiny bees and pretty butterflies fly around the flowers. I like to sit on the bench beside her. Her garden smells so sweet and fresh.",
-        note: "不劇透插圖：花草與微風庭院，花朵與澆水壺顏色請細閱短文！",
+        note: "No-spoiler artwork: Sunny garden — read closely for flower and watering can colours!",
         questions: [
-          { qNum: 76, q: "Who has a beautiful garden?", ans: ["my grandma", "grandma"], chips: ["My grandma", "My mum", "My teacher", "My sister"], hint: "第一句：____ has a beautiful garden." },
-          { qNum: 77, q: "What colour are the flowers she grows?", ans: ["purple"], chips: ["Purple", "Red", "Yellow", "White"], hint: "第二句：grows ____ flowers." },
-          { qNum: 78, q: "What does she use to water the plants?", ans: ["a blue can", "blue can"], chips: ["A blue can", "A red bucket", "A green hose", "A small cup"], hint: "第三句：waters the plants with..." },
-          { qNum: 79, q: "What flies around the flowers?", ans: ["tiny bees and pretty butterflies", "bees and butterflies"], chips: ["Tiny bees and pretty butterflies", "Funny monkeys", "Two birds", "Big kites"], hint: "第四句：fly around the flowers." },
-          { qNum: 80, q: "Where do I like to sit?", ans: ["on the bench beside her", "on the bench", "the bench"], chips: ["On the bench beside her", "On the grass", "In the kitchen", "At a desk"], hint: "第五句：I like to sit..." }
+          { qNum: 76, q: "Who has a beautiful garden?", ans: ["my grandma", "grandma"], chips: ["My grandma", "My mum", "My teacher", "My sister"], hint: "Check sentence 1: ____ has a beautiful garden." },
+          { qNum: 77, q: "What colour are the flowers she grows?", ans: ["purple"], chips: ["Purple", "Red", "Yellow", "White"], hint: "Check sentence 2: grows ____ flowers." },
+          { qNum: 78, q: "What does she use to water the plants?", ans: ["a blue can", "blue can"], chips: ["A blue can", "A red bucket", "A green hose", "A small cup"], hint: "Check sentence 3: waters the plants with..." },
+          { qNum: 79, q: "What flies around the flowers?", ans: ["tiny bees and pretty butterflies", "bees and butterflies"], chips: ["Tiny bees and pretty butterflies", "Funny monkeys", "Two birds", "Big kites"], hint: "Check sentence 4: fly around the flowers." },
+          { qNum: 80, q: "Where do I like to sit?", ans: ["on the bench beside her", "on the bench", "the bench"], chips: ["On the bench beside her", "On the grass", "In the kitchen", "At a desk"], hint: "Check sentence 5: I like to sit..." }
         ]
       },
       {
         id: 17, title: 'A Farmer',
         text: "I would like to be a farmer. I would wear a straw hat and blue jeans. I would live on a big green farm. Every morning I would feed the white sheep. I would also pick fresh carrots and sweet corn. I would love working under the bright sun.",
-        note: "不劇透插圖：遼闊田野與雲朵，動物與蔬果請從文章找出！",
+        note: "No-spoiler artwork: Wide green hills — read to discover the animals and vegetables!",
         questions: [
-          { qNum: 81, q: "What would I like to be?", ans: ["a farmer", "farmer"], chips: ["A farmer", "A chef", "A pilot", "An artist"], hint: "第一句提到哪一個職業？" },
-          { qNum: 82, q: "What would I wear on my head?", ans: ["a straw hat", "straw hat"], chips: ["A straw hat", "A white hat", "A red helmet", "A blue cap"], hint: "第二句：wear a ____ ____." },
-          { qNum: 83, q: "Where would I live?", ans: ["on a big green farm", "a big green farm", "farm"], chips: ["On a big green farm", "In a library", "In a hospital", "At the beach"], hint: "第三句：I would live on..." },
-          { qNum: 84, q: "Which animals would I feed every morning?", ans: ["the white sheep", "white sheep", "sheep"], chips: ["The white sheep", "The brown dogs", "The baby pandas", "The lions"], hint: "第四句：feed the..." },
-          { qNum: 85, q: "What fresh vegetables would I pick?", ans: ["fresh carrots and sweet corn", "carrots and corn", "carrots and sweet corn"], chips: ["Fresh carrots and sweet corn", "Tomatoes and peas", "Potatoes and beans", "Apples and oranges"], hint: "第五句：pick fresh..." }
+          { qNum: 81, q: "What would I like to be?", ans: ["a farmer", "farmer"], chips: ["A farmer", "A chef", "A pilot", "An artist"], hint: "Check sentence 1 for the job." },
+          { qNum: 82, q: "What would I wear on my head?", ans: ["a straw hat", "straw hat"], chips: ["A straw hat", "A white hat", "A red helmet", "A blue cap"], hint: "Check sentence 2: wear a ____ ____." },
+          { qNum: 83, q: "Where would I live?", ans: ["on a big green farm", "a big green farm", "farm"], chips: ["On a big green farm", "In a library", "In a hospital", "At the beach"], hint: "Check sentence 3: I would live on..." },
+          { qNum: 84, q: "Which animals would I feed every morning?", ans: ["the white sheep", "white sheep", "sheep"], chips: ["The white sheep", "The brown dogs", "The baby pandas", "The lions"], hint: "Check sentence 4: feed the..." },
+          { qNum: 85, q: "What fresh vegetables would I pick?", ans: ["fresh carrots and sweet corn", "carrots and corn", "carrots and sweet corn"], chips: ["Fresh carrots and sweet corn", "Tomatoes and peas", "Potatoes and beans", "Apples and oranges"], hint: "Check sentence 5: pick fresh..." }
         ]
       },
       {
         id: 18, title: 'Going to the Supermarket',
         text: "Mum and I go to the supermarket together. I push a big metal trolley along the aisles. We buy a bottle of milk and some eggs. Mum also chooses a loaf of soft bread. We pay the money at the counter. Then we carry the heavy bags home happily.",
-        note: "不劇透插圖：溫馨木質社區小舖，買了什麼物品請閱讀短文！",
+        note: "No-spoiler artwork: Neighborhood shop — check the text for what they buy!",
         questions: [
-          { qNum: 86, q: "Who do I go to the supermarket with?", ans: ["mum", "mom"], chips: ["Mum", "Dad", "Grandma", "My brother"], hint: "第一句：____ and I go..." },
-          { qNum: 87, q: "What do I push along the aisles?", ans: ["a big metal trolley", "trolley", "metal trolley"], chips: ["A big metal trolley", "A red bicycle", "A small basket", "A blue box"], hint: "第二句：I push a..." },
-          { qNum: 88, q: "What do we buy in a bottle?", ans: ["milk", "a bottle of milk"], chips: ["Milk", "Juice", "Water", "Soup"], hint: "第三句：a bottle of..." },
-          { qNum: 89, q: "Where do we pay the money?", ans: ["at the counter", "the counter", "counter"], chips: ["At the counter", "Near the door", "By the window", "In the car"], hint: "第五句：pay the money..." },
-          { qNum: 90, q: "How do we carry the heavy bags home?", ans: ["happily"], chips: ["Happily", "Slowly", "Sadly", "Quietly"], hint: "最後一句：carry the heavy bags home..." }
+          { qNum: 86, q: "Who do I go to the supermarket with?", ans: ["mum", "mom"], chips: ["Mum", "Dad", "Grandma", "My brother"], hint: "Check sentence 1: ____ and I go..." },
+          { qNum: 87, q: "What do I push along the aisles?", ans: ["a big metal trolley", "trolley", "metal trolley"], chips: ["A big metal trolley", "A red bicycle", "A small basket", "A blue box"], hint: "Check sentence 2: I push a..." },
+          { qNum: 88, q: "What do we buy in a bottle?", ans: ["milk", "a bottle of milk"], chips: ["Milk", "Juice", "Water", "Soup"], hint: "Check sentence 3: a bottle of..." },
+          { qNum: 89, q: "Where do we pay the money?", ans: ["at the counter", "the counter", "counter"], chips: ["At the counter", "Near the door", "By the window", "In the car"], hint: "Check sentence 5: pay the money..." },
+          { qNum: 90, q: "How do we carry the heavy bags home?", ans: ["happily"], chips: ["Happily", "Slowly", "Sadly", "Quietly"], hint: "Check the last sentence: carry the heavy bags home..." }
         ]
       },
       {
         id: 19, title: 'Winter Fun',
         text: "December is a cold winter month. I wear my thick red scarf and warm gloves. My family drinks hot soup in the dining room. At night, we see pretty Christmas lights outside. I hang a big green stocking near my bed. I hope Santa Claus brings me a toy train.",
-        note: "不劇透插圖：窗外飄雪與暖爐，圍巾顏色與聖誕願望請看文章！",
+        note: "No-spoiler artwork: Snowy winter evening — find the scarf colour and Christmas wish!",
         questions: [
-          { qNum: 91, q: "Which month is a cold winter month?", ans: ["december"], chips: ["December", "January", "August", "May"], hint: "第一句的第一個字！" },
-          { qNum: 92, q: "What colour is my thick scarf?", ans: ["red"], chips: ["Red", "Green", "Blue", "Yellow"], hint: "第二句：thick ____ scarf." },
-          { qNum: 93, q: "Where does my family drink hot soup?", ans: ["in the dining room", "dining room"], chips: ["In the dining room", "In the garden", "In the park", "In the kitchen"], hint: "第三句：drinks hot soup in..." },
-          { qNum: 94, q: "What do I hang near my bed?", ans: ["a big green stocking", "green stocking", "stocking"], chips: ["A big green stocking", "A red hat", "A yellow coat", "A blue bag"], hint: "第五句：I hang a..." },
-          { qNum: 95, q: "What toy do I hope Santa Claus brings me?", ans: ["a toy train", "toy train"], chips: ["A toy train", "A red ball", "A kite", "A bicycle"], hint: "最後一句：brings me a..." }
+          { qNum: 91, q: "Which month is a cold winter month?", ans: ["december"], chips: ["December", "January", "August", "May"], hint: "Check the very first word of sentence 1!" },
+          { qNum: 92, q: "What colour is my thick scarf?", ans: ["red"], chips: ["Red", "Green", "Blue", "Yellow"], hint: "Check sentence 2: thick ____ scarf." },
+          { qNum: 93, q: "Where does my family drink hot soup?", ans: ["in the dining room", "dining room"], chips: ["In the dining room", "In the garden", "In the park", "In the kitchen"], hint: "Check sentence 3: drinks hot soup in..." },
+          { qNum: 94, q: "What do I hang near my bed?", ans: ["a big green stocking", "green stocking", "stocking"], chips: ["A big green stocking", "A red hat", "A yellow coat", "A blue bag"], hint: "Check sentence 5: I hang a..." },
+          { qNum: 95, q: "What toy do I hope Santa Claus brings me?", ans: ["a toy train", "toy train"], chips: ["A toy train", "A red ball", "A kite", "A bicycle"], hint: "Check the last sentence: brings me a..." }
         ]
       },
       {
         id: 20, title: 'An Artist',
         text: "I would like to be an artist. I would wear a colourful apron with pockets. I would hold a wooden paintbrush in my hand. I would paint in a sunny room by the window. Every day I would draw pretty trees and mountains. I would give my paintings to my family.",
-        note: "不劇透插圖：陽光閣樓畫室，畫作主題與送給誰請看文章！",
+        note: "No-spoiler artwork: Sunny attic studio — read to see what the artist paints!",
         questions: [
-          { qNum: 96, q: "What would I like to be?", ans: ["an artist", "artist"], chips: ["An artist", "A doctor", "A chef", "A farmer"], hint: "第一句：I would like to be..." },
-          { qNum: 97, q: "What would my apron have on it?", ans: ["pockets"], chips: ["Pockets", "Stars", "Buttons", "Flowers"], hint: "第二句：a colourful apron with..." },
-          { qNum: 98, q: "What would I hold in my hand?", ans: ["a wooden paintbrush", "wooden paintbrush", "paintbrush"], chips: ["A wooden paintbrush", "A pencil", "A crayon", "A camera"], hint: "第三句：hold a..." },
-          { qNum: 99, q: "Where would I paint?", ans: ["in a sunny room by the window", "in a sunny room", "by the window"], chips: ["In a sunny room by the window", "In the library", "In the park", "In the kitchen"], hint: "第四句：I would paint..." },
-          { qNum: 100, q: "Who would I give my paintings to?", ans: ["my family", "family", "to my family"], chips: ["My family", "My teacher", "My friends", "My dog"], hint: "最後一句：give my paintings to..." }
+          { qNum: 96, q: "What would I like to be?", ans: ["an artist", "artist"], chips: ["An artist", "A doctor", "A chef", "A farmer"], hint: "Check sentence 1: I would like to be..." },
+          { qNum: 97, q: "What would my apron have on it?", ans: ["pockets"], chips: ["Pockets", "Stars", "Buttons", "Flowers"], hint: "Check sentence 2: a colourful apron with..." },
+          { qNum: 98, q: "What would I hold in my hand?", ans: ["a wooden paintbrush", "wooden paintbrush", "paintbrush"], chips: ["A wooden paintbrush", "A pencil", "A crayon", "A camera"], hint: "Check sentence 3: hold a..." },
+          { qNum: 99, q: "Where would I paint?", ans: ["in a sunny room by the window", "in a sunny room", "by the window"], chips: ["In a sunny room by the window", "In the library", "In the park", "In the kitchen"], hint: "Check sentence 4: I would paint..." },
+          { qNum: 100, q: "Who would I give my paintings to?", ans: ["my family", "family", "to my family"], chips: ["My family", "My teacher", "My friends", "My dog"], hint: "Check the last sentence: give my paintings to..." }
         ]
       }
     ];
 
     const BADGES = [
-      { id: 'b1', icon: '🌱', name: '閱讀小嫩芽', req: 5, desc: '答對 5 題' },
-      { id: 'b2', icon: '🌻', name: '故事小達人', req: 20, desc: '答對 20 題' },
-      { id: 'b3', icon: '🦊', name: '小狐狸之友', req: 40, desc: '答對 40 題' },
-      { id: 'b4', icon: '🌈', name: '彩虹閱讀星', req: 60, desc: '答對 60 題' },
-      { id: 'b5', icon: '🏰', name: '繪本守護者', req: 80, desc: '答對 80 題' },
-      { id: 'b6', icon: '👑', name: '百題大滿貫', req: 100, desc: '答對全部 100 題' }
+      { id: 'b1', icon: '🌱', name: 'Sprout Reader', req: 5, desc: 'Answer 5 questions' },
+      { id: 'b2', icon: '🌻', name: 'Story Explorer', req: 20, desc: 'Answer 20 questions' },
+      { id: 'b3', icon: '🦊', name: 'Fox Friend', req: 40, desc: 'Answer 40 questions' },
+      { id: 'b4', icon: '🌈', name: 'Rainbow Star', req: 60, desc: 'Answer 60 questions' },
+      { id: 'b5', icon: '🏰', name: 'Storybook Keeper', req: 80, desc: 'Answer 80 questions' },
+      { id: 'b6', icon: '👑', name: 'Quest Champion', req: 100, desc: 'Complete all 100' }
     ];
 
     // =========================================================================
@@ -973,10 +973,10 @@
     function compressImageFile(file, maxWidth = 1200, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('讀取圖片失敗'));
+        reader.onerror = () => reject(new Error('Failed to read image file'));
         reader.onload = () => {
           const img = new Image();
-          img.onerror = () => reject(new Error('圖片無法解碼'));
+          img.onerror = () => reject(new Error('Could not decode image'));
           img.onload = () => {
             try {
               const scale = img.width > maxWidth ? maxWidth / img.width : 1;
@@ -1002,6 +1002,7 @@
       });
     }
 
+    // Used STRICTLY for 'Batch Import All' — never for single-passage uploads
     function extractPassageNumberFromFilename(name) {
       if (!name) return null;
       const base = name.replace(/\.[^.]+$/, '').toLowerCase();
@@ -1051,17 +1052,18 @@
     function updateArtStatusBadges() {
       const count = customArtUrlCache.size;
       document.getElementById('artCountBadge').textContent = `${count}/20`;
-      document.getElementById('artManagerStatusPill').textContent = `已匯入 ${count}/20 張`;
+      document.getElementById('artManagerStatusPill').textContent = `${count}/20 Imported`;
       let totalBytes = 0;
       customArtMeta.forEach(m => { totalBytes += (m.size || 0); });
       document.getElementById('artStorageUsageText').textContent =
-        `本地已佔用 ${formatBytes(totalBytes)} · 自動壓縮（最寬 1200px，JPEG 品質 0.82）並永久保存在此瀏覽器。`;
+        `Local storage used: ${formatBytes(totalBytes)} · Compressed automatically (max 1200px, JPEG 0.82) for offline use.`;
     }
 
+    // Batch import with filename matching (STRICTLY for Batch Import All / Dropzone)
     async function handleBatchImportFiles(fileList) {
       const files = Array.from(fileList || []).filter(f => f && f.type && f.type.startsWith('image/')).slice(0, 20);
-      if (!files.length) return showToast('請選擇圖片檔案（JPG / PNG / WebP）');
-      showToast(`⏳ 正在壓縮並匯入 ${files.length} 張插圖…`);
+      if (!files.length) return showToast('Please choose valid image files (JPG, PNG, or WebP).');
+      showToast(`⏳ Compressing and importing ${files.length} images...`);
 
       const used = new Set();
       const pending = files.map(file => {
@@ -1100,22 +1102,28 @@
       updateArtStatusBadges();
       renderArtManagerGrid();
       renderWorkspace();
-      showToast(`✅ 成功匯入 ${saved} 張本地插圖！`);
+      showToast(`✅ Successfully imported ${saved} local images!`);
     }
 
-    async function handleSingleReplaceFile(passageId, file) {
-      if (!file || !file.type.startsWith('image/')) return;
+    // CRITICAL FIX: Direct single-passage upload — NEVER runs filename regex matching
+    async function handleSingleReplaceFile(exactPassageId, file) {
+      const targetId = Number(exactPassageId);
+      if (!targetId || targetId < 1 || targetId > 20) return;
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        return showToast('Please select a valid image file (JPG, PNG, or WebP).');
+      }
       try {
         const { blob, mime } = await compressImageFile(file, 1200, 0.82);
         const updatedAt = Date.now();
-        await dbPutArt({ passageId, blob, mime, updatedAt });
-        setArtCacheEntry(passageId, blob, mime, blob.size, updatedAt);
+        await dbPutArt({ passageId: targetId, blob, mime, updatedAt });
+        setArtCacheEntry(targetId, blob, mime, blob.size, updatedAt);
         updateArtStatusBadges();
         renderArtManagerGrid();
         renderWorkspace();
-        showToast(`✅ 已替換 Passage ${passageId} 插圖`);
+        const pObj = PASSAGES.find(p => p.id === targetId);
+        showToast(`✅ Saved illustration directly to Passage ${targetId}${pObj ? `: ${pObj.title}` : ''}!`);
       } catch (_) {
-        showToast('替換插圖失敗，請再試一次');
+        showToast('Could not save this image. Please try again.');
       }
     }
 
@@ -1132,18 +1140,18 @@
             <div class="aspect-[4/3] rounded-xl overflow-hidden bg-amber-50 border border-slate-200 relative">
               ${preview}
               <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full text-[10px] font-black ${url ? 'bg-emerald-700 text-white' : 'bg-slate-800/75 text-white'}">
-                ${url ? '本地插圖' : 'SVG 備用'}
+                ${url ? 'Local Image' : 'SVG Fallback'}
               </span>
             </div>
             <div class="min-w-0">
               <div class="text-[11px] font-black text-slate-800 truncate">P${p.id}. ${p.title}</div>
-              <div class="text-[10px] text-slate-500 font-bold">${meta ? formatBytes(meta.size) : '尚未匯入'}</div>
+              <div class="text-[10px] text-slate-500 font-bold">${meta ? formatBytes(meta.size) : 'Not uploaded yet'}</div>
             </div>
             <div class="flex items-center gap-1.5 mt-auto">
               <button type="button" data-replace-id="${p.id}" class="replace-art-btn flex-1 py-1.5 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-[11px]">
-                替換
+                Replace
               </button>
-              ${url ? `<button type="button" data-clear-id="${p.id}" class="clear-art-btn py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">清除</button>` : ''}
+              ${url ? `<button type="button" data-clear-id="${p.id}" class="clear-art-btn py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">Clear</button>` : ''}
             </div>
           </div>
         `;
@@ -1164,7 +1172,7 @@
             updateArtStatusBadges();
             renderArtManagerGrid();
             renderWorkspace();
-            showToast(`已清除 Passage ${id} 本地插圖`);
+            showToast(`Cleared local image for Passage ${id}.`);
           } catch (_) {}
         });
       });
@@ -1206,8 +1214,8 @@
     }
 
     function speakText(text) {
-      if (state.muted) return showToast('🔇 目前已靜音，點擊右上角開啟音效即可朗讀');
-      if (!('speechSynthesis' in window)) return showToast('此瀏覽器不支援語音朗讀功能');
+      if (state.muted) return showToast('🔇 Sound is muted. Tap Sound On in the top bar to listen.');
+      if (!('speechSynthesis' in window)) return showToast('Speech synthesis is not supported in this browser.');
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
@@ -1310,10 +1318,10 @@
       const title = document.getElementById('cheerTitle');
       const sub = document.getElementById('cheerSubtitle');
       const badge = document.getElementById('cheerRewardBadge');
-      const phrases = ['太棒啦！答啱晒！', '你真係好聰明！', '好勁呀！繼續保持！', '拍拍手！滿分表現！'];
-      title.textContent = state.streak >= 3 ? `🔥 連對 ${state.streak} 題！` : phrases[Math.floor(Math.random() * phrases.length)];
-      sub.textContent = state.streak >= 3 ? '小狐狸加碼送你額外星星！' : '小狐狸同你一齊歡呼 🎉';
-      badge.textContent = bonusStar > 1 ? `+${bonusStar} ⭐ 連對加分！ +20 XP` : `+1 ⭐ 星星 +10 XP`;
+      const phrases = ['Awesome! You got it!', 'Brilliant reading!', 'Super smart answer!', 'Hooray! Keep going!'];
+      title.textContent = state.streak >= 3 ? `🔥 ${state.streak} in a row!` : phrases[Math.floor(Math.random() * phrases.length)];
+      sub.textContent = state.streak >= 3 ? 'Pip the Fox gives you a bonus star!' : 'Pip the Fox is cheering for you 🎉';
+      badge.textContent = bonusStar > 1 ? `+${bonusStar} ⭐ Streak Bonus! +20 XP` : `+1 ⭐ Star · +10 XP`;
       overlay.classList.remove('hidden');
       clearTimeout(cheerTimer);
       cheerTimer = setTimeout(() => overlay.classList.add('hidden'), 1350);
@@ -1385,10 +1393,10 @@
       const totalCorrect = getTotalAnsweredCorrect();
       document.getElementById('hudStars').textContent = state.stars;
       document.getElementById('hudXp').textContent = `${state.xp} XP`;
-      document.getElementById('overallProgressText').textContent = `已完成 ${totalCorrect} / 100 題`;
-      document.getElementById('streakPill').textContent = `🔥 連對 ${state.streak}`;
-      document.getElementById('soundToggleBtn').textContent = state.muted ? '🔇 已靜音' : '🔊 音效開';
-      document.getElementById('accentToggleBtn').textContent = `口音：${state.accent}`;
+      document.getElementById('overallProgressText').textContent = `${totalCorrect} / 100 Completed`;
+      document.getElementById('streakPill').textContent = `🔥 Streak ${state.streak}`;
+      document.getElementById('soundToggleBtn').textContent = state.muted ? '🔇 Muted' : '🔊 Sound On';
+      document.getElementById('accentToggleBtn').textContent = `Accent: ${state.accent}`;
       document.getElementById('speedSelect').value = String(state.speed);
 
       // Update Answer Mode Buttons
@@ -1426,7 +1434,7 @@
       const pDone = p.questions.filter(q => state.answered[q.qNum]?.correct).length;
       document.getElementById('passageNumberLabel').textContent = `Passage ${p.id} of 20`;
       document.getElementById('passageTitle').textContent = p.title;
-      document.getElementById('passageDoneBadge').textContent = `${pDone} / 5 題完成`;
+      document.getElementById('passageDoneBadge').textContent = `${pDone} / 5 Done`;
       document.getElementById('questionRangeLabel').textContent = `Q${p.questions[0].qNum} – Q${p.questions[4].qNum}`;
 
       // Artwork
@@ -1440,7 +1448,7 @@
       document.getElementById('lightboxTitle').textContent = `Passage ${p.id}: ${p.title}`;
       document.getElementById('lightboxNote').textContent = `🛡️ ${p.note}`;
       document.getElementById('artCaptionNote').textContent = `🛡️ ${p.note}`;
-      document.getElementById('artStyleBadge').textContent = customUrl ? `🖼️ 本地插圖 · P${p.id}` : '🎨 吉卜力繪本風 SVG';
+      document.getElementById('artStyleBadge').textContent = customUrl ? `🖼️ Local Image · P${p.id}` : '🎨 Storybook SVG';
 
       // Tap-to-highlight Sentences
       const sentences = p.text.match(/[^.!?]+[.!?]+/g) || [p.text];
@@ -1478,16 +1486,16 @@
                 <span class="inline-block px-2 py-0.5 mr-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-black">Q${item.qNum}</span>
                 ${item.q}
               </p>
-              ${solved ? '<span class="shrink-0 text-emerald-700 font-black text-xs bg-emerald-100 px-2 py-0.5 rounded-full">✓ 已答啱</span>' : ''}
+              ${solved ? '<span class="shrink-0 text-emerald-700 font-black text-xs bg-emerald-100 px-2 py-0.5 rounded-full">✓ Solved</span>' : ''}
             </div>
 
             ${state.answerMode === 'chips'
               ? `<div class="grid grid-cols-2 gap-2">${chipsHtml}</div>`
               : `
                 <div class="flex items-center gap-2">
-                  <input type="text" data-input-q="${item.qNum}" ${solved ? `disabled value="${item.chips[0]}"` : 'placeholder="輸入英文答案…"'} class="q-text-input flex-1 px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold bg-white" />
+                  <input type="text" data-input-q="${item.qNum}" ${solved ? `disabled value="${item.chips[0]}"` : 'placeholder="Type your answer in English..."'} class="q-text-input flex-1 px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-emerald-500 outline-none text-sm font-bold bg-white" />
                   <button type="button" data-submit-q="${item.qNum}" ${solved ? 'disabled' : ''} class="q-submit-btn tap-card px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 text-white font-bold text-xs">
-                    核對
+                    Check
                   </button>
                 </div>
               `
@@ -1495,7 +1503,7 @@
 
             <div class="flex items-center justify-between gap-2 text-[11px]">
               <button type="button" data-hint-q="${item.qNum}" class="q-hint-btn text-amber-700 hover:underline font-bold">
-                💡 提示 / 查看答案
+                💡 Hint / Show Answer
               </button>
               <span id="qFeedback_${item.qNum}" class="font-bold text-emerald-700"></span>
             </div>
@@ -1534,7 +1542,7 @@
           if (!qObj) return;
           const fb = document.getElementById(`qFeedback_${qNum}`);
           fb.className = 'font-bold text-amber-800';
-          fb.textContent = `提示：${qObj.hint}（答案：${qObj.chips[0]}）`;
+          fb.textContent = `Hint: ${qObj.hint} (Answer: ${qObj.chips[0]})`;
         });
       });
 
@@ -1570,12 +1578,12 @@
         state.streak = 0;
         saveProgress();
         playChime(false);
-        document.getElementById('streakPill').textContent = '🔥 連對 0';
+        document.getElementById('streakPill').textContent = '🔥 Streak 0';
         card.classList.remove('anim-shake');
         void card.offsetWidth;
         card.classList.add('anim-shake');
         fb.className = 'font-bold text-rose-600';
-        fb.textContent = '唔緊要，再望吓文章試多一次啦！';
+        fb.textContent = 'Nice try! Check the passage and try again.';
       }
     }
 
@@ -1601,7 +1609,7 @@
         return `
           <button type="button" data-jump-pidx="${idx}" class="jump-pidx-btn rounded-xl border ${done === 5 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-white border-slate-200 text-slate-700'} px-2.5 py-2 text-left text-[11px] font-bold">
             <div class="truncate">P${p.id}. ${p.title}</div>
-            <div class="text-[10px] opacity-80">${done} / 5 題</div>
+            <div class="text-[10px] opacity-80">${done} / 5 done</div>
           </button>
         `;
       }).join('');
@@ -1702,7 +1710,7 @@
       saveProgress();
       renderSummaryModal();
       renderWorkspace();
-      showToast('↺ 已重設全部答題進度');
+      showToast('↺ All progress has been reset.');
     });
 
     // Art Manager Modal
@@ -1745,7 +1753,9 @@
     });
     document.getElementById('singleArtInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
-      if (file && singleReplaceTargetId) handleSingleReplaceFile(singleReplaceTargetId, file);
+      const exactId = singleReplaceTargetId;
+      singleReplaceTargetId = null;
+      if (file && exactId) handleSingleReplaceFile(exactId, file);
       e.target.value = '';
     });
     document.getElementById('clearAllArtBtn').addEventListener('click', async () => {
@@ -1755,13 +1765,13 @@
         updateArtStatusBadges();
         renderArtManagerGrid();
         renderWorkspace();
-        showToast('🗑️ 已清除全部本地插圖');
+        showToast('🗑️ Cleared all local artwork.');
       } catch (_) {}
     });
     document.getElementById('exportArtJsonBtn').addEventListener('click', async () => {
       try {
         const records = await dbGetAllArt();
-        if (!records.length) return showToast('尚未匯入任何本地插圖');
+        if (!records.length) return showToast('No local images imported yet.');
         const items = [];
         for (const rec of records) {
           const dataUrl = await new Promise((res, rej) => {
@@ -1779,9 +1789,9 @@
         a.download = 'english_reading_quest_artwork_backup.json';
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast(`💾 已匯出 ${items.length} 張插圖備份`);
+        showToast(`💾 Exported backup of ${items.length} images.`);
       } catch (_) {
-        showToast('匯出失敗');
+        showToast('Export failed. Please try again.');
       }
     });
     document.getElementById('importBackupJsonBtn').addEventListener('click', (e) => {
@@ -1806,9 +1816,9 @@
         updateArtStatusBadges();
         renderArtManagerGrid();
         renderWorkspace();
-        showToast(`📂 已還原 ${restored} 張插圖`);
+        showToast(`📂 Restored ${restored} images from backup!`);
       } catch (_) {
-        showToast('備份格式無效');
+        showToast('Invalid backup JSON file.');
       }
     });
 
